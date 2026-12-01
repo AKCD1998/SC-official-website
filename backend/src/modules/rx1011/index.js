@@ -8,6 +8,7 @@ import { hasDatabase, healthCheck, query } from "./db/pool.js";
 import activeIngredientsRoutes from "./routes/activeIngredientsRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import deliveriesRoutes from "./routes/deliveriesRoutes.js";
 import dispenseRoutes from "./routes/dispenseRoutes.js";
 import inventoryRoutes from "./routes/inventoryRoutes.js";
 import productsRoutes from "./routes/productsRoutes.js";
@@ -84,6 +85,7 @@ export function createRx1011Router() {
   router.use("/", activeIngredientsRoutes);
   router.use("/inventory", inventoryRoutes);
   router.use("/dispense", dispenseRoutes);
+  router.use("/deliveries", deliveriesRoutes);
   router.use("/", reportingRoutes);
 
   router.use((_req, res) => {
