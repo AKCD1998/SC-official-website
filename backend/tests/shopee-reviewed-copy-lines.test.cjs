@@ -219,6 +219,32 @@ test('the reviewed Air-X mint blister stays separate from the 50-blister option 
   expect(resolve(SC,{...item,variant:'รสมิ้นต์ 1 กล่อง,1 กล่อง 50 แผง'},order,0)).toBeNull();
 });
 
+test('the 20 owner-confirmed SC options replay on new orders with their exact POS units and pack quantities',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const reviewed=data.reviewedCopySourceContracts.filter(c=>c.contractId.startsWith('sc-copy-review-20261201-owner-pack-'));
+  expect(reviewed).toHaveLength(20);
+  const resolve=buildReviewedCopyLineResolver(data);
+  const order={...reusableFixture().order,orderedAt:'2026-12-02T05:00:00Z',paidAt:'2026-12-02T05:01:00Z'};
+  const packSizes={
+    'IC-006157':24,
+    'IC-006159':24,
+    '630010028':40,
+    'IC-004749':12,
+  };
+  for(const contract of reviewed){
+    const [part]=contract.components;
+    const item={name:contract.productName,variant:contract.variant,quantity:1,unitPrice:100,
+      copySourceIdentity:{sourceSku:contract.sourceSku}};
+    expect(contract.evidence.ownerPackConfirmationSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(resolve(SC,item,order,0)).toMatchObject({sku:part.companySku,unit:part.unit,
+      factor:packSizes[part.companySku]||1,matchingProvenance:{
+        method:'reviewed_product_option',contractId:contract.contractId}});
+    expect(resolve(SC,{...item,copySourceIdentity:{sourceSku:'OTHER-ITEM'}},order,0))
+      .toMatchObject({matchingReview:{status:'review'}});
+    expect(resolve(SC,{...item,variant:'Different unapproved pack'},order,0)).toBeNull();
+  }
+});
+
 function missingSkuFixture() {
   const f=reusableFixture();
   delete f.item.copySourceIdentity;
