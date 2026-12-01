@@ -18200,6 +18200,996 @@
         },
         "approvalDigest": "1c79e327b1751dd2401e0c8006217b0aceb5a44623e3136823e2f9a16a418e18"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-01",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "คลีนแอนด์แคร์ จุกล้างจมูก 2 ชิ้น รุ่นนุ๊มนุ่ม และอุปกรณ์ต่อขวด Klean&Kare Nasal Connect",
+      "variant": "จุก 2 ชิ้น",
+      "sourceSku": "630010206",
+      "components": [
+        {
+          "companySku": "630010206",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ จุกล้างจมูกคลีนแคร์เอเอ็นบี 2 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8854060901010"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "1a58dadfb8d270bbe6573db850f27853778ae92d3d6c7114fa31401af6dc7c73",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "One retail POS unit contains two nasal rinse tips; use one POS unit per selected two-tip pack."
+      },
+      "bindings": [
+        {
+          "sourceRow": 3433,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "2c3e9e6b86cbc9e5b77876d3c7d0c3fd4a55d4ece2ad9dcf648a16ebbe37d13a"
+        },
+        {
+          "sourceRow": 3620,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "115f341a0601eaafaca389b48f1b8505744f1556a9afda720caf022ee1b80716"
+        },
+        {
+          "sourceRow": 3799,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "e64be4c832bee0ed62c9256f763cc1a5afda2be0847c5e12512f6a2502b594c6"
+        },
+        {
+          "sourceRow": 5556,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "c60dc4a753da7ad8393acf4160efa477de4b6156685f71991e8eea297cc8d129"
+        },
+        {
+          "sourceRow": 5916,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "245b121efdad8f32e26fa63669fbfec5ec5262acc084a81ecc458b45301a7ca7"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010206"
+        },
+        "approvalDigest": "16f2ff4987007c4955465c0b834ca3858cb0af987d6e7df19bbebded007c058d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-02",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "คลีนแอนด์แคร์ จุกล้างจมูก 2 ชิ้น รุ่นนุ๊มนุ่ม และอุปกรณ์ต่อขวด Klean&Kare Nasal Connect",
+      "variant": "Nasal Connect",
+      "sourceSku": "IC-003676",
+      "components": [
+        {
+          "companySku": "IC-003676",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ อุปกรณ์ต่อขวดล้างจมูก คลีนแอนด์แคร์ 1 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8854060904349"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "1a58dadfb8d270bbe6573db850f27853778ae92d3d6c7114fa31401af6dc7c73",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "One retail POS unit is one Nasal Connect bottle adaptor."
+      },
+      "bindings": [
+        {
+          "sourceRow": 3921,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "30c7977b9c78079f11afba408e998dd4e124b9b3cbd81c350f735eae77765817"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-003676"
+        },
+        "approvalDigest": "ac1b95ba040141de03ac7f8be2d0ab91b37e562dc1cc299bef3fc7295dedc7f5"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-03",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาหอมเทพจิตร ตราห้าม้า ชนิดเม็ด 30 และ 100 เม็ด Ya Hom Thepajit Five Horse",
+      "variant": "30 เม็ด",
+      "sourceSku": "630010067",
+      "components": [
+        {
+          "companySku": "630010067",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ยาหอมเทพจิตร ตรา ห้าม้า 30 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856570150018"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "1a58dadfb8d270bbe6573db850f27853778ae92d3d6c7114fa31401af6dc7c73",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "One retail POS unit is the 30-tablet item; the separate carton option represents 24 such units."
+      },
+      "bindings": [
+        {
+          "sourceRow": 3948,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "2161af46b30fe6cb5fc58538a13d7ca4538eda861f8a4d7c68b47cabb22c8173"
+        },
+        {
+          "sourceRow": 3938,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "24d60d9e268e55ac34d8fd679c49778f980048fa6b4adf327f6904e847199f81"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010067"
+        },
+        "approvalDigest": "8a3bde7aebdd60700258641947dd3313b411897cf5cecb8b1f4837db8c28aa52"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-04",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาหอมเทพจิตร ตราห้าม้า ชนิดเม็ด 30 และ 100 เม็ด Ya Hom Thepajit Five Horse",
+      "variant": "ใหญ่ 100 เม็ด",
+      "sourceSku": "IC-004149",
+      "components": [
+        {
+          "companySku": "IC-004149",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาหอมเทพจิตร ตรา ห้าม้า 100 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856570150025"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "1a58dadfb8d270bbe6573db850f27853778ae92d3d6c7114fa31401af6dc7c73",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "One retail POS bottle contains 100 tablets; the separate carton option represents 12 bottles."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4463,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "642ea619a52599a63da5c648a6a0757425ecc9e56a16e058d7074f0f4df9746a"
+        },
+        {
+          "sourceRow": 4479,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "a5fc5e244782b70b54a3a3e567304efbf7d06c41173feffaeaa014a7c025875e"
+        },
+        {
+          "sourceRow": 4838,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "a995c6bac228df3e3c3fce1c143e824d84d6d2364fba17638293a0f9bdf5ed5d"
+        },
+        {
+          "sourceRow": 4861,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "fe879e6d96f03bbe153544795787c2ebdf239428c142e8edeb136d7700af68ca"
+        },
+        {
+          "sourceRow": 4900,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "b62d4617285fd4922085648a35be834fa6cd4aca9dba67f1c7d70c2ecb0d489b"
+        },
+        {
+          "sourceRow": 5045,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "88f1b8de77318622cadd46a37a1d051b755f0d78930ba39bd2365430f9fac156"
+        },
+        {
+          "sourceRow": 5372,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "97aa753dff17cff8f238e5bcba1c0b6fc16f08f65644840b08dc91fa6a75b5e6"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-004149"
+        },
+        "approvalDigest": "c1445706eb0cc3322ef042ade02f4406479c9906f4d3cae9013d19220184aeaf"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-05",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาหอมเทพจิตร ตราห้าม้า ชนิดเม็ด 30 และ 100 เม็ด Ya Hom Thepajit Five Horse",
+      "variant": "เล็ก 30 เม็ด",
+      "sourceSku": "630010067",
+      "components": [
+        {
+          "companySku": "630010067",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ยาหอมเทพจิตร ตรา ห้าม้า 30 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856570150018"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "1a58dadfb8d270bbe6573db850f27853778ae92d3d6c7114fa31401af6dc7c73",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "One retail POS unit is the 30-tablet item; the separate carton option represents 24 such units."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4550,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "90a9cf3524d73b25ab8d2cf74039a31bd73c215ccca82a0439ff41d8ed34ad7f"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010067"
+        },
+        "approvalDigest": "b756a4257bf1f59319722769c926988f8258194a390307e9e591e318d6f0b21a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-06",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เข็มเจาะปลายนิ้ว แอคคิว-เช็ค Softclix 25 เข็ม / FastClix 24 เข็ม 1 กล่อง Accu-Chek",
+      "variant": "Softclix 25 เข็ม",
+      "sourceSku": "IC-000410",
+      "components": [
+        {
+          "companySku": "IC-000410",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ แอคคูเชค ซอฟคลิกเข็ม 25 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "4015630018277"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base กล่อง per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4110,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "4cb1f553f2707e2f089b36a92b645ea2295f5018dff1be7efa036f8cc1127461"
+        },
+        {
+          "sourceRow": 4579,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "f1342929538a8e5a42e150065624e266215a21c12e28266cc1b484ad5f71fbfc"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-000410"
+        },
+        "approvalDigest": "e6ff6658a1c2eeba208a84984027b533cdcf49527b518f57af78ee9d3b918e06"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-07",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำผึ้งมะนาว 24ซอง",
+      "sourceSku": "IC-006159",
+      "components": [
+        {
+          "companySku": "IC-006159",
+          "quantityPerSale": 24,
+          "unit": "ซอง",
+          "productName": "สามัญ ยาแก้ไอตราเสือดาว รสน้ำผึ้งมะนาว 15 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287003057"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 24 POS base ซอง per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4119,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "e3519d6512b24cb45d827b35e800209f1c229404bdc9fe7aea81b7cee15f5fef"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-006159"
+        },
+        "approvalDigest": "75f8869b97383b065ab793d8839f6a971f33966e021a9fbfeaa2dc3b5d2d8c8e"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-08",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอ ตราอาปาเช่ สูตรผสมมะขามป้อม และสูตร 2 ชนิดน้ำ ขวดละ 60 มล. Apache Brand",
+      "variant": "อาปาเช่ มะขามป้อม",
+      "sourceSku": "630010114",
+      "components": [
+        {
+          "companySku": "630010114",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ อาปาเช่มะขามป้อม 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8857022000622"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4132,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "6061b46fe81c73e1ea174bdc3463f513c7e463504899bb68e91cbd161b5c8af4"
+        },
+        {
+          "sourceRow": 5164,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "700067c205e7694d43f7752c5d2941f15f31950bb9869cd52dddd5c7734d3e84"
+        },
+        {
+          "sourceRow": 5333,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "9dd7b8f0015b55edfcb23eae10654534b6118f6cd1b0451992bc5479b5a0ad9b"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010114"
+        },
+        "approvalDigest": "20bd78a2bd0f0beb4f851c64bd2d8ec500987b91ef8daacc51f6aef456b23c05"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-09",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอผสมมะขามป้อม อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+      "variant": "ปกติ",
+      "sourceSku": "630010116",
+      "components": [
+        {
+          "companySku": "630010116",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ มะขามป้อมอภัยภูเบศ 120 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855539010127"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4136,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "8d4adeef7b78b21fa75ae55b69e4a43228a292cef33da572083b7c9df76f4720"
+        },
+        {
+          "sourceRow": 4268,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "775a3db87cea53fbc0c6a6093b0e16154e9b82cc15efbe8a064bdf741db40b4c"
+        },
+        {
+          "sourceRow": 4330,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "9fa25b3943f191fe9e17046054314bce505a8dc8b32b7de05b3213fcb1cc2d14"
+        },
+        {
+          "sourceRow": 5557,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "2f0782f7fee2cf33c66c7dc3fd55341d6ce49c43c135165ed4141fa6ae3eb845"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010116"
+        },
+        "approvalDigest": "f49c14cc3d9ddfe1d70c4d09bf39c6ee11045e9d4d28c8f52ad255be82be203a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-10",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอผสมมะขามป้อม อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+      "variant": "ไม่ใส่น้ำตาล",
+      "sourceSku": "IC-005973",
+      "components": [
+        {
+          "companySku": "IC-005973",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอผสมมะขามป้อม ตราอภัยภูเบศร สูตรไม่ใส่น้ำตาล 120 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855050620386"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4137,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "3e0ed6a032c91e89bc25e784b4e539a1dd77a0135feec31eef9e3e1961aa21fc"
+        },
+        {
+          "sourceRow": 4525,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "c8bbf90eb5e1167104dc32b969550de60b1abeb3c01f21a2dc674de05edad37d"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-005973"
+        },
+        "approvalDigest": "c876e0a58551982751027262ed25919af66e38fcd99472cc2dbf198e32bd2b01"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-11",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เดอร์มาติกซ์ เจลดูแลแผลเป็น สูตรเด็ก รอยสิว และสมานแผล (Dermatix Ultra / Kids / Acne Scar / Wound Care)",
+      "variant": "อัลตร้า 9 กรัม",
+      "sourceSku": "IC-001998",
+      "components": [
+        {
+          "companySku": "IC-001998",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เดอร์มาติกซ์ อัลตร้า ลบรอยแผลเป็น 9 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8886456203842"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base หลอด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4412,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "7e028cf339b119eb1412683d961adace3c55808f19fd01e85c7852f86d6e6c11"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-001998"
+        },
+        "approvalDigest": "257cf53031ca6811e975b75358424c9cbca6bd248e7998d95ed3625fb1871c0d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-12",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอ ตราอาปาเช่ สูตรผสมมะขามป้อม และสูตร 2 ชนิดน้ำ ขวดละ 60 มล. Apache Brand",
+      "variant": "อาปาเช่ สูตร 2",
+      "sourceSku": "630020108",
+      "components": [
+        {
+          "companySku": "630020108",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ อาปาเช่น้ำตาล 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8857022000530"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4642,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "a993374489e3b594e93f37510b24e8e04a8f0d515e4445dbcd10ce57894016d9"
+        },
+        {
+          "sourceRow": 5012,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "a3f59cc34352fad40cca2652ebb41259e0a92340777f279b852e82ef1abf5b82"
+        },
+        {
+          "sourceRow": 5013,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "a23d29c5fb03596a042b328b7e91c083e60f0cd6db21bff0bbb4d4d130abe4b4"
+        },
+        {
+          "sourceRow": 5334,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "853cd5e391cd4acb8fa7028dc8ac855fe47908c2b9c6401dca472abe29eb3960"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630020108"
+        },
+        "approvalDigest": "9fb96d04c968813f1c2fb0c4ea982662a539a4237e23f848c663da03c8d79d6a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-13",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำผึ้งมะนาว 120มล.",
+      "sourceSku": "IC-004173",
+      "components": [
+        {
+          "companySku": "IC-004173",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอตราเสือดาว รส น้ำผึ้งมะนาว 120 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287003040"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4853,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "77a2aa3c1742261c93c5a986fdeeadefb02dbd2603efe55547c2359e8706884b"
+        },
+        {
+          "sourceRow": 5060,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "fe36dfada2a0db58cb1a8c4ee91bc052d90b12233b5a421866f733c9b2665875"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-004173"
+        },
+        "approvalDigest": "027464b98fa99ef5489e56b0cfa998e65f95fbf0295c075be061dc792a70baf9"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-14",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "มะขามป้อม 24ซอง",
+      "sourceSku": "IC-006157",
+      "components": [
+        {
+          "companySku": "IC-006157",
+          "quantityPerSale": 24,
+          "unit": "ซอง",
+          "productName": "สามัญ ยาแก้ไอตราเสือดาว สูตรมะขามป้อม 15 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287000285"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 24 POS base ซอง per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 4996,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "284f7ee560308cdb117b4dac4c827ad466e8d553ad6450b15951740c8638663b"
+        },
+        {
+          "sourceRow": 5061,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "c116b7150194355fba33c2f3f275cfee138ddf9d439e6b8a1dfc80f8afd06155"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-006157"
+        },
+        "approvalDigest": "a891fd2404a6a427aeeff617e1ef96e762724330c7e57712512d9da9dfc62817"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-15",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไฮซี 100 ยาเม็ดวิตามินซีชนิดอม 100 มก. ซองละ 4 เม็ด แพ็ค 20 และ 40 ซอง HICEE 100",
+      "variant": "40 ซอง",
+      "sourceSku": "630010028",
+      "components": [
+        {
+          "companySku": "630010028",
+          "quantityPerSale": 40,
+          "unit": "ซอง",
+          "productName": "สามัญ ไฮซี 100 มก 4 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8851963174251"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 40 POS base ซอง per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5052,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "73230a32bbe550f9f1cd1d1a738f8de461926e515f7e540daa0df1408a5f7ee1"
+        },
+        {
+          "sourceRow": 5253,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "df50aaf6348ac822aaca27c9a43a8556f69a7dbda1c52e427372481392f45006"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010028"
+        },
+        "approvalDigest": "9c8f04eab9f6072023730f492b7a36f78aae7db7aaa4ef2ca90de77bd0e72976"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-16",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "มะขามป้อม 60มล.",
+      "sourceSku": "IC-005617",
+      "components": [
+        {
+          "companySku": "IC-005617",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอ ตราเสือดาว สูตรมะขามป้อม 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287000223"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ขวด per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5062,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "108c681db1ed8e80a35c31d04a956b016b2907fecf64d3b0fc633753b808d4bc"
+        },
+        {
+          "sourceRow": 5178,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "98da3ea750cc4c80c041c5baca875ee787a654dbd03f128a5922b5d3c2fa2b15"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-005617"
+        },
+        "approvalDigest": "a2cacf52fc2860840f68ccfa5c66c27721bbf9a6f65d7e89ad33d94d7bf09af0"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-17",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เดนโตฟิซซ์ เม็ดฟู่ทำความสะอาดฟันปลอมและรีเทนเนอร์ กลิ่นสเปียร์มินต์ 15 เม็ด Dentofizz",
+      "variant": "15 เม็ด",
+      "sourceSku": "IC-001753",
+      "components": [
+        {
+          "companySku": "IC-001753",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ เม็ดฟู่ฟันปลอมเดนโตฟิซซ์ 15 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852914100503"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base กล่อง per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5090,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "470e359a9852b216cdf55d4180fb57e770f06a6801642b1e698bc1f4c3e0b26f"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-001753"
+        },
+        "approvalDigest": "c01c382e5012e0a5851e4b67cc11cb96e0c055e15306fd3dfd6474142db7871e"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-18",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไบโอติน ซิงค์ / ซิงค์ พลัส / โปรนิวทรา CU Phar Biotin Zinc / Plus / ProNutra 30 60 90 เม็ด",
+      "variant": "ซิงค์ 30 เม็ด",
+      "sourceSku": "IC-005994",
+      "components": [
+        {
+          "companySku": "IC-005994",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ ไบโอติน ซิงก์ 250 มก 30 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856351007098"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base กระปุก per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5464,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "71af046d36e232c125721232155e53e79bcf48d80843879b6b695398c4c466f5"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-005994"
+        },
+        "approvalDigest": "486e562ba644307065c1ccdb13be6ba0acf5e958728d0bdb506efdd089e19cb2"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-19",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลองเมด ผ้ายืดพันแผล 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Conforming Bandage",
+      "variant": "6 นิ้วConform 12ม้วน",
+      "sourceSku": "IC-004749",
+      "components": [
+        {
+          "companySku": "IC-004749",
+          "quantityPerSale": 12,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ผ้ายืดคอนฟอร์ม ลองเมด 6 นิ้ว 5 หลา",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095901448"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 12 POS base ชิ้น per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5579,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "dd823fb7c1b2dd54aae91313bef0d1f7e0d9177641362a19e8f55be7d6a68ed2"
+        },
+        {
+          "sourceRow": 5580,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "66871eb6891705efa5cae28d885f3af3165aa628866c02fc9fc33b0098fa64e7"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-004749"
+        },
+        "approvalDigest": "d7ab0aadb329a0beb518c56fa03c7952a1c0584888f857d50eeb9969a9d80941"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-owner-pack-20",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "คูลคิดส์ ลิป เอสเซ้นส์ ผลิตภัณฑ์บำรุงผิวริมฝีปาก 7 กรัม 1 หลอด Cool Kids Lip Essence",
+      "variant": "7 กรัม",
+      "sourceSku": "IC-005065",
+      "components": [
+        {
+          "companySku": "IC-005065",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ คูลคิดส์ ลิป เอสเซ้นส์ 7 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859255100995"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:13:25.873Z",
+        "masterSourceSha256": "4ae429065f12ad8035ecfcb98cd33dd3593ef6fccd73d9de8bfe0b40447de0b0",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "operator_confirmed_sold_pack_exact_order_all_option_and_pos_base_unit",
+        "ownerPackConfirmationSha256": "8e5b0b80906a3c87da00d3deceab69b714efe8e8db9e2c8c7b7a79d5f24d2abb",
+        "ownerConfirmedOn": "2026-12-01",
+        "packBasis": "Operator confirmed the exact All Orders option contains 1 POS base ชิ้น per selected unit. SKU and active base unit match the recorded Ada004 master."
+      },
+      "bindings": [
+        {
+          "sourceRow": 5971,
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "fingerprint": "96b97ceeaebb1162bac7aea743128d5e1839439dcab28c7cd0500aa47e8a208f"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-005065"
+        },
+        "approvalDigest": "310179f1adf698b55c2ca270757ae4e53b26a616303aa1097b98e1977857e76e"
+      }
     }
   ]
 }
