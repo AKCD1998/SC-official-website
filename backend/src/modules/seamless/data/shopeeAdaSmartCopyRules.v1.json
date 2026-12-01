@@ -12768,7 +12768,16 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "50820994621",
+        "variationId": "441690086245",
+        "sellerGtin": "4015630067015",
+        "sellerSourceRow": 387,
+        "sellerSourceSha256": "b46cb2652165ae38e882d8198052f45030b9f8644525076a251a25432c97708f",
+        "descriptionSourceSha256": "13ed753880c5baec59d92f3876d8febbf98f16607f9340c5d8e312f2d2827f05",
+        "packBasis": "Exact current All Orders title, option and SKU agree with the previously approved order, Seller Export and POS base unit.",
+        "reusePosVerificationSha256": "38579cf2c19a7b8ba3ead802284da45608dc9eea516fe345eee68339033aa913",
+        "reuseOrderSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35"
       },
       "bindings": [
         {
@@ -12776,7 +12785,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 6294
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-000502"
+        },
+        "approvalDigest": "50aa543adc102b297f30bfcd42905a4b68a619fefc8749ba4c28fe3dfdfefe77"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-57",
@@ -12840,7 +12857,16 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "51421105070",
+        "variationId": "421697550053",
+        "sellerGtin": "8859612212439",
+        "sellerSourceRow": 341,
+        "sellerSourceSha256": "b46cb2652165ae38e882d8198052f45030b9f8644525076a251a25432c97708f",
+        "descriptionSourceSha256": "13ed753880c5baec59d92f3876d8febbf98f16607f9340c5d8e312f2d2827f05",
+        "packBasis": "Exact current All Orders title, option and SKU agree with the previously approved order, Seller Export and POS base unit.",
+        "reusePosVerificationSha256": "38579cf2c19a7b8ba3ead802284da45608dc9eea516fe345eee68339033aa913",
+        "reuseOrderSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35"
       },
       "bindings": [
         {
@@ -12848,7 +12874,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 6386
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-005517"
+        },
+        "approvalDigest": "c31863ef2bd89a6d6361b96ca57b0996df27c41f64d37cc2d6bb75c1d29fbd2f"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-59",
@@ -18093,6 +18127,78 @@
           "barcode": "8851124101805"
         },
         "approvalDigest": "12ad001417fe73fc4bc529a0d3d2357b8478a275c1792eee756451cdfb987da1"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261201-air-x-mint-renamed",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Air-X แอร์เอ็กซ์ ยาแก้ท้องอืด ท้องเฟ้อ จุกเสียด 3 รส ส้ม มินต์ มะนาว แผง 10 เม็ด",
+      "variant": "Air-x รสมิ้นต์",
+      "sourceSku": "630010148",
+      "components": [
+        {
+          "companySku": "630010148",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ แอร์ เอ็กซ์ มินต์ 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852673000144"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-01T03:03:59.083Z",
+        "masterSourceSha256": "38579cf2c19a7b8ba3ead802284da45608dc9eea516fe345eee68339033aa913",
+        "reviewSourceSha256": "4237f94c930b26ee916f0ad178527817a6aa7a82c3060abb2363e5147a2a1e35",
+        "basis": "same_listing_and_source_sku_with_mint_label_and_ten_tablet_blister",
+        "listingId": "53165692767",
+        "variationId": "381685694464",
+        "sellerGtin": "8852673000144",
+        "sellerSourceRow": 267,
+        "sellerSourceSha256": "b46cb2652165ae38e882d8198052f45030b9f8644525076a251a25432c97708f",
+        "descriptionSourceSha256": "13ed753880c5baec59d92f3876d8febbf98f16607f9340c5d8e312f2d2827f05",
+        "packBasis": "Existing verified mint variation 381685694464 and POS GTIN agree on one 10-tablet blister; the 50-blister listing is a separate product title, variation and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "b9b1bf7c63d0454307e94f1ee47d3e10a1fa877c4c5641b7ecb8dd46fa37c4e1",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 3498
+        },
+        {
+          "fingerprint": "b4fadf7428f7902a9e85f0bdd7d4c352c2b05e9cb4a3e3e768168dde29bc943f",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 3536
+        },
+        {
+          "fingerprint": "807200701021fa3d3f53dec199b6be8dea7cead3fcaca17c85876d4461e90965",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 4168
+        },
+        {
+          "fingerprint": "fd1111bc6d63da90141e00bf7b35144955c050eca1276e3caeb4b3901e88dfae",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 5089
+        },
+        {
+          "fingerprint": "cb5d07b854e700d6796173f784c5ea98c0403c4661814cca35e6f22c675d3c30",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 5497
+        },
+        {
+          "fingerprint": "17e8e7ff4a2676012efa49d117f0f5998ac53df71a7e8bca2364ac2f6b540afd",
+          "sourceSha256": "130a59a3a0b3c0a861cdb93cd4bb6cb5ab94623246ee84de7b5227586799c155",
+          "sourceRow": 5840
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-27",
+        "sourceIdentity": {
+          "sourceSku": "630010148"
+        },
+        "approvalDigest": "1c79e327b1751dd2401e0c8006217b0aceb5a44623e3136823e2f9a16a418e18"
       }
     }
   ]
