@@ -188,19 +188,35 @@ test('pack versions use creation time, hold gaps or overlaps, and preserve older
   expect(buildReviewedCopyLineResolver(registry)(SC,f.item,f.order,0).reason).toBeTruthy();
 });
 
-test('the 39 promoted SC approvals retain their individually reviewed SKU, ERP unit and pack on new orders',()=>{
+test('the promoted SC approvals retain their individually reviewed SKU, ERP unit and pack on new orders',()=>{
   const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
   const promoted=data.reviewedCopySourceContracts.filter(c=>c.productReuse&&!c.productReuse.bundleAllocation
     &&c.contractId.startsWith('sc-copy-review-20261113-'));
-  expect(promoted).toHaveLength(39);
+  expect(promoted).toHaveLength(41);
   const resolve=buildReviewedCopyLineResolver(data);
   for(const c of promoted) {
     const item={name:c.productName,variant:c.variant,quantity:1,unitPrice:100,copySourceIdentity:{...c.productReuse.sourceIdentity}};
-    const order={...reusableFixture().order,items:[item]};
+    const trustedDate=c.productReuse.validFrom;
+    const order={...reusableFixture().order,orderedAt:trustedDate+'T05:00:00Z',
+      paidAt:trustedDate+'T05:01:00Z',items:[item]};
     const part=c.components[0];
     expect(resolve(SC,item,order,0)).toMatchObject({sku:part.companySku,unit:part.unit,factor:part.quantityPerSale,
       matchingProvenance:{method:'reviewed_product_option',contractId:c.contractId}});
   }
+});
+
+test('the reviewed Air-X mint blister stays separate from the 50-blister option with the same SKU',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contractId='sc-copy-review-20261201-air-x-mint-renamed';
+  const {productName,variant}=data.reviewedCopySourceContracts.find(c=>c.contractId===contractId);
+  const resolve=buildReviewedCopyLineResolver(data);
+  const order={...reusableFixture().order,orderedAt:'2026-11-27T05:00:00Z',paidAt:'2026-11-27T05:01:00Z'};
+  const item={name:productName,variant,copySourceIdentity:{sourceSku:'630010148'}};
+  expect(resolve(SC,item,order,0)).toMatchObject({sku:'630010148',unit:'แผง',factor:1,
+    matchingProvenance:{method:'reviewed_product_option',contractId}});
+  expect(resolve(SC,{...item,copySourceIdentity:{sourceSku:'630010148',listingId:'51315697309',
+    variationId:'366341634056'}},order,0)).toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,variant:'รสมิ้นต์ 1 กล่อง,1 กล่อง 50 แผง'},order,0)).toBeNull();
 });
 
 function missingSkuFixture() {
