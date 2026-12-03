@@ -8,6 +8,8 @@ const {
 } = require("../controllers/adaSmartShopeeController");
 const { listInbox } = require("../controllers/shopeeEmailController");
 const {
+  getDocumentFile,
+  getDocumentJob,
   getDocumentSyncStatus,
 } = require("../controllers/shopeeDocumentSyncStatusController");
 const {
@@ -40,6 +42,8 @@ router.post("/adasmart/confirm", asyncHandler(confirmDryRunQueue));
 router.get("/inbox/overview", asyncHandler(getInboxOverview));
 router.get("/inbox", asyncHandler(listInbox));
 router.get("/document-sync-status", asyncHandler(getDocumentSyncStatus));
+router.get("/document-sync-status/jobs/:jobId", asyncHandler(getDocumentJob));
+router.get("/document-sync-status/jobs/:jobId/file", asyncHandler(getDocumentFile));
 router.get("/orders", asyncHandler(listOrders));
 router.get("/orders/financial-visibility", asyncHandler(getFinancialVisibility));
 router.put("/orders/financial-visibility", asyncHandler(updateFinancialVisibility));
