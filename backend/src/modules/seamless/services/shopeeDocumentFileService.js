@@ -8,6 +8,7 @@ const accounting = require("./accountingOriginalPrintService");
 const { badRequest, notFound, serviceUnavailable } = require("../errors");
 const { REPORTS } = require("./shopeeDocumentSyncStatusService");
 const { SHOPEE_SHOP_PROFILES } = require("./shopeeShops");
+const { fetchOverSsh } = require("./shopeeArchiveSsh");
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_ROWS = 200;
@@ -35,6 +36,15 @@ function archiveConfig(shopCode, env = process.env) {
   if (!shop) return null;
   const origin = env[`SEAMLESS_SHOPEE_ARCHIVE_${shop}_URL`];
   const token = env[`SEAMLESS_SHOPEE_ARCHIVE_${shop}_TOKEN`];
+  if (!origin && token && env.SEAMLESS_SHOPEE_ARCHIVE_SSH_TARGET) {
+    const target = env.SEAMLESS_SHOPEE_ARCHIVE_SSH_TARGET;
+    const identity = env.SEAMLESS_SHOPEE_ARCHIVE_SSH_IDENTITY;
+    const knownHosts = env.SEAMLESS_SHOPEE_ARCHIVE_SSH_HOST_KEYS;
+    if (!/^[a-z][a-z0-9-]*@[A-Za-z0-9][A-Za-z0-9.-]*$/u.test(target) || !identity || !knownHosts) {
+      throw serviceUnavailable("ยังตั้งค่าการเชื่อมต่อคลังต้นฉบับไม่ครบ");
+    }
+    return { target, identity, knownHosts, token };
+  }
   if (!origin && !token) return null;
   try {
     const url = new URL(origin);
@@ -46,9 +56,10 @@ function archiveConfig(shopCode, env = process.env) {
 }
 
 async function fetchArchive(job, config, method) {
-  const url = new URL(`${config.url.pathname.replace(/\/$/u, '')}/documents`, config.url.origin);
-  url.search = new URLSearchParams({ job: job.jobId, shop: job.shopCode, sha256: job.sourceSha256 });
   try {
+    if (config.target) return await fetchOverSsh(config, job, method, MAX_BYTES);
+    const url = new URL(`${config.url.pathname.replace(/\/$/u, '')}/documents`, config.url.origin);
+    url.search = new URLSearchParams({ job: job.jobId, shop: job.shopCode, sha256: job.sourceSha256 });
     const response = await fetch(url, {
       method, headers: { Authorization: `Bearer ${config.token}` },
       redirect: 'error', signal: AbortSignal.timeout(8000),
