@@ -457,3 +457,40 @@ test('SC can reuse the verified Siribuncha 180 mL carton without borrowing the 4
     });
   }
 });
+
+
+test('SC December Order All options preserve base units and exact carton quantities', () => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contracts = data.reviewedCopySourceContracts.filter(c =>
+    c.contractId.startsWith('sc-copy-review-20261203-orderall-pack-'));
+  expect(contracts).toHaveLength(15);
+  expect(contracts.flatMap(c => c.bindings)).toHaveLength(23);
+  const expectedCartons = new Map([
+    ['IC-000016', {factor:12,unit:'ชิ้น'}],
+    ['IC-000572', {factor:12,unit:'ชิ้น'}],
+    ['IC-006239', {factor:12,unit:'ชิ้น'}],
+    ['IC-005365', {factor:20,unit:'ซอง'}],
+  ]);
+  const resolve = buildReviewedCopyLineResolver(data);
+  const { order } = fixture({number:'SYNTHETIC-DECEMBER-PACK'});
+  Object.assign(order, {
+    orderedAt:'2026-12-03T03:00:00Z', paidAt:'2026-12-03T03:30:00Z',
+    observedAt:'2026-12-04T03:00:00Z',
+  });
+  for (const contract of contracts) {
+    const item = {
+      name:contract.productName, variant:contract.variant, quantity:1, unitPrice:100,
+      copySourceIdentity:{sourceSku:contract.sourceSku},
+    };
+    const expected = expectedCartons.get(contract.sourceSku) ?? {factor:1,unit:contract.components[0].unit};
+    expect(resolve(SC,item,order,0)).toMatchObject({
+      sku:contract.sourceSku,...expected,
+      matchingProvenance:{method:'reviewed_product_option',contractId:contract.contractId},
+    });
+    expect(resolve(SC,{...item,copySourceIdentity:{sourceSku:'WRONG'}},order,0))
+      .toMatchObject({matchingReview:{status:'review'}});
+    expect(resolve(SC,{...item,variant:'unreviewed pack'},order,0)).toBeNull();
+    expect(resolve('dr-morepen',item,{...order,shopCode:'dr-morepen'},0)).toBeNull();
+    expect(resolve(SC,item,{...order,orderedAt:'2026-11-30T03:00:00Z'},0)).toBeNull();
+  }
+});
