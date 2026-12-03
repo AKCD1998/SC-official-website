@@ -30,20 +30,20 @@ const {
   syncOrders,
   updateFinancialVisibility,
 } = require("../controllers/shopeeOrderController");
-const { appAuth } = require("../middleware/appAuth");
+const { appAuth, shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { asyncHandler } = require("../utils/asyncHandler");
 
 const router = express.Router();
 
+router.get("/document-sync-status", shopeeDocumentsAuth, asyncHandler(getDocumentSyncStatus));
+router.get("/document-sync-status/jobs/:jobId", shopeeDocumentsAuth, asyncHandler(getDocumentJob));
+router.get("/document-sync-status/jobs/:jobId/file", shopeeDocumentsAuth, asyncHandler(getDocumentFile));
 router.use(appAuth);
 router.get("/accounting-cycle", asyncHandler(getAccountingCycleStatus));
 router.post("/adasmart/validation-preview", asyncHandler(createValidationPreview));
 router.post("/adasmart/confirm", asyncHandler(confirmDryRunQueue));
 router.get("/inbox/overview", asyncHandler(getInboxOverview));
 router.get("/inbox", asyncHandler(listInbox));
-router.get("/document-sync-status", asyncHandler(getDocumentSyncStatus));
-router.get("/document-sync-status/jobs/:jobId", asyncHandler(getDocumentJob));
-router.get("/document-sync-status/jobs/:jobId/file", asyncHandler(getDocumentFile));
 router.get("/orders", asyncHandler(listOrders));
 router.get("/orders/financial-visibility", asyncHandler(getFinancialVisibility));
 router.put("/orders/financial-visibility", asyncHandler(updateFinancialVisibility));

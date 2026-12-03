@@ -1,4 +1,5 @@
 const { badRequest, forbidden } = require("../errors");
+const { SHOPEE_DOCUMENTS_ROLE } = require("../config");
 const {
   getShopeeDocumentSyncStatus,
 } = require("../services/shopeeDocumentSyncStatusService");
@@ -15,20 +16,20 @@ function parseDays(value) {
   return parsed;
 }
 
-function requireDocumentAdmin(req, res) {
-  if (req.appRole !== "admin") {
-    throw forbidden("Only admin sessions can view Shopee document sync status.");
+function requireDocumentAccess(req, res) {
+  if (req.appRole !== "admin" && req.appRole !== SHOPEE_DOCUMENTS_ROLE) {
+    throw forbidden("This account has no access to Shopee document status.");
   }
   res.set("Cache-Control", "no-store");
 }
 
 async function getDocumentSyncStatus(req, res) {
-  requireDocumentAdmin(req, res);
+  requireDocumentAccess(req, res);
   res.json(await getShopeeDocumentSyncStatus({ days: parseDays(req.query?.days) }));
 }
 
 async function getDocumentJob(req, res) {
-  requireDocumentAdmin(req, res);
+  requireDocumentAccess(req, res);
   res.json(await files.getJobDetail(req.params.jobId, { forPreview: req.query?.preview === '1' }));
 }
 
@@ -39,7 +40,7 @@ function parseIndex(value) {
 }
 
 async function getDocumentFile(req, res) {
-  requireDocumentAdmin(req, res);
+  requireDocumentAccess(req, res);
   const { mode = 'download' } = req.query;
   if (!['download', 'members', 'sheet', 'pdf', 'print'].includes(mode)) throw badRequest("ประเภทพรีวิวไม่ถูกต้อง");
   const member = parseIndex(req.query.member);
