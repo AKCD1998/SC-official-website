@@ -11,6 +11,12 @@ const { SHOPEE_SHOP_PROFILES } = require("./shopeeShops");
 const { fetchOverSsh } = require("./shopeeArchiveSsh");
 
 const MAX_BYTES = 20 * 1024 * 1024;
+const CACHE_BYTES = 48 * 1024 * 1024;
+const CACHE_ENTRIES = 64;
+const CACHE_TTL_MS = 3 * 60 * 1000;
+const archiveCache = new Map();
+const archiveReads = new Map();
+let archiveCacheBytes = 0;
 const MAX_ROWS = 200;
 const MAX_INSIGHTS_ROWS = 1000;
 const MAX_COLUMNS = 35;
@@ -81,7 +87,7 @@ async function fetchArchive(job, config, method) {
   }
 }
 
-async function getJobDetail(jobId) {
+async function getJobDetail(jobId, { forPreview = false } = {}) {
   const job = await getJob(jobId);
   const detail = {
     ...job,
@@ -94,7 +100,8 @@ async function getJobDetail(jobId) {
   if (stored) return { ...detail, file: { ...fileType(job.sourceFilename), printPdf: stored.has_preview } };
   try {
     const config = archiveConfig(job.shopCode);
-    if (config && await fetchArchive(job, config, 'HEAD')) return { ...detail, file: fileType(job.sourceFilename) };
+    // The viewer confirms archive availability with the file request it makes next.
+    if (config && (forPreview || await fetchArchive(job, config, 'HEAD'))) return { ...detail, file: fileType(job.sourceFilename) };
   } catch (error) {
     if (error.statusCode !== 503) throw error;
     return { ...detail, archiveUnavailable: true };
@@ -102,13 +109,32 @@ async function getJobDetail(jobId) {
   return detail;
 }
 
-async function loadOriginal(job, { printPdf = false } = {}) {
-  if (!job.sourceSha256) throw notFound("งานนี้ไม่มีไฟล์ต้นฉบับ");
+function discardArchive(key) {
+  archiveCacheBytes -= archiveCache.get(key).buffer.length;
+  archiveCache.delete(key);
+}
+
+function cacheVerifiedArchive(job, key) {
+  const pending = readVerifiedArchive(job).then((buffer) => {
+    const now = Date.now();
+    for (const [entryKey, entry] of archiveCache) {
+      if (entry.expiresAt <= now) discardArchive(entryKey);
+    }
+    if (buffer.length <= CACHE_BYTES) {
+      while (archiveCacheBytes + buffer.length > CACHE_BYTES || archiveCache.size >= CACHE_ENTRIES) {
+        discardArchive(archiveCache.keys().next().value);
+      }
+      archiveCache.set(key, { buffer, expiresAt: now + CACHE_TTL_MS });
+      archiveCacheBytes += buffer.length;
+    }
+    return buffer;
+  }).finally(() => archiveReads.delete(key));
+  archiveReads.set(key, pending);
+  return pending;
+}
+
+async function readVerifiedArchive(job) {
   const stored = await repository.findStoredOriginal(pool, job);
-  if (printPdf) {
-    if (!stored?.has_preview) throw notFound("งานนี้ไม่มีไฟล์ PDF สำหรับพิมพ์");
-    return accounting.getFile(stored.batch_id, stored.id, 'preview');
-  }
   let buffer;
   if (stored) {
     buffer = (await accounting.getFile(stored.batch_id, stored.id, 'original')).buffer;
@@ -119,6 +145,27 @@ async function loadOriginal(job, { printPdf = false } = {}) {
   if (!buffer) throw notFound("ไม่พบไฟล์ต้นฉบับในคลังที่เชื่อมต่อ");
   if (createHash('sha256').update(buffer).digest('hex') !== job.sourceSha256) {
     throw serviceUnavailable("ไฟล์ในคลังไม่ตรงกับหลักฐานการนำเข้า");
+  }
+  return buffer;
+}
+
+async function loadOriginal(job, { printPdf = false } = {}) {
+  if (!job.sourceSha256) throw notFound("งานนี้ไม่มีไฟล์ต้นฉบับ");
+  if (printPdf) {
+    const stored = await repository.findStoredOriginal(pool, job);
+    if (!stored?.has_preview) throw notFound("งานนี้ไม่มีไฟล์ PDF สำหรับพิมพ์");
+    return accounting.getFile(stored.batch_id, stored.id, 'preview');
+  }
+  const key = JSON.stringify([job.shopCode, job.jobId, job.sourceSha256]);
+  const cached = archiveCache.get(key);
+  let buffer;
+  if (cached?.expiresAt > Date.now()) {
+    archiveCache.delete(key);
+    archiveCache.set(key, cached);
+    buffer = cached.buffer;
+  } else {
+    if (cached) discardArchive(key);
+    buffer = await (archiveReads.get(key) || cacheVerifiedArchive(job, key));
   }
   return { buffer, filename: job.sourceFilename, mimeType: fileType(job.sourceFilename).mime };
 }
