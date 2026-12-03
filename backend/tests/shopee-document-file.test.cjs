@@ -81,3 +81,12 @@ test('spreadsheet preview selects the requested sheet and reports a truncated ta
   expect(table.rows.at(0)).toEqual(['1']);
   expect(table.truncated).toBe(true);
 });
+
+test('the private SSH connection distinguishes archive misses, probes, and binary downloads', () => {
+  const { decodeArchiveReply } = require('../src/modules/seamless/services/shopeeArchiveSsh');
+  expect(decodeArchiveReply(Buffer.from('404\n'), 'GET')).toBeNull();
+  expect(decodeArchiveReply(Buffer.from('200\n'), 'HEAD')).toBe(true);
+  expect(decodeArchiveReply(Buffer.from([50, 48, 48, 10, 0, 255]), 'GET')).toEqual(Buffer.from([0, 255]));
+  expect(() => decodeArchiveReply(Buffer.from('200\n'), 'GET')).toThrow();
+  expect(() => decodeArchiveReply(Buffer.from('200\nnoise'), 'HEAD')).toThrow();
+});
