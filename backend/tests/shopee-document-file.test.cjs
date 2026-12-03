@@ -2,7 +2,7 @@ const { createHash } = require('node:crypto');
 const express = require('express');
 const request = require('supertest');
 const XLSX = require('xlsx');
-const { zipSync } = require('fflate');
+const { strToU8, unzipSync, zipSync } = require('fflate');
 
 jest.mock('../src/modules/seamless/db/shopeeDocumentSyncStatusRepository', () => ({
   findJob: jest.fn(),
@@ -113,6 +113,18 @@ test('spreadsheet print metadata carries the original workbook header fill', asy
   const result = previewSheet(buffer, 0, 'business-insights');
   expect(result.rowFills).toEqual(['#808080', null]);
   expect(result.rows[1]).toEqual(['01-12-2026 00:00', '100']);
+});
+
+test('an incomplete source theme still allows the worksheet values to be previewed', () => {
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([['วันที่', 'ยอดขาย'], ['02-12-2026', 100]]), 'Shopee');
+  const parts = unzipSync(XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' }));
+  expect(parts['xl/theme/theme1.xml']).toBeDefined();
+  parts['xl/theme/theme1.xml'] = strToU8('<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Shopee"/>');
+  const buffer = Buffer.from(zipSync(parts));
+  const { previewSheet } = require('../src/modules/seamless/services/shopeeDocumentFileService');
+  const result = previewSheet(buffer, 0);
+  expect(result.rows).toEqual([['วันที่', 'ยอดขาย'], ['02-12-2026', '100']]);
 });
 
 test('the private SSH connection distinguishes archive misses, probes, and binary downloads', () => {

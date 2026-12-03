@@ -217,9 +217,17 @@ function getRowFill(cells, values) {
 function previewSheet(buffer, index, reportType) {
   try {
     const maxRows = reportType === 'business-insights' ? MAX_INSIGHTS_ROWS : MAX_ROWS;
-    const workbook = XLSX.read(buffer, {
+    const options = {
       type: 'buffer', sheets: index, sheetRows: maxRows, cellStyles: true, cellFormula: false, cellHTML: false,
-    });
+    };
+    let workbook;
+    try {
+      workbook = XLSX.read(buffer, options);
+    } catch (error) {
+      // Some Shopee exports include a theme stub without the required theme elements.
+      if (error.message !== 'themeElements not found in theme') throw error;
+      workbook = XLSX.read(buffer, { ...options, cellStyles: false });
+    }
     const sheets = workbook.SheetNames;
     if (!sheets[index]) throw notFound("ไม่พบชีตที่เลือก");
     const sheet = workbook.Sheets[sheets[index]];
