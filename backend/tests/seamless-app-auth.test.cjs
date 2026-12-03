@@ -1,4 +1,5 @@
 const express = require("express");
+const bcrypt = require("bcrypt");
 const cookieParser = require("cookie-parser");
 const request = require("supertest");
 const workbookRoutes = require("../src/modules/seamless/routes/workbookRoutes");
@@ -31,7 +32,7 @@ describe("seamless appAuth middleware", () => {
 
   function buildSessionApp() {
     delete require.cache[require.resolve("../src/modules/seamless/middleware/appAuth")];
-    const { appAuth } = require("../src/modules/seamless/middleware/appAuth");
+    const { appAuth, shopeeDocumentsAuth } = require("../src/modules/seamless/middleware/appAuth");
 
     const app = express();
     app.use(express.json());
@@ -43,6 +44,7 @@ describe("seamless appAuth middleware", () => {
       ok: true,
       role: req.appRole,
     }));
+    app.get("/documents", shopeeDocumentsAuth, (req, res) => res.json({ role: req.appRole }));
     app.use(errorHandler);
     return app;
   }
@@ -52,6 +54,7 @@ describe("seamless appAuth middleware", () => {
     delete process.env.SEAMLESS_APP_BASIC_PASSWORD;
     delete process.env.SEAMLESS_APP_ADMIN_BASIC_USER;
     delete process.env.SEAMLESS_APP_ADMIN_BASIC_PASSWORD;
+    delete process.env.SEAMLESS_SHOPEE_DOCUMENTS_ACCOUNT;
     delete process.env.SEAMLESS_INTERNAL_API_TOKEN;
     delete process.env.INTERNAL_API_TOKEN;
   });
@@ -257,6 +260,27 @@ describe("seamless appAuth middleware", () => {
 
     delete process.env.SEAMLESS_APP_ADMIN_BASIC_USER;
     delete process.env.SEAMLESS_APP_ADMIN_BASIC_PASSWORD;
+  });
+
+  test("the documents account can only use the document policy and rotation revokes its session", async () => {
+    const username = "documents-fixture";
+    const password = "fixture-password-for-documents";
+    process.env.SEAMLESS_APP_BASIC_USER = `staff,${username}`;
+    process.env.SEAMLESS_APP_BASIC_PASSWORD = "shared-test-only";
+    process.env.SEAMLESS_SHOPEE_DOCUMENTS_ACCOUNT = `${username}:${await bcrypt.hash(password, 12)}`;
+    const app = buildSessionApp();
+
+    await request(app).post("/api/app/session/login").send({ username, password: "shared-test-only" }).expect(401);
+    await request(app).get("/protected").auth(username, "shared-test-only").expect(401);
+    const scopedLogin = await request(app).post("/api/app/session/login").send({ username, password }).expect(200);
+    expect(scopedLogin.body).toEqual({ ok: true, role: "shopee_documents" });
+    const cookie = scopedLogin.headers["set-cookie"];
+    await request(app).get("/api/app/session").set("Cookie", cookie).expect(200, { authenticated: true, role: "shopee_documents" });
+    await request(app).get("/documents").set("Cookie", cookie).expect(200, { role: "shopee_documents" });
+    await request(app).get("/protected").set("Cookie", cookie).expect(403);
+
+    process.env.SEAMLESS_SHOPEE_DOCUMENTS_ACCOUNT = `${username}:${await bcrypt.hash("rotated-fixture-password", 12)}`;
+    await request(app).get("/api/app/session").set("Cookie", cookie).expect(200, { authenticated: false });
   });
 
   test("SEAMLESS_APP_BASIC_USER accepts a comma-separated list of usernames sharing one password", async () => {

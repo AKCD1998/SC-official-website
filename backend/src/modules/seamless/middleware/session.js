@@ -1,11 +1,13 @@
 const crypto = require("node:crypto");
-const { readSessionCookieMaxAgeMs, readSessionSecret } = require("../config");
+const { SHOPEE_DOCUMENTS_ROLE, readSessionCookieMaxAgeMs, readSessionSecret, readShopeeDocumentsAccount } = require("../config");
 
 const COOKIE_NAME = "sx_session";
 
-function sign(payload) {
-  const secret = readSessionSecret();
-  return crypto.createHmac("sha256", secret).update(payload).digest("hex");
+function sign(payload, documentsAccount) {
+  const hmac = crypto.createHmac("sha256", readSessionSecret());
+  // Password rotation invalidates document sessions without touching other accounts.
+  if (documentsAccount) hmac.update(`${documentsAccount.passwordHash}\0`);
+  return hmac.update(payload).digest("hex");
 }
 
 function normalizeSessionActor(value) {
@@ -18,7 +20,8 @@ function createSessionToken(role = "user", actor = "") {
   const expiresAt = Date.now() + readSessionCookieMaxAgeMs();
   const actorSegment = Buffer.from(normalizeSessionActor(actor), "utf8").toString("base64url");
   const payload = `${expiresAt}:${role}:${actorSegment}`;
-  return `${payload}.${sign(payload)}`;
+  const documentsAccount = role === SHOPEE_DOCUMENTS_ROLE ? readShopeeDocumentsAccount() : undefined;
+  return `${payload}.${sign(payload, documentsAccount)}`;
 }
 
 function verifySessionIdentity(token) {
@@ -30,8 +33,14 @@ function verifySessionIdentity(token) {
   }
 
   const payload = text.slice(0, separatorIndex);
+  const segments = payload.split(":");
+  // Tokens minted before role/actor fields remain readable. They are intentionally actor-less.
+  const role = segments.length < 2 ? "user" : segments[1] || "user";
+  const documentsAccount = role === SHOPEE_DOCUMENTS_ROLE ? readShopeeDocumentsAccount() : undefined;
+  if (role === SHOPEE_DOCUMENTS_ROLE && !documentsAccount) return null;
+
   const providedSignature = text.slice(separatorIndex + 1);
-  const expectedSignature = sign(payload);
+  const expectedSignature = sign(payload, documentsAccount);
 
   const providedBuffer = Buffer.from(providedSignature);
   const expectedBuffer = Buffer.from(expectedSignature);
@@ -44,10 +53,7 @@ function verifySessionIdentity(token) {
     return null;
   }
 
-  const segments = payload.split(":");
-  // Tokens minted before role/actor fields remain readable. They are intentionally actor-less.
   const expiresAtText = segments[0];
-  const role = segments.length < 2 ? "user" : segments[1] || "user";
   let actor = "";
   if (segments.length >= 3 && segments[2]) {
     try {
@@ -61,6 +67,8 @@ function verifySessionIdentity(token) {
   if (!Number.isFinite(expiresAt) || Date.now() >= expiresAt) {
     return null;
   }
+
+  if (documentsAccount) return actor === documentsAccount.username ? { actor, role } : null;
 
   return { actor, role: role === "admin" ? "admin" : "user" };
 }
@@ -94,9 +102,7 @@ function clearSessionCookie(res) {
   res.clearCookie(COOKIE_NAME, { ...cookieOptions(), maxAge: undefined });
 }
 
-// Returns "admin" | "user" for a valid cookie, or null when there's no valid session at all —
-// distinct from "no session" so callers can tell "not logged in" from "logged in as a regular
-// user" without a separate boolean check.
+// Returns the role from a valid session or null when there is no valid session.
 function getSessionRole(req) {
   return getSessionIdentity(req)?.role || null;
 }

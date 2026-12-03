@@ -19,17 +19,17 @@ function response() {
 
 beforeEach(() => getShopeeDocumentSyncStatusMock.mockReset());
 
-test("document sync status is admin-only", async () => {
+test("a regular staff role cannot read document sync status", async () => {
   await expect(getDocumentSyncStatus({ appRole: "user", query: {} }, response()))
     .rejects.toMatchObject({ statusCode: 403 });
   expect(getShopeeDocumentSyncStatusMock).not.toHaveBeenCalled();
 });
 
-test("admin response is no-store and uses the selected history window", async () => {
+test.each(["admin", "shopee_documents"])("the %s response is no-store and uses the selected history window", async (appRole) => {
   const payload = { days: 31, shops: [] };
   getShopeeDocumentSyncStatusMock.mockResolvedValue(payload);
   const res = response();
-  await getDocumentSyncStatus({ appRole: "admin", query: { days: "31" } }, res);
+  await getDocumentSyncStatus({ appRole, query: { days: "31" } }, res);
   expect(getShopeeDocumentSyncStatusMock).toHaveBeenCalledWith({ days: 31 });
   expect(res.headers["Cache-Control"]).toBe("no-store");
   expect(res.body).toBe(payload);

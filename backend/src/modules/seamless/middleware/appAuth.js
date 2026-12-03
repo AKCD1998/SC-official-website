@@ -1,6 +1,7 @@
 const crypto = require("node:crypto");
-const { readAppAdminBasicCredentials, requireAppBasicCredentials, readInternalApiToken } = require("../config");
-const { unauthorized } = require("../errors");
+const { SHOPEE_DOCUMENTS_ROLE, readAppAdminBasicCredentials, requireAppBasicCredentials,
+  readInternalApiToken, readShopeeDocumentsAccount } = require("../config");
+const { forbidden, unauthorized } = require("../errors");
 const { getSessionIdentity } = require("./session");
 
 // Unlike ClaspSCxSeamless's own appAuth (which wraps the ENTIRE standalone app), this shared
@@ -58,11 +59,15 @@ function matchesAnyUsername(candidate, usernames) {
   return usernames.some((username) => timingSafeEqualStrings(candidate, username));
 }
 
-function appAuth(req, res, next) {
+function authenticate(req, res, next, allowShopeeDocuments) {
   const { users: appBasicUsers, password: appBasicPassword } = requireAppBasicCredentials();
 
   const sessionIdentity = getSessionIdentity(req);
   if (sessionIdentity) {
+    if (sessionIdentity.role === SHOPEE_DOCUMENTS_ROLE && !allowShopeeDocuments) {
+      next(forbidden("บัญชีนี้เข้าถึงได้เฉพาะสถานะเอกสาร Shopee"));
+      return;
+    }
     req.appRole = sessionIdentity.role;
     req.appAuthSource = "session";
     req.appActor = sessionIdentity.actor;
@@ -84,6 +89,10 @@ function appAuth(req, res, next) {
   }
 
   const basicCredentials = parseBasicCredentials(req.headers.authorization);
+  if (basicCredentials && basicCredentials.username === readShopeeDocumentsAccount()?.username) {
+    next(unauthorized("Authentication required."));
+    return;
+  }
   const { user: appAdminUser, password: appAdminPassword } = readAppAdminBasicCredentials();
 
   if (
@@ -116,4 +125,12 @@ function appAuth(req, res, next) {
   next(unauthorized("Authentication required."));
 }
 
-module.exports = { appAuth };
+function appAuth(req, res, next) {
+  return authenticate(req, res, next, false);
+}
+
+function shopeeDocumentsAuth(req, res, next) {
+  return authenticate(req, res, next, true);
+}
+
+module.exports = { appAuth, shopeeDocumentsAuth };

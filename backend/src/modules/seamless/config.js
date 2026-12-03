@@ -1,6 +1,7 @@
 const { serviceUnavailable } = require("./errors");
 
 const IDENTIFIER_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const SHOPEE_DOCUMENTS_ROLE = "shopee_documents";
 
 function readSchemaName() {
   const schemaName = String(
@@ -58,6 +59,13 @@ function readAppAdminBasicCredentials() {
     user: String(process.env.SEAMLESS_APP_ADMIN_BASIC_USER || "").trim(),
     password: String(process.env.SEAMLESS_APP_ADMIN_BASIC_PASSWORD || "").trim(),
   };
+}
+
+function readShopeeDocumentsAccount() {
+  const [username, passwordHash, ...extra] = String(process.env.SEAMLESS_SHOPEE_DOCUMENTS_ACCOUNT || "").trim().split(":");
+  if (extra.length || !/^[A-Za-z0-9._-]{1,64}$/.test(username)
+    || !/^\$2b\$12\$[./A-Za-z0-9]{53}$/.test(passwordHash || "")) return null;
+  return { username, passwordHash };
 }
 
 // No dedicated SEAMLESS_SESSION_SECRET needs to be provisioned on Render for this to work —
@@ -309,6 +317,7 @@ function readEmailConfig() {
 }
 
 module.exports = {
+  SHOPEE_DOCUMENTS_ROLE,
   SHOPEE_DRMOREPEN_MAILBOX,
   SHOPEE_SC_DRUG_STORE_MAILBOX,
   readAdaSmartShopeeConfig,
@@ -326,6 +335,7 @@ module.exports = {
   readSessionCookieMaxAgeMs,
   readSessionSecret,
   readShopeeDrMorepenGmailConfig,
+  readShopeeDocumentsAccount,
   readShopeeGmailConfig,
   readShopeeGmailConfigForShop,
   readShopeeGmailPushConfig,
