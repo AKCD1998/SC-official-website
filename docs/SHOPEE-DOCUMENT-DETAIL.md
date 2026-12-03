@@ -2,7 +2,7 @@
 
 Seamless opens one import or observation at `/shopee/document-sync-status?job=<jobId>` and keeps the URL through login. Use the existing admin session. The same link is available from the grid and future successful agent notifications. Empty e-Tax results show the observation and its timestamp.
 
-The API first checks for an accounting original with the same shop, report type, and SHA-256. Other originals are read from the completed job's existing agent archive. The web requests the file on demand, checks the SHA-256 again, and sends a `no-store` response. The API keeps the existing ingest and observation tables. Printing opens the browser's print dialog. Excel previews display at most 200 rows and 35 columns per sheet. Download the original for the complete workbook and its formatting.
+The API first checks for an accounting original with the same shop, report type, and SHA-256. Other originals are read from the completed job's existing agent archive. The web requests the file on demand, checks the SHA-256 again, and sends a `no-store` response. The API keeps the existing ingest and observation tables. Printing opens the browser's print dialog for the selected sheet's standalone page, with source row colors where available. Business Insights previews display up to 1,000 rows per sheet. Other reports display up to 200 rows, and both support up to 35 columns. Download the original for the complete workbook and its formatting.
 
 ## Agent archive connection
 

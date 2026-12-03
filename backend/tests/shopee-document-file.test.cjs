@@ -80,6 +80,24 @@ test('spreadsheet preview selects the requested sheet and reports a truncated ta
   expect(table.rows).toHaveLength(200);
   expect(table.rows.at(0)).toEqual(['1']);
   expect(table.truncated).toBe(true);
+  const insights = previewSheet(buffer, 1, 'business-insights');
+  expect(insights.rows).toHaveLength(201);
+  expect(insights.truncated).toBe(false);
+});
+
+test('spreadsheet print metadata carries the original workbook header fill', async () => {
+  const ExcelJS = require('exceljs');
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet('Shopee');
+  sheet.addRows([['วันที่', 'ยอดขายทั้งหมด'], ['01-12-2026 00:00', 100]]);
+  sheet.getRow(1).eachCell((cell) => {
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF808080' } };
+  });
+  const buffer = Buffer.from(await workbook.xlsx.writeBuffer());
+  const { previewSheet } = require('../src/modules/seamless/services/shopeeDocumentFileService');
+  const result = previewSheet(buffer, 0, 'business-insights');
+  expect(result.rowFills).toEqual(['#808080', null]);
+  expect(result.rows[1]).toEqual(['01-12-2026 00:00', '100']);
 });
 
 test('the private SSH connection distinguishes archive misses, probes, and binary downloads', () => {

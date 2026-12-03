@@ -54,7 +54,7 @@ async function getDocumentFile(req, res) {
   const { kind } = files.fileType(file.filename);
   if (mode === 'sheet') {
     if (kind !== 'sheet') throw badRequest("ไฟล์นี้ไม่ใช่ Excel");
-    return res.json(files.previewSheet(file.buffer, sheet));
+    return res.json(files.previewSheet(file.buffer, sheet, job.reportType));
   }
   if ((mode === 'pdf' || mode === 'print') && kind !== 'pdf') throw badRequest("ไฟล์นี้ไม่ใช่ PDF");
   res.type(file.mimeType);
