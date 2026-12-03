@@ -1,0 +1,83 @@
+const { createHash } = require('node:crypto');
+const express = require('express');
+const request = require('supertest');
+const XLSX = require('xlsx');
+const { zipSync } = require('fflate');
+
+jest.mock('../src/modules/seamless/db/shopeeDocumentSyncStatusRepository', () => ({
+  findJob: jest.fn(),
+  findStoredOriginal: jest.fn(),
+}));
+jest.mock('../src/modules/seamless/services/accountingOriginalPrintService', () => ({ getFile: jest.fn() }));
+
+const repository = require('../src/modules/seamless/db/shopeeDocumentSyncStatusRepository');
+const { getDocumentFile, getDocumentJob } = require('../src/modules/seamless/controllers/shopeeDocumentSyncStatusController');
+const { asyncHandler } = require('../src/modules/seamless/utils/asyncHandler');
+
+const app = express();
+app.use((req, res, next) => { req.appRole = req.get('x-test-role'); next(); });
+app.get('/jobs/:jobId', asyncHandler(getDocumentJob));
+app.get('/jobs/:jobId/file', asyncHandler(getDocumentFile));
+app.use((error, req, res, next) => res.status(error.statusCode || 500).json({ message: error.message }));
+
+const sample = { jobId: 'job-original', shopCode: 'dr-morepen', dateFrom: '2026-12-02', dateTo: '2026-12-02' };
+const admin = (url) => request(app).get(url).set('x-test-role', 'admin');
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  repository.findStoredOriginal.mockResolvedValue(null);
+});
+
+test('a no-file observation is addressable and has no file endpoint', async () => {
+  repository.findJob.mockResolvedValue({ ...sample, reportType: 'etax-receipt-invoice', resultStatus: 'no_file' });
+  const result = await admin('/jobs/job-original').expect(200);
+  expect(result.body).toMatchObject({ shopName: 'DR.Morepen', resultStatus: 'no_file', file: null });
+  expect(result.headers['cache-control']).toBe('no-store');
+  await admin('/jobs/job-original/file').expect(404);
+  await request(app).get('/jobs/job-original').set('x-test-role', 'user').expect(403);
+  await request(app).get('/jobs/job-original/file').set('x-test-role', 'user').expect(403);
+  expect(repository.findStoredOriginal).not.toHaveBeenCalled();
+});
+
+test('a retained ZIP opens the exact PDF and returns the original ZIP as an attachment', async () => {
+  const pdf = Buffer.from('%PDF-1.7\nsynthetic document\n%%EOF\n');
+  const buffer = Buffer.from(zipSync({ 'report.pdf': pdf }));
+  const sourceSha256 = createHash('sha256').update(buffer).digest('hex');
+  repository.findJob.mockResolvedValue({ ...sample, reportType: 'etax-receipt-invoice', sourceFilename: 'original.zip', sourceSha256 });
+  const previousUrl = process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_URL;
+  const previousToken = process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_TOKEN;
+  process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_URL = 'https://archive.example.test/shopee';
+  process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_TOKEN = 'mock-key';
+  const remote = jest.spyOn(globalThis, 'fetch').mockImplementation(async (url, options) =>
+    new Response(options.method === 'HEAD' ? null : buffer, { status: 200 }));
+  try {
+    const detail = await admin('/jobs/job-original').expect(200);
+    expect(detail.body.file.kind).toBe('zip');
+    expect(remote.mock.calls[0][0].searchParams.get('sha256')).toBe(sourceSha256);
+    const listing = await admin('/jobs/job-original/file?mode=members').expect(200);
+    expect(listing.body.members).toEqual([{ index: 0, filename: 'report.pdf', kind: 'pdf', canPreview: true }]);
+    await admin('/jobs/job-original/file?mode=pdf&member=0').expect(200).expect('Content-Type', /application\/pdf/u);
+    await admin('/jobs/job-original/file').expect(200).expect('Content-Disposition', /^attachment;/u);
+    remote.mockResolvedValueOnce(new Response('different bytes'));
+    await admin('/jobs/job-original/file').expect(503);
+  } finally {
+    remote.mockRestore();
+    if (previousUrl === undefined) delete process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_URL;
+    else process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_URL = previousUrl;
+    if (previousToken === undefined) delete process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_TOKEN;
+    else process.env.SEAMLESS_SHOPEE_ARCHIVE_DR_TOKEN = previousToken;
+  }
+});
+
+test('spreadsheet preview selects the requested sheet and reports a truncated table', () => {
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([['summary']]), 'Summary');
+  XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(Array.from({ length: 201 }, (_, i) => [i + 1])), 'Data');
+  const buffer = XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx' });
+  const { previewSheet } = require('../src/modules/seamless/services/shopeeDocumentFileService');
+  const table = previewSheet(buffer, 1);
+  expect(table.sheets).toEqual(['Summary', 'Data']);
+  expect(table.rows).toHaveLength(200);
+  expect(table.rows.at(0)).toEqual(['1']);
+  expect(table.truncated).toBe(true);
+});
