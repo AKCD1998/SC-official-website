@@ -19190,6 +19190,699 @@
         },
         "approvalDigest": "310179f1adf698b55c2ca270757ae4e53b26a616303aa1097b98e1977857e76e"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-01",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลองเมด ผ้ายืดพันแผล 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Conforming Bandage",
+      "variant": "4 นิ้วConform 12ม้วน",
+      "sourceSku": "IC-000016",
+      "components": [
+        {
+          "companySku": "IC-000016",
+          "quantityPerSale": 12,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ผ้ายืดคอนฟอร์ม ลองเมด 4 นิ้ว 5 หลา",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095900250"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The selected 4-inch Conforming carton contains 12 rolls; SC004 unit 016 is 12 of the base rolls. The prior reviewed 4-inch carton also uses this conversion.",
+        "posPackUnitCode": "016",
+        "posPackUnitFactor": 12,
+        "posPackBarcode": "8859095900571"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5115,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "cf7db19b72b55784e35df0b48e3f385913159b596fe966c27ea28be9f9fa4d00"
+        },
+        {
+          "sourceRow": 5912,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "e2344c5b7346b7676ffa3018e8ce99456b962f51b4c46f64830da24cc2f4db13"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-000016"
+        },
+        "approvalDigest": "e15fcf90f75952d3fb66ab1d218736e9914a8ffbc1285220ef30fbc3ca5fb96b"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-02",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไบโอติน ซิงค์ / ซิงค์ พลัส / โปรนิวทรา CU Phar Biotin Zinc / Plus / ProNutra 30 60 90 เม็ด",
+      "variant": "ซิงค์ พลัส 30 เม็ด",
+      "sourceSku": "IC-005992",
+      "components": [
+        {
+          "companySku": "IC-005992",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ ซิงก์ ไบโอติน พลัส 350 มก 30 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856351001126"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "Zinc Plus 30 tablets are one retail jar.",
+        "posRetailUnitCode": "018"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5381,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "eaf2fbd0b7f8a4dd370b4de590fe117cecac23f0a28edcf8eebdb44bade4a19f"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-005992"
+        },
+        "approvalDigest": "c7ddcbe285ebd404ee0a4d9d9aa05da97235b408ac2ea54761e4e217b45b62a1"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-03",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Mybacin Zinc / Zinc Plus มายบาซิน ซิงค์ / ซิงค์ พลัส เม็ดอม ยกกล่อง 20 ซอง เลือกรสและขนาด",
+      "variant": "เชอร์รี่ 20 ซอง",
+      "sourceSku": "IC-005365",
+      "components": [
+        {
+          "companySku": "IC-005365",
+          "quantityPerSale": 20,
+          "unit": "ซอง",
+          "productName": "สามัญ มายเซพติค มายบาซิน ซิงค์ รสเชอร์รี่ 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852294036010"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The Cherry option sells a carton of 20 sachets. SC004 sells one sachet as the base unit and code 052 contains 20 base sachets.",
+        "posPackUnitCode": "052",
+        "posPackUnitFactor": 20,
+        "posPackBarcode": "8852294036034"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5416,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "76c3438caf5b6e0023e468d1097415d027349b3a6c058c81d2cbba1e233beb51"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-005365"
+        },
+        "approvalDigest": "1bb34af6ac952c39b7e27384f7f622ae91527ae5591330d328f5cf0bed196f2e"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-04",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไบโอติน ซิงค์ / ซิงค์ พลัส / โปรนิวทรา CU Phar Biotin Zinc / Plus / ProNutra 30 60 90 เม็ด",
+      "variant": "ซิงค์ พลัส 90 เม็ด",
+      "sourceSku": "IC-005991",
+      "components": [
+        {
+          "companySku": "IC-005991",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ ซิงก์ ไบโอติน พลัส 350 มก 90 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856351007050"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "Zinc Plus 90 tablets are one retail jar.",
+        "posRetailUnitCode": "018"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5458,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "d073cd937e49e8dbe9d54005a20605ffc1aa812dff0075e27cba9a99a0ea6213"
+        },
+        {
+          "sourceRow": 5857,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "1036346212fdbe18d1959b09264d02666ec2674fc55051fc5bcd0cf1674e5bd6"
+        },
+        {
+          "sourceRow": 5859,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "f0440cd45aad4d1d17b33e9005180fce8d80e2afe0fd897f302fc2c02d997a00"
+        },
+        {
+          "sourceRow": 189,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "098ed85fa938f0cd1bb9edd643574f2175f0655eefd96719df15b729fe899d3b"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-005991"
+        },
+        "approvalDigest": "602f07d93a80c810a7303fe746f1ddc9efb628bc6670e447c392b67603adc58e"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-05",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไบโอติน ซิงค์ / ซิงค์ พลัส / โปรนิวทรา CU Phar Biotin Zinc / Plus / ProNutra 30 60 90 เม็ด",
+      "variant": "โปรนิวทรา 60 เม็ด",
+      "sourceSku": "IC-006247",
+      "components": [
+        {
+          "companySku": "IC-006247",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ ไบโอทินซิงค์ โปรนิวทรา 400 มก 60 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856351001119"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "ProNutra 60 tablets are one retail jar.",
+        "posRetailUnitCode": "018"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5582,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "5ecd2e79d451f5d5aca267880e18dd3f4fa1b812cd6cd1a17146dc84c4c54001"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-006247"
+        },
+        "approvalDigest": "dd2a64802a19c8e0d56b83480a2ffa4ae6dce7607180556a21805d254aaab9d2"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-06",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไบโอติน ซิงค์ / ซิงค์ พลัส / โปรนิวทรา CU Phar Biotin Zinc / Plus / ProNutra 30 60 90 เม็ด",
+      "variant": "ซิงค์ 90 เม็ด",
+      "sourceSku": "IC-005993",
+      "components": [
+        {
+          "companySku": "IC-005993",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ ไบโอติน ซิงก์ 250 มก 90 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856351001096"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "Zinc 90 tablets are one retail jar.",
+        "posRetailUnitCode": "018"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5693,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "ec010423c7c6330dc7c1bdac4f23335b58f201d662a39a1453ff38addf66a45e"
+        },
+        {
+          "sourceRow": 5728,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "8314e6ae2ab81f2a48a278601372261b7e8478584c1ce273433bd6735907a294"
+        },
+        {
+          "sourceRow": 5853,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "844552f02e7b7d23c3b3c3ce89c2de6720928080855fc3e163b5d3da6dcf2990"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-005993"
+        },
+        "approvalDigest": "2a6ac736e78ccf889827bf8185614f6d1bcdf01cf01b80ce9f12d06cf2dd0da5"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-07",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาแก้ไอตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำดำ 60มล.",
+      "sourceSku": "630010123",
+      "components": [
+        {
+          "companySku": "630010123",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอน้ำดำเสือดาว 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853042000109"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "Black cough syrup 60 mL is one retail bottle.",
+        "posRetailUnitCode": "004"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5879,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "98910a62cc6392bd562bc94afa521e2c48a4ea7c02b9296994d4cc8928b8e03d"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "630010123"
+        },
+        "approvalDigest": "1e2ac3408c8a84684dd297a33b2c7b3917b54f0edce2416591f39713754e2285"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-08",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "แฟรี่เมด สายให้อาหารซิลิโคน เบอร์ 14 และ 16 Fr ยาว 125 ซม. 1 เส้น Fairymed Stomach Tube",
+      "variant": "16Fr(1เส้น)ปลายปิด",
+      "sourceSku": "IC-004872",
+      "components": [
+        {
+          "companySku": "IC-004872",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ สายให้อาหารซิลิโคน แฟรี่เมด เบอร์16 1 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "6974429972153"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The prior verified closed-end 16 Fr option and SC004 master support one tube.",
+        "posRetailUnitCode": "001"
+      },
+      "bindings": [
+        {
+          "sourceRow": 5955,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "2c0a30e327a3d267a16ba7e67719dac481649ae98581a37741387f0a7121ef3e"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-004872"
+        },
+        "approvalDigest": "2c4a73c5d586b7edd35ac1eee45b2340e1cdafc27f218960cda0148406a24460"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-09",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "แฟรี่เมด สายให้อาหารซิลิโคน เบอร์ 14 และ 16 Fr ยาว 125 ซม. 1 เส้น Fairymed Stomach Tube",
+      "variant": "14Fr(1เส้น)ปลายปิด",
+      "sourceSku": "IC-004871",
+      "components": [
+        {
+          "companySku": "IC-004871",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ สายให้อาหารซิลิโคน แฟรี่เมด เบอร์14 1 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "6974429972122"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The prior verified closed-end 14 Fr option and SC004 master support one tube.",
+        "posRetailUnitCode": "001"
+      },
+      "bindings": [
+        {
+          "sourceRow": 6060,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "9d35f0fed66a0d82528d779620ae24090b2d0a7e112c0148e3e75d95d2bc3c42"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-004871"
+        },
+        "approvalDigest": "d95299d5b2cc3efdbffd9e3ab71888a375c38497ceda3e45175fba5053526fee"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-10",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี คลีนเซอร์ สมูทติ้ง ไฮเดรติ้ง โฟมมิ่ง วิตามินซี ครีมทูโฟม CeraVe Cleanser 88/473 มล.",
+      "variant": "วิตามินซี 88 มล.",
+      "sourceSku": "IC-006206",
+      "components": [
+        {
+          "companySku": "IC-006206",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ เซราวี ไบร์ทเทนนิ่ง วิตามินซี คลีนเซอร์ 88 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "6941594589622"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The vitamin C 88 mL cleanser is one retail bottle.",
+        "posRetailUnitCode": "004"
+      },
+      "bindings": [
+        {
+          "sourceRow": 6262,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "140afaf8af6bc183cb8683f5db8eab470646890bedd27e94902a09dffc11ad39"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-006206"
+        },
+        "approvalDigest": "e9a4272c60eb25052b8aaac8c939144bb04bc7cadcd623085095c3a38925bdf0"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-11",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี มอยซ์เจอไรซิ่ง ครีมบำรุงผิวหน้าและผิวกาย CeraVe Moisturising Cream 50 มล. / 454 กรัม",
+      "variant": "ครีม 50 มล.",
+      "sourceSku": "IC-004833",
+      "components": [
+        {
+          "companySku": "IC-004833",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เซราวี มอยซ์เจอไรซิ่ง ครีม 50 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875597371"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The 50 mL moisturising cream is one retail tube.",
+        "posRetailUnitCode": "006"
+      },
+      "bindings": [
+        {
+          "sourceRow": 6287,
+          "sourceSha256": "2f6590127a52955ee9d394653bfc602f07290f45d758e62b4b10eb6874dd5588",
+          "fingerprint": "8a6f10aaafdbde4da952b2b7700171ecdaa6eb95b12dceeffc5b48a990599eaa"
+        },
+        {
+          "sourceRow": 19,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "deb589a4fdc2d84dc5e0ad1c72c63cbf1b7f7022e9778d1b72c90dff71355cc4"
+        },
+        {
+          "sourceRow": 121,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "0d3b61f60028133bf6470a67e8548e3f80f0b838dec56171f1e9eb5a7eaf3312"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-004833"
+        },
+        "approvalDigest": "98079ac0e0ab420f9ac1a9151493d97e7053b8a1b4c44139c83ca486853abbcf"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-12",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลองเมด เมดอีลาส ผ้ายืดพันเคล็ด 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Medelas",
+      "variant": "4 นิ้ว 12ม้วน/กล่อง",
+      "sourceSku": "IC-000572",
+      "components": [
+        {
+          "companySku": "IC-000572",
+          "quantityPerSale": 12,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ผ้ายืดพันเคล็ดเมดอีลาส ลองเมด 4 นิ้ว 5 หลา",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095900267"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The selected 4-inch Medelas carton contains 12 rolls; SC004 unit 016 is 12 of the base rolls. The separate retail option remains one.",
+        "posPackUnitCode": "016",
+        "posPackUnitFactor": 12,
+        "posPackBarcode": "8859095900601"
+      },
+      "bindings": [
+        {
+          "sourceRow": 36,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "7f4f976094805ee06c745e5bb85dbfd6bbfe8f45b74b18f312c2aa6a261bdece"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-000572"
+        },
+        "approvalDigest": "f300c6d1a6066566329a31307d156c01927cda20872a637954b1ef183f15dcbc"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-13",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลองเมด เมดอีลาส ผ้ายืดพันเคล็ด 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Medelas",
+      "variant": "6 นิ้ว 12ม้วน/กล่อง",
+      "sourceSku": "IC-006239",
+      "components": [
+        {
+          "companySku": "IC-006239",
+          "quantityPerSale": 12,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ผ้ายืดพันเคล็ดเมดอีลาส ลองเมด 6 นิ้ว 5 หลา",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095901479"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The selected 6-inch Medelas carton contains 12 rolls; SC004 unit 016 is 12 of the base rolls. The separate retail option remains one.",
+        "posPackUnitCode": "016",
+        "posPackUnitFactor": 12,
+        "posPackBarcode": "8859095901486"
+      },
+      "bindings": [
+        {
+          "sourceRow": 37,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "5212cce6a00da3e8a12f50745725b2bbd1eb56d72c08117555d090778e39e5f2"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-006239"
+        },
+        "approvalDigest": "b9a9d97e66c3fe7314caefd3f4326963377c3e1e83d6385360bdfa2ad5d1c184"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-14",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "แถบตรวจน้ำตาลในเลือด แอคคิว-เช็ค 25/50 ชิ้น เลือกรุ่น Accu-Chek Instant Guide Active",
+      "variant": "Guide 25 ชิ้น",
+      "sourceSku": "IC-000412",
+      "components": [
+        {
+          "companySku": "IC-000412",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "ปกติ แอคคูเชคไกด์ 25 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "4015630066568"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The 25 Guide strips are one retail box.",
+        "posRetailUnitCode": "003"
+      },
+      "bindings": [
+        {
+          "sourceRow": 103,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "d9c3663fa360865285b737052abe3cb18c3602aedd5e0aa7a49d7fe1176c9620"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-000412"
+        },
+        "approvalDigest": "b0f0d40709374759b499a14877a47db26be402a142af93410209c6d743dbb80a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261203-orderall-pack-15",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี คลีนเซอร์ สมูทติ้ง ไฮเดรติ้ง โฟมมิ่ง วิตามินซี ครีมทูโฟม CeraVe Cleanser 88/473 มล.",
+      "variant": "ครีมทูโฟม 473 มล.",
+      "sourceSku": "IC-004827",
+      "components": [
+        {
+          "companySku": "IC-004827",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ เซราวี ไฮเดรติ้ง ครีม ทู โฟม คลีนเซอร์ 473 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875884389"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-03T06:51:42.787Z",
+        "masterSourceSha256": "e323866c1f8e29a032890962c65b7dec527575540c5a61b5a4c8df492b0d28aa",
+        "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
+        "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
+        "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
+        "packBasis": "The 473 mL cream-to-foam cleanser is one retail bottle.",
+        "posRetailUnitCode": "004"
+      },
+      "bindings": [
+        {
+          "sourceRow": 296,
+          "sourceSha256": "7115eddeb8b1587b8a3fe44e3b6a8912a42bb3c9f7679e85ddbededff6d5d47f",
+          "fingerprint": "86e39bf1721ff29335e1f70a269bc666b9699b1ff92579ff18284c7f87b16fcc"
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-01",
+        "sourceIdentity": {
+          "sourceSku": "IC-004827"
+        },
+        "approvalDigest": "68b3637f5803d99b46c1de1e7085536b9d5488409353971c027fa62c3259306c"
+      }
     }
   ]
 }
