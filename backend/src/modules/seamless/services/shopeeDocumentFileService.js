@@ -12,6 +12,7 @@ const { fetchOverSsh } = require("./shopeeArchiveSsh");
 
 const MAX_BYTES = 20 * 1024 * 1024;
 const MAX_ROWS = 200;
+const MAX_INSIGHTS_ROWS = 1000;
 const MAX_COLUMNS = 35;
 const FILE_TYPES = {
   '.pdf': { kind: 'pdf', mime: 'application/pdf' },
@@ -150,23 +151,47 @@ function readZip(buffer, selectedIndex) {
   return { buffer: Buffer.from(bytes), filename: selected.filename, mimeType: fileType(selected.filename).mime };
 }
 
-function previewSheet(buffer, index) {
+function getRowFill(cells, values) {
+  const populated = cells.filter((cell, index) => values[index] !== '');
+  if (populated.length < 2) return null;
+  const counts = new Map();
+  for (const cell of populated) {
+    const style = cell?.s;
+    const rgb = style?.fgColor?.rgb;
+    if (style?.patternType !== 'solid' || !/^(?:[A-F0-9]{2})?[A-F0-9]{6}$/iu.test(rgb || '')) continue;
+    const fill = `#${rgb.slice(-6).toUpperCase()}`;
+    const count = (counts.get(fill) || 0) + 1;
+    if (count >= Math.ceil(populated.length * .6)) return fill;
+    counts.set(fill, count);
+  }
+  return null;
+}
+
+function previewSheet(buffer, index, reportType) {
   try {
-    const workbook = XLSX.read(buffer, { type: 'buffer', sheetRows: MAX_ROWS, cellFormula: false, cellHTML: false });
+    const maxRows = reportType === 'business-insights' ? MAX_INSIGHTS_ROWS : MAX_ROWS;
+    const workbook = XLSX.read(buffer, {
+      type: 'buffer', sheets: index, sheetRows: maxRows, cellStyles: true, cellFormula: false, cellHTML: false,
+    });
     const sheets = workbook.SheetNames;
     if (!sheets[index]) throw notFound("ไม่พบชีตที่เลือก");
     const sheet = workbook.Sheets[sheets[index]];
-    if (!sheet['!ref']) return { sheets, rows: [], truncated: false };
+    const limits = { rows: maxRows, columns: MAX_COLUMNS };
+    if (!sheet?.['!ref']) return { sheets, rows: [], rowFills: [], truncated: false, limits };
     const range = XLSX.utils.decode_range(sheet['!ref']);
     const full = XLSX.utils.decode_range(sheet['!fullref'] || sheet['!ref']);
-    const lastRow = Math.min(range.e.r, range.s.r + MAX_ROWS - 1);
+    const lastRow = Math.min(range.e.r, range.s.r + maxRows - 1);
     const lastCol = Math.min(range.e.c, range.s.c + MAX_COLUMNS - 1);
-    const rows = Array.from({ length: Math.max(0, lastRow - range.s.r + 1) }, (_, row) =>
-      Array.from({ length: lastCol - range.s.c + 1 }, (_, col) => {
-        const cell = sheet[XLSX.utils.encode_cell({ r: row + range.s.r, c: col + range.s.c })];
-        return cell ? String(cell.w ?? cell.v ?? '').slice(0, 200) : '';
-      }));
-    return { sheets, rows, truncated: full.e.r > lastRow || full.e.c > lastCol };
+    const rowFills = [];
+    const rows = Array.from({ length: Math.max(0, lastRow - range.s.r + 1) }, (_, row) => {
+      const cells = Array.from({ length: lastCol - range.s.c + 1 }, (_, col) => (
+        sheet[XLSX.utils.encode_cell({ r: row + range.s.r, c: col + range.s.c })]
+      ));
+      const values = cells.map((cell) => cell ? String(cell.w ?? cell.v ?? '').slice(0, 200) : '');
+      rowFills.push(getRowFill(cells, values));
+      return values;
+    });
+    return { sheets, rows, rowFills, limits, truncated: full.e.r > lastRow || full.e.c > lastCol };
   } catch (error) {
     if (error.statusCode) throw error;
     throw badRequest("อ่านตัวอย่างไฟล์ Excel นี้ไม่ได้");
