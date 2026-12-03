@@ -29,7 +29,7 @@ async function getDocumentSyncStatus(req, res) {
 
 async function getDocumentJob(req, res) {
   requireDocumentAdmin(req, res);
-  res.json(await files.getJobDetail(req.params.jobId));
+  res.json(await files.getJobDetail(req.params.jobId, { forPreview: req.query?.preview === '1' }));
 }
 
 function parseIndex(value) {
