@@ -9301,7 +9301,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-41"
       },
       "bindings": [
         {
@@ -9333,7 +9334,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-39"
       },
       "bindings": [
         {
@@ -9365,7 +9367,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-40"
       },
       "bindings": [
         {
@@ -9397,7 +9400,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-38"
       },
       "bindings": [
         {
@@ -9844,7 +9848,18 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "52564345285",
+        "variationId": "401660707860",
+        "sellerGtin": "4057599007718",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 339,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 174,
+        "packBasis": "Selected Bepanthen Ointment 100 g is one retail tube. The archived POS base barcode agrees with the exact Seller option.",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -9852,7 +9867,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 2259
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-004429"
+        },
+        "approvalDigest": "f398bd95f5f7c2be2885be736c1a2db8c3dd5b6ee1409e1b5e3031b25ea2bcc8"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-11",
@@ -11279,7 +11302,20 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "41836462905",
+        "variationId": "311690776583",
+        "sellerSource": "mass_update_sales_info_1763530749_20261108190744.json",
+        "sellerSourceSha256": "23cbe51ce242a5da93d060e20a5d9f997daf8c8b2b3d34d362fa410460b6cb9c",
+        "sellerSourceRow": 678,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261108190721.json",
+        "descriptionSourceSha256": "ba9464b278a545b497b3ce71cff7bb905afe3a8363341de0fde9446d23c4842a",
+        "descriptionSourceRow": 363,
+        "sellerGtin": "8859243308792",
+        "posPackReadbackSha256": "a308eae0eede04f8b626a5f3e70b69eb0ecc78d0bd9802885030f0cbdc40bb6a",
+        "packBasis": "Archived 8 Nov Seller option and nine original Order All lines show ten bottles. POS keeps medium factor 10. The same native variation was later repacked.",
+        "reuseContinuationContractId": "sc-copy-review-20261113-62",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -11327,7 +11363,16 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 4740
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-06",
+        "validThrough": "2026-11-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-005939"
+        },
+        "approvalDigest": "cfd3b27f9ad6953f5312ac87227a64c7c48cbb449b60812ee6812988f99df7ef"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-28",
@@ -12145,7 +12190,18 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "49315394404",
+        "variationId": "406558669087",
+        "sellerGtin": "8850163000100",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 522,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 264,
+        "packBasis": "Fetherlite selected one retail box of three. One POS unit named ชิ้น is the sealed retail box identified by its barcode.",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -12153,7 +12209,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 4090
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-000068"
+        },
+        "approvalDigest": "01c841567f504b708a34714dc608859ce3447053adbf560cd5b679f510de965b"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-40",
@@ -12177,7 +12241,18 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "54065406308",
+        "variationId": "302987084409",
+        "sellerGtin": "5052197053739",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 249,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 123,
+        "packBasis": "K-Y blue box 42 g is one retail unit. The archived POS base barcode agrees with the exact Seller option.",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -12185,7 +12260,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 4375
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-000213"
+        },
+        "approvalDigest": "653dd16a674afc71a2ff36987c7dbbee45e43cae5cd319cec17105d678b34af1"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-41",
@@ -12324,7 +12407,18 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "53361659593",
+        "variationId": "321522168354",
+        "sellerGtin": "8859612254415",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 293,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 152,
+        "packBasis": "Deeday orange, blue label, 120 mL is one bottle. The exact Seller option and existing static rule agree.",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -12332,7 +12426,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 4776
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-005439"
+        },
+        "approvalDigest": "d771a0146270682b68c42270b9c95424f7d9d75f57465ae579b13fd6711cd10c"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-44",
@@ -12356,7 +12458,19 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "56665551712",
+        "variationId": "406536636277",
+        "sellerGtin": "8856351009054",
+        "sellerSource": "mass_update_sales_info_1763530749_20261126113642.xlsx",
+        "sellerSourceSha256": "bea2683639551170399020629a2806fb4fca29a4150651fd49245104ba228213",
+        "sellerSourceRow": 92,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261126113637.xlsx",
+        "descriptionSourceSha256": "ce8cab430539471ecec733ce82a3ea47f2197a91b409529a05885b3c806a8a05",
+        "descriptionSourceRow": 42,
+        "packBasis": "The archived Seller option and prior POS evidence identify one 30-tablet retail jar under the old barcode.",
+        "reuseContinuationContractId": "sc-copy-review-20261203-orderall-pack-02",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -12369,7 +12483,16 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 6135
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-11-10",
+        "validThrough": "2026-11-26",
+        "sourceIdentity": {
+          "sourceSku": "IC-005992"
+        },
+        "approvalDigest": "6e7a45e649e3820286cf0af42f60303ee8ac37426b8171d3e3663285845ec1db"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-45",
@@ -12598,7 +12721,18 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "50820994621",
+        "variationId": "441690086246",
+        "sellerGtin": "4015630067022",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 430,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 226,
+        "packBasis": "Accu-Chek Instant 50 strips form one retail box. The archived POS barcode agrees with the exact Seller option.",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -12606,7 +12740,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 5573
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-005668"
+        },
+        "approvalDigest": "4e5257df6fd6576619a4d4247b0818c0541f04c4a1fce1093b3ba004e2222ee7"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-50",
@@ -12729,7 +12871,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261122-08"
       },
       "bindings": [
         {
@@ -12806,7 +12949,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-35"
       },
       "bindings": [
         {
@@ -13016,7 +13160,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261126-42"
       },
       "bindings": [
         {
@@ -13048,7 +13193,8 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "reuseContinuationContractId": "sc-copy-review-20261122-18"
       },
       "bindings": [
         {
@@ -13134,7 +13280,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "41836462905",
+        "variationId": "311690776583",
+        "sellerGtin": "8859243308792",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 827,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 420,
+        "packBasis": "The current selected option and physical Seller carton label say 12 bottles. POS large factor 12 and carton barcode agree. The general Seller description still says 10.",
+        "posPackReadbackSha256": "a308eae0eede04f8b626a5f3e70b69eb0ecc78d0bd9802885030f0cbdc40bb6a",
+        "cartonPhotoSha256": "734a01cec8039c0d32e5ea40caf522d66407f33c30a6cb62c9354462f8fd6cb2",
+        "posCartonBarcode": "8859243308808",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -13149,7 +13309,7 @@
         "sourceIdentity": {
           "sourceSku": "IC-005939"
         },
-        "approvalDigest": "beca4d1f07c0bdfacf4890b3bd05e584f36597c4ae30e1842404786935addf5e"
+        "approvalDigest": "288b2309420d8ee5b36832f99e207bf6d8a40a89395ed70710d9eb9be201548a"
       }
     },
     {
@@ -17095,7 +17255,27 @@
         "sourceIdentity": {
           "sourceSku": "IC-005715"
         },
-        "approvalDigest": "25af0aeccaebe4fcd8e8791030afaa2c9bd28b1b55b81023b7a33894acac4135"
+        "approvalDigest": "9a49930a5354c699e59d17db9bf92d3b0cd778197789e2110574cf2722e1e279",
+        "approvedLabels": [
+          {
+            "productName": "มายบาซิน ซิงค์ พลัส / ซิงค์ เม็ดอมยกกล่อง 20 ซอง Mybacin Zinc Plus / Zinc",
+            "variant": "ลิ้นจี่ 20 ซอง",
+            "validFrom": "2026-12-09",
+            "listingId": "40085294524",
+            "variationId": "263031796529",
+            "sellerGtin": "8852294037024",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 870,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 447,
+            "packBasis": "Lychee 20-sachet box. Seller variant and its POS pack GTIN agree; prior reviewed order confirms twenty base sachets.",
+            "sellerSku": "IC-005715",
+            "posReadbackSha256": "aaf8f5c67539dd7c5aac77300c5974838d3443bffacb0f1bf89ce15bbcdd9581",
+            "reviewedAt": "2026-12-09T07:10:58.477Z"
+          }
+        ]
       }
     },
     {
@@ -17144,7 +17324,27 @@
         "sourceIdentity": {
           "sourceSku": "IC-004322"
         },
-        "approvalDigest": "b219088786b5f199dab7832aadb5ff524f0fceec14277d545826f62d54588e18"
+        "approvalDigest": "09100ce86b63fee3345fb478b84505e8c94c52572234d4ff66f05902e462efe3",
+        "approvedLabels": [
+          {
+            "productName": "มายบาซิน ซิงค์ พลัส / ซิงค์ เม็ดอมยกกล่อง 20 ซอง Mybacin Zinc Plus / Zinc",
+            "variant": "องุ่นมะนาว 20 ซอง",
+            "validFrom": "2026-12-09",
+            "listingId": "40085294524",
+            "variationId": "263031796525",
+            "sellerGtin": "8852294033057",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 872,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 447,
+            "packBasis": "Grape lime 20-sachet box. Seller variant and its POS pack GTIN agree; prior reviewed order confirms twenty base sachets.",
+            "sellerSku": "IC-004322",
+            "posReadbackSha256": "aaf8f5c67539dd7c5aac77300c5974838d3443bffacb0f1bf89ce15bbcdd9581",
+            "reviewedAt": "2026-12-09T07:10:58.477Z"
+          }
+        ]
       }
     },
     {
@@ -17193,7 +17393,27 @@
         "sourceIdentity": {
           "sourceSku": "IC-005366"
         },
-        "approvalDigest": "0ff95a37697f551cc40df6b059d69e37cad3d16251cd315578d23272abd423bb"
+        "approvalDigest": "35e07660cdfcfede9c266f1f804287bff4480b55a4748c17a131dcf1be24c7af",
+        "approvedLabels": [
+          {
+            "productName": "มายบาซิน ซิงค์ พลัส / ซิงค์ เม็ดอมยกกล่อง 20 ซอง Mybacin Zinc Plus / Zinc",
+            "variant": "สตรอว์เบอร์ฯ 20 ซอง",
+            "validFrom": "2026-12-09",
+            "listingId": "40085294524",
+            "variationId": "263031796528",
+            "sellerGtin": "8852294034023",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 871,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 447,
+            "packBasis": "Strawberry 20-sachet box. Seller variant and its POS pack GTIN agree; prior reviewed order confirms twenty base sachets.",
+            "sellerSku": "IC-005366",
+            "posReadbackSha256": "aaf8f5c67539dd7c5aac77300c5974838d3443bffacb0f1bf89ce15bbcdd9581",
+            "reviewedAt": "2026-12-09T07:10:58.477Z"
+          }
+        ]
       }
     },
     {
@@ -17242,7 +17462,27 @@
         "sourceIdentity": {
           "sourceSku": "IC-004321"
         },
-        "approvalDigest": "9073197f06295e3fe169f4aeb35f8be403e94f746f3e916e2387aaa1a07f870c"
+        "approvalDigest": "0d306d83ae5c4a3be518491c7604009675429b45ab5fa147a5166f2c98152ef2",
+        "approvedLabels": [
+          {
+            "productName": "มายบาซิน ซิงค์ พลัส / ซิงค์ เม็ดอมยกกล่อง 20 ซอง Mybacin Zinc Plus / Zinc",
+            "variant": "แบล็คเคอร์ฯ 20 ซอง",
+            "validFrom": "2026-12-09",
+            "listingId": "40085294524",
+            "variationId": "263031796524",
+            "sellerGtin": "8852294032050",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 869,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 447,
+            "packBasis": "Blackcurrant 20-sachet box. Seller variant and its POS pack GTIN agree; prior reviewed order confirms twenty base sachets.",
+            "sellerSku": "IC-004321",
+            "posReadbackSha256": "aaf8f5c67539dd7c5aac77300c5974838d3443bffacb0f1bf89ce15bbcdd9581",
+            "reviewedAt": "2026-12-09T07:10:58.477Z"
+          }
+        ]
       }
     },
     {
@@ -19525,8 +19765,19 @@
         "reviewSourceSha256": "18229c0423aaf6e057354252c50ad4522f98120964204f592d03b6f1e2aad9c2",
         "orderAllArchiveSha256": "316faa8049914ef55adbbd83176a50f822d9e5fe76126dffda0f83a618e12ca2",
         "basis": "exact_order_all_option_sku_reconciled_with_pos_004_pack_units",
-        "packBasis": "Zinc Plus 30 tablets are one retail jar.",
-        "posRetailUnitCode": "018"
+        "packBasis": "The same Seller variation ID still selects one 30-tablet jar. The current barcode matches POS 004 and the 1–2 Dec review.",
+        "posRetailUnitCode": "018",
+        "listingId": "56665551712",
+        "variationId": "406536636277",
+        "sellerGtin": "8856351001126",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 94,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 42,
+        "posReadbackSha256": "a308eae0eede04f8b626a5f3e70b69eb0ecc78d0bd9802885030f0cbdc40bb6a",
+        "revalidatedAt": "2026-12-09T07:10:58.477Z"
       },
       "bindings": [
         {
@@ -19541,7 +19792,7 @@
         "sourceIdentity": {
           "sourceSku": "IC-005992"
         },
-        "approvalDigest": "c7ddcbe285ebd404ee0a4d9d9aa05da97235b408ac2ea54761e4e217b45b62a1"
+        "approvalDigest": "6c7f4281c9a9449e28b59c32e2af213038981a77e1a9a6b035537a5ebf1e2744"
       }
     },
     {

@@ -236,7 +236,7 @@ test('the promoted SC approvals retain their individually reviewed SKU, ERP unit
   const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
   const promoted=data.reviewedCopySourceContracts.filter(c=>c.productReuse&&!c.productReuse.bundleAllocation
     &&c.contractId.startsWith('sc-copy-review-20261113-'));
-  expect(promoted).toHaveLength(47);
+  expect(promoted).toHaveLength(54);
   const resolve=buildReviewedCopyLineResolver(data);
   for(const c of promoted) {
     const item={name:c.productName,variant:c.variant,quantity:1,unitPrice:100,copySourceIdentity:{...c.productReuse.sourceIdentity}};
@@ -248,6 +248,52 @@ test('the promoted SC approvals retain their individually reviewed SKU, ERP unit
       matchingProvenance:{method:'reviewed_product_option',contractId:c.contractId}});
   }
 });
+
+test('all fifteen former order-only options resolve a new order through the confirmed current option',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const resolve=buildReviewedCopyLineResolver(data);
+  const historicalSuffixes=['03','04','05','06','10','27','39','40','43','44','49','52','54','59','60'];
+  for(const suffix of historicalSuffixes){
+    const old=data.reviewedCopySourceContracts.find(row=>row.contractId==='sc-copy-review-20261113-'+suffix);
+    const current=old.evidence.reuseContinuationContractId
+      ? data.reviewedCopySourceContracts.find(row=>row.contractId===old.evidence.reuseContinuationContractId) : old;
+    const labels=[current,...(current.productReuse.approvedLabels||[])];
+    for(const label of labels){
+      const order={...reusableFixture().order,orderNumber:'NEW-SC-ORDER-'+suffix,orderedAt:'2026-12-10T01:00:00Z'};
+      const item={name:label.productName,variant:label.variant,copySourceIdentity:{sourceSku:current.sourceSku}};
+      const {listingId,variationId}=current.evidence;
+      const identified={...item,copySourceIdentity:{...item.copySourceIdentity,listingId,variationId}};
+      const [{companySku,unit,quantityPerSale}]=current.components;
+      const match={sku:companySku,unit,factor:quantityPerSale,
+        matchingProvenance:{method:'reviewed_product_option',contractId:current.contractId}};
+      expect(resolve(SC,item,order,0)).toMatchObject(match);
+      expect(resolve(SC,identified,order,0)).toMatchObject(match);
+      expect(resolve(SC,{...identified,variant:label.variant+' — แพ็กเปลี่ยน'},order,0))
+        .toMatchObject({matchingReview:{status:'review'}});
+      expect(resolve(SC,{...identified,copySourceIdentity:{sourceSku:'WRONG',listingId,variationId}},order,0))
+        .toMatchObject({matchingReview:{status:'review'}});
+    }
+  }
+});
+
+test.each([
+  ['sc-copy-review-20261113-27','sc-copy-review-20261113-62','2026-11-10','2026-11-11','2026-11-12',10,12,'ขวด'],
+  ['sc-copy-review-20261113-44','sc-copy-review-20261203-orderall-pack-02','2026-11-26','2026-11-27','2026-12-01',1,1,'กระปุก'],
+])('the confirmed versions for %s preserve separate source evidence and hold the gap',
+  (oldId,currentId,lastOld,gap,firstCurrent,priorFactor,currentFactor,unit)=>{
+    const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+    const resolve=buildReviewedCopyLineResolver(data);
+    const old=data.reviewedCopySourceContracts.find(row=>row.contractId===oldId);
+    const current=data.reviewedCopySourceContracts.find(row=>row.contractId===currentId);
+    const order={...reusableFixture().order,orderNumber:'NEW-VERSION-REPLAY'};
+    const itemFor=row=>({name:row.productName,variant:row.variant,barcode:row.evidence.sellerGtin,
+      copySourceIdentity:{sourceSku:row.sourceSku,listingId:row.evidence.listingId,variationId:row.evidence.variationId}});
+    const on=date=>({...order,orderedAt:date+'T01:00:00Z'});
+    expect(resolve(SC,itemFor(old),on(lastOld),0)).toMatchObject({sku:old.sourceSku,unit,factor:priorFactor});
+    expect(resolve(SC,itemFor(current),on(firstCurrent),0)).toMatchObject({sku:current.sourceSku,unit,factor:currentFactor});
+    expect(resolve(SC,itemFor(old),on(gap),0)).toMatchObject({matchingReview:{status:'review'}});
+    expect(resolve(SC,itemFor(old),on(firstCurrent),0)).toMatchObject({matchingReview:{status:'review'}});
+  });
 
 test('the reviewed Air-X mint blister stays separate from the 50-blister option with the same SKU',()=>{
   const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
