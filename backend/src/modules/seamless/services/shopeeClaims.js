@@ -1,0 +1,120 @@
+const pool = require("../../../../db");
+const { readSchemaName } = require("../config");
+const { quoteIdentifier } = require("../tables");
+const { badRequest, notFound } = require("../errors");
+
+const statuses = ["เปิดเคส", "เช็กก่อนคีย์", "รอตรวจการคีย์", "รอลูกค้าตอบ", "รอรับคืน", "กำลังดำเนินการ", "ปิดแล้ว"];
+const kinds = ["ส่งผิดขนาด", "ส่งผิดสินค้า", "ส่งผิดรุ่น", "ส่งเกิน", "ส่งขาด", "รับคืน", "ตรวจสอบ SKU / จำนวน", "อื่น ๆ"];
+const schema = quoteIdentifier(readSchemaName(), "schema");
+const cases = `${schema}.shopee_claims`;
+const events = `${schema}.shopee_claim_events`;
+const caseFields = `id, to_char(claim_date, 'YYYY-MM-DD') AS date, kind, product,
+  order_ref AS "orderRef", summary, status, next_task AS task`;
+
+function text(value, label, limit, required = false) {
+  if (value == null && !required) return "";
+  if (typeof value !== "string" || value.length > limit || value.includes("\u0000") || (required && !value.trim())) {
+    throw badRequest(`กรุณาตรวจช่อง${label} (สูงสุด ${limit} ตัวอักษร)`);
+  }
+  return value.trim();
+}
+
+function date(value) {
+  if (typeof value !== "string" || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(value)) {
+    throw badRequest("กรุณาระบุวันที่ให้ถูกต้อง");
+  }
+  const parsed = new Date(`${value}T00:00:00Z`);
+  if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
+    throw badRequest("กรุณาระบุวันที่ให้ถูกต้อง");
+  }
+  return value;
+}
+
+function caseId(value) {
+  if (!/^CS-\d{3,10}$/.test(value)) throw notFound("ไม่พบเคสนี้");
+  const id = Number(value.slice(3));
+  if (id < 1 || id > 2147483647) throw notFound("ไม่พบเคสนี้");
+  return id;
+}
+
+function toCase(row) {
+  return { ...row, id: `CS-${String(row.id).padStart(3, "0")}` };
+}
+
+async function transaction(run) {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const value = await run(client);
+    await client.query("COMMIT");
+    return value;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+async function listCases() {
+  const { rows } = await pool.query(`SELECT ${caseFields} FROM ${cases}
+    ORDER BY (status = 'ปิดแล้ว'), updated_at DESC, id DESC`);
+  return rows.map(toCase);
+}
+
+async function detail(code) {
+  const { rows } = await pool.query(`SELECT ${caseFields}, original_notes AS notes,
+    (SELECT COALESCE(json_agg(json_build_object(
+      'id', e.id, 'date', to_char(e.event_date, 'YYYY-MM-DD'), 'time', left(e.event_time::text, 5),
+      'title', e.title, 'result', e.result, 'status', e.status, 'task', e.next_task, 'actor', e.actor
+    ) ORDER BY e.event_date ASC NULLS LAST, e.event_time ASC NULLS FIRST, e.id), '[]'::json)
+    FROM ${events} e WHERE e.claim_id = c.id) AS events
+    FROM ${cases} c WHERE id = $1`, [caseId(code)]);
+  if (!rows.length) throw notFound("ไม่พบเคสนี้");
+  return toCase(rows[0]);
+}
+
+function recordEvent(client, id, { day, time = null, title, result, status, task, actor }) {
+  return client.query(`INSERT INTO ${events}
+    (claim_id, event_date, event_time, title, result, status, next_task, actor)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [id, day, time, title, result, status || null, task, actor]);
+}
+
+async function createCase(input = {}, actor = "") {
+  const { kind, status } = input;
+  if (!kinds.includes(kind) || !statuses.includes(status)) throw badRequest("กรุณาเลือกประเภทปัญหาและสถานะ");
+  const day = date(input.date);
+  const product = text(input.product, "สินค้า", 160, true);
+  const orderRef = text(input.orderRef, "เลขออเดอร์", 80);
+  const summary = text(input.summary, "สิ่งที่เกิดขึ้น", 3000, true);
+  const task = text(input.task, "งานถัดไป", 500, true);
+  return transaction(async (client) => {
+    const { rows: [row] } = await client.query(`INSERT INTO ${cases}
+      (claim_date, kind, product, order_ref, summary, status, next_task)
+      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING ${caseFields}`, [day, kind, product, orderRef, summary, status, task]);
+    await recordEvent(client, row.id, { day, title: "เปิดเคส", result: summary, status, task, actor });
+    return toCase(row);
+  });
+}
+
+async function appendEvent(code, input = {}, actor = "") {
+  const id = caseId(code);
+  const day = date(input.date);
+  const time = text(input.time, "เวลา", 5);
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw badRequest("กรุณาตรวจเวลา");
+  const title = text(input.title, "เหตุการณ์", 160, true);
+  const result = text(input.result, "สิ่งที่ทำหรือผลที่ได้", 3000, true);
+  const status = text(input.status, "สถานะ", 60);
+  if (status && !statuses.includes(status)) throw badRequest("กรุณาตรวจสถานะ");
+  const task = text(input.task, "งานถัดไป", 500);
+  return transaction(async (client) => {
+    const { rows: [row] } = await client.query(`UPDATE ${cases}
+      SET status = COALESCE(NULLIF($2,''), status), next_task = COALESCE(NULLIF($3,''), next_task), updated_at = now()
+      WHERE id = $1 RETURNING ${caseFields}`, [id, status, task]);
+    if (!row) throw notFound("ไม่พบเคสนี้");
+    await recordEvent(client, id, { day, time: time || null, title, result, status, task: row.task, actor });
+    return toCase(row);
+  });
+}
+
+module.exports = { listCases, detail, createCase, appendEvent };
