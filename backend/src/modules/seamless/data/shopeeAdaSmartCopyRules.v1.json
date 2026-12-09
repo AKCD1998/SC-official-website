@@ -9876,7 +9876,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "42886503329",
+        "variationId": "381693868893",
+        "sellerSku": "630010134",
+        "sellerGtin": "8850172241419",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 803,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 408,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Vapex 2 mL one tube; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -9904,7 +9918,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 6397
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "630010134"
+        },
+        "approvalDigest": "4ca70957205024467f9980b6c128a5ff2426b4f08435ad4b2dcfb65dc052a832"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-12",
@@ -11203,7 +11225,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "50820994621",
+        "variationId": "441690086249",
+        "sellerSku": "IC-000409",
+        "sellerGtin": "4015630064151",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 428,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 226,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Accu-Chek Active 25 strips in one retail box; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -11211,7 +11247,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 2894
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-000409"
+        },
+        "approvalDigest": "d5563999df8b9c141d4e7e9bf51f1ab28067ecbce052358894a7675920f722d2"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-27",
@@ -11762,7 +11806,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "53871180636",
+        "variationId": "336699238599",
+        "sellerSku": "IC-000825",
+        "sellerGtin": "5000223490881",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 261,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 129,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "CICA-CARE 12 × 3 cm one sheet in one retail box; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -11770,7 +11828,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 3325
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-000825"
+        },
+        "approvalDigest": "f29592fe979d352105c917bbec94113fc9e33b04d29a112cf228bf8eee0a0a03"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-34",
@@ -12367,7 +12433,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "50820994621",
+        "variationId": "441690086248",
+        "sellerSku": "IC-005667",
+        "sellerGtin": "4015630066520",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 432,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 226,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Accu-Chek Guide 50 strips in one retail box; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -12375,7 +12455,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 5287
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-005667"
+        },
+        "approvalDigest": "a6af1057070137baf4bfeaa18729d6b23c24fb55559918f257427b9f880efce4"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-47",
@@ -12542,7 +12630,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "57920898658",
+        "variationId": "411684695949",
+        "sellerSku": "IC-002956",
+        "sellerGtin": "8859095902995",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 23,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 12,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Kleanglove black powder-free S one retail box of 100; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -12550,7 +12652,15 @@
           "sourceSha256": "53f99c8efcb01285f8fdc87cc5d46966f385a82cc6af3999d340d14cf3d3f585",
           "sourceRow": 5625
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-002956"
+        },
+        "approvalDigest": "b3ac22d9749bc3f0a272b29182736784e0e773b44ef6f054c67a0d65b9eb3d17"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-51",
@@ -12970,7 +13080,21 @@
         "reviewedAt": "2026-11-13T10:42:17+07:00",
         "masterSourceSha256": "4aca302a0ce7b32b161786ecf1cf4706aa15a052873551f161f178bc4d54f588",
         "reviewSourceSha256": "43b94a5deafc3f1882501a73f1e1cf2659a0f8dedeb4d8f68c042fe8909254e4",
-        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit"
+        "basis": "exact_order_all_sku_selected_pack_and_existing_pos_unit",
+        "listingId": "58120899139",
+        "variationId": "351684848745",
+        "sellerSku": "630010205",
+        "sellerGtin": "8859095900014",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 11,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 8,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Longmed dip test one kit per retail box; exact option and GTIN rechecked.",
+        "revalidatedAt": "2026-12-09T13:53:52+07:00"
       },
       "bindings": [
         {
@@ -12978,7 +13102,15 @@
           "sourceSha256": "82326f53eef3d715937a37b84bfc30c075d880a3524adba081c90784ab7c4625",
           "sourceRow": 131
         }
-      ]
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "630010205"
+        },
+        "approvalDigest": "e94d168fce2f18d3f97e55cfd8328404a3f9fde096ee2b1d975d5e8cbaff6d32"
+      }
     },
     {
       "contractId": "sc-copy-review-20261113-62",
@@ -15792,7 +15924,29 @@
         "sourceIdentity": {
           "sourceSku": "IC-000017"
         },
-        "approvalDigest": "13aec6aa8a421c935286548acaa4b6955d8ce8d754bdc735d3e183aef1a01cc6"
+        "approvalDigest": "2293bfd29a5e8bb997e29e29269bb5f0d5a6724c0111ff979a2d3982a993edd7",
+        "approvedLabels": [
+          {
+            "productName": "ลองเมด ผ้ายืดพันแผล 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Conforming Bandage",
+            "variant": "3 นิ้วConform 12ม้วน",
+            "validFrom": "2026-12-03",
+            "listingId": "52921941148",
+            "variationId": "326759525810",
+            "sellerSku": "IC-000017",
+            "sellerGtin": "8859095900564",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 316,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 164,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "001",
+            "packBasis": "12 rolls of 3 inch × 5 yd; Seller carton GTIN agrees with POS medium unit factor 12.",
+            "posPackReadbackSha256": "a7ebfe97a053621cf292395656c45e5d056d8823a7a193de2b1f379479d6f4d2",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -16380,7 +16534,29 @@
         "sourceIdentity": {
           "sourceSku": "IC-000018"
         },
-        "approvalDigest": "6e81d78a4f0c041e4974c3a532af2af2466c5a0f31eaa7e5aca674c04cfee47f"
+        "approvalDigest": "a87b8d0794e3376f3104cee9ed0ba8f17d9a16a11f9519fe42d5198910798c5f",
+        "approvedLabels": [
+          {
+            "productName": "ลองเมด ผ้ายืดพันแผล 2 3 4 6 นิ้ว ยาว 5 หลา 1 กล่อง 12 ม้วน Longmed Conforming Bandage",
+            "variant": "2 นิ้วConform 12ม้วน",
+            "validFrom": "2026-12-06",
+            "listingId": "52921941148",
+            "variationId": "326759525809",
+            "sellerSku": "IC-000018",
+            "sellerGtin": "8859095900557",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 315,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 164,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "001",
+            "packBasis": "12 rolls of 2 inch × 5 yd; Seller carton GTIN agrees with POS medium unit factor 12.",
+            "posPackReadbackSha256": "a7ebfe97a053621cf292395656c45e5d056d8823a7a193de2b1f379479d6f4d2",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -17805,7 +17981,28 @@
         "sourceIdentity": {
           "sourceSku": "IC-001984"
         },
-        "approvalDigest": "7205062f0cd0304ba2ce25fc6d7061431779629c23c8906d608041aa535d9a4a"
+        "approvalDigest": "0ca55f0639e8a04386d5285e8e1735ac041be9fc2c735e984ed12f43e2b6a33d",
+        "approvedLabels": [
+          {
+            "productName": "อุปกรณ์ล้างจมูก คลีนแอนด์แคร์ จุก 2 ชิ้น นุ๊มนุ่ม อุปกรณ์ต่อขวด และชุดคิท Klean&Kare Nasal Connect Nasal Kit",
+            "variant": "นุ๊มนุ่ม",
+            "validFrom": "2026-12-07",
+            "listingId": "45972218428",
+            "variationId": "366772226036",
+            "sellerSku": "IC-001984",
+            "sellerGtin": "8854060901119",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 669,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 340,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "001",
+            "packBasis": "Numnum single silicone tip, one per blister; GTIN agrees with POS unit.",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -17907,7 +18104,28 @@
         "sourceIdentity": {
           "sourceSku": "IC-000023"
         },
-        "approvalDigest": "d6a4f07d900eb65d3797bf6be10c21b3b78b046e169366cdbdddd7fa92b48319"
+        "approvalDigest": "1fc5fd7fd314099a9c17ee3afad38950434981406d28c3e7747a38d6cd26d89c",
+        "approvedLabels": [
+          {
+            "productName": "Air-X แอร์เอ็กซ์ 3 รส ส้ม มินต์ มะนาว แผง 10 เม็ด",
+            "variant": "Air-x รสมะนาว",
+            "validFrom": "2026-12-08",
+            "listingId": "53165692767",
+            "variationId": "381685694462",
+            "sellerSku": "IC-000023",
+            "sellerGtin": "8852673000359",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 305,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 157,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "008",
+            "packBasis": "Lime 10 tablets in one blister; variant ID/GTIN and former review agree. The 50-blister box is a separate option.",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -17958,7 +18176,28 @@
         "sourceIdentity": {
           "sourceSku": "630010147"
         },
-        "approvalDigest": "7f0dfb556fb5f4ee6b73615a813acb57183249a406e631e0425137ca40deeabe"
+        "approvalDigest": "10add0b8cc688e34814bcc5d59a48c775b2491a51ac86c1850c193a2eaa785d9",
+        "approvedLabels": [
+          {
+            "productName": "Air-X แอร์เอ็กซ์ 3 รส ส้ม มินต์ มะนาว แผง 10 เม็ด",
+            "variant": "Air-x รสส้ม",
+            "validFrom": "2026-12-08",
+            "listingId": "53165692767",
+            "variationId": "381685694461",
+            "sellerSku": "630010147",
+            "sellerGtin": "8852673000205",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 304,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 157,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "008",
+            "packBasis": "Orange 10 tablets in one blister; variant ID/GTIN and former review agree. The 50-blister box is a separate option.",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -18198,7 +18437,28 @@
         "sourceIdentity": {
           "sourceSku": "630010148"
         },
-        "approvalDigest": "1c79e327b1751dd2401e0c8006217b0aceb5a44623e3136823e2f9a16a418e18"
+        "approvalDigest": "3676da2fafbca046b8b1eb9a4b778a836bc45270475a3c4a16d667d1e71d56ac",
+        "approvedLabels": [
+          {
+            "productName": "Air-X แอร์เอ็กซ์ 3 รส ส้ม มินต์ มะนาว แผง 10 เม็ด",
+            "variant": "Air-x รสมิ้นต์",
+            "validFrom": "2026-12-08",
+            "listingId": "53165692767",
+            "variationId": "381685694464",
+            "sellerSku": "630010148",
+            "sellerGtin": "8852673000144",
+            "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+            "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+            "sellerSourceRow": 307,
+            "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 157,
+            "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+            "posUnitCode": "008",
+            "packBasis": "Mint 10 tablets in one blister; variant ID/GTIN and former review agree. The 50-blister box is a separate option.",
+            "reviewedAt": "2026-12-09T13:53:52+07:00"
+          }
+        ]
       }
     },
     {
@@ -19882,6 +20142,1668 @@
           "sourceSku": "IC-004827"
         },
         "approvalDigest": "68b3637f5803d99b46c1de1e7085536b9d5488409353971c027fa62c3259306c"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-02",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "สเปรย์น้ำทะเลพ่นจมูกสำหรับเด็ก มาร์ เบบี้ โนส 100 มล. อควา มาริส เบบี้ 50 มล. Mar Baby Nose Aqua Maris Baby",
+      "variant": "มาร์ 100 มล.",
+      "sourceSku": "IC-002641",
+      "components": [
+        {
+          "companySku": "IC-002641",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ มาร์เบบี้โนสนาซอลสเปร์ย 100 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "4897003381566"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45217876223",
+        "variationId": "381511261693",
+        "sellerSku": "IC-002641",
+        "sellerGtin": "4897003381566",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 722,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 367,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Selected Mar 100 mL; one bottle and retail box count as one POS กล่อง with the same GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "9b87218395bf0ef4727121c2c796241a4ff601de1929236739b4a5e78d6b4134",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 476
+        },
+        {
+          "fingerprint": "c7efebd108800f70c7faa51a0adf582ca6130a993ddf766fc3b659d1458f22a1",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 523
+        },
+        {
+          "fingerprint": "77d2fc8b29e33a4516be83229ada094e76f6495fdc769369e4efe1a6b49544a2",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 582
+        },
+        {
+          "fingerprint": "e2704ea834dd323911ad0e27f5a23cd9678227ea0b0ad8c1d2f4fdcb6b709d0e",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 738
+        },
+        {
+          "fingerprint": "0fd8a1142b38efc06a3c65d2e20b6fa35c7d6e10dd0a16a1611e7ebb4133ca72",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 755
+        },
+        {
+          "fingerprint": "6dd88bf9103707bd3b43c447eb462366ee0d699251373447efd418dcfd00bf4d",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 800
+        },
+        {
+          "fingerprint": "36b5fa87f95325d350b7e706d39ae527bd4c9c84434221a6194ffe23f082e7a3",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1093
+        },
+        {
+          "fingerprint": "d53fee3f7725d8f88b5f5d446adf2f5e8d6376f00de88cd6a38cafc9cf2fa861",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1222
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-002641"
+        },
+        "approvalDigest": "6bb389812518144d6052f4905c7abb1e99da66987c97593818d20bb276b04b66"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-03",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เคาน์เตอร์เพน เอชอาร์ เซียงเพียว รีลีฟครีม เอชอาร์ นีโอติก้า บาล์ม เอชเอช 25/32/100 กรัม 1 หลอด",
+      "variant": "เคาน์เตอร์เพน HR25ก",
+      "sourceSku": "IC-006256",
+      "components": [
+        {
+          "companySku": "IC-006256",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เคาน์เตอร์เพน เอชเอชอาร์ 25 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8995201801810"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49622492371",
+        "variationId": "346797701807",
+        "sellerSku": "IC-006256",
+        "sellerGtin": "8995201801810",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 506,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 257,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Seller specifies one 25 g tube; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f8b215a28c34e7bb095b79afef7d451a7e8b7966c93afaadc3e33ed4ea10697b",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5044
+        },
+        {
+          "fingerprint": "79b6ab74ff0b9dc50cab18b59dbaabf8f06392caba3034e073f8ca1197cc967c",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5045
+        },
+        {
+          "fingerprint": "1e4f44da3d987e56a98b3def69882680ff60c225e2ab5fff3c4c98b4628d8612",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5680
+        },
+        {
+          "fingerprint": "38f5d28a6360109ebd30ced60d436977386e659e8fb40f6d5d2a1ede6414679a",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 6186
+        },
+        {
+          "fingerprint": "c99d2401f4843f6117e91858e59ebc82c1ae9998ea77b3174303923e4dcd1430",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 193
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-006256"
+        },
+        "approvalDigest": "30ba61e8db2112b766d0d9e62ce655651b2c960f5bd7ed6dcb0a78aece9aefc2"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-04",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อุปกรณ์ล้างจมูก คลีนแอนด์แคร์ จุก 2 ชิ้น นุ๊มนุ่ม อุปกรณ์ต่อขวด และชุดคิท Klean&Kare Nasal Connect Nasal Kit",
+      "variant": "Nasal Connect",
+      "sourceSku": "IC-003676",
+      "components": [
+        {
+          "companySku": "IC-003676",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ อุปกรณ์ต่อขวดล้างจมูก คลีนแอนด์แคร์ 1 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8854060904349"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45972218428",
+        "variationId": "366772226037",
+        "sellerSku": "IC-003676",
+        "sellerGtin": "8854060904349",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 670,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 340,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "001",
+        "packBasis": "Nasal Connect single attachment, one per retail blister; GTIN agrees with POS unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f0690ce4b3ea6db7babc1070053f45270096e1bc088096ad55419249f5816784",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 481
+        },
+        {
+          "fingerprint": "aa68c4dc5aa48e28e802180073c5f4f56d034060203f58f251398b79c9ea8463",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 723
+        },
+        {
+          "fingerprint": "c89b5aed6cac5f87dd8b68f252b75ac576eb69e5f3aeb3c3d918f81f831bb906",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 906
+        },
+        {
+          "fingerprint": "fd9b2b33167d3604c18d69254d3c46adc5279ea58d1f716ec43a7cca55b71874",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1021
+        },
+        {
+          "fingerprint": "09e1022e120c012e3f865a9b35aa896ca3522e3b6c17daa6b050cb5f147fa2f4",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1224
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-003676"
+        },
+        "approvalDigest": "545f9bb4eaa449edf9c85efb39c4fb9937eebe97efd4539a410dfd6450734a95"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-05",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี คลีนเซอร์ สมูทติ้ง ไฮเดรติ้ง โฟมมิ่ง วิตามินซี ครีมทูโฟม CeraVe Cleanser 88/473 มล.",
+      "variant": "ไฮเดรติ้ง 88 มล.",
+      "sourceSku": "IC-005802",
+      "components": [
+        {
+          "companySku": "IC-005802",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ไฮเดรติ้ง คลีนเซอร์ สำหรับผิวแห้ง 88 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875597326"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "55022387660",
+        "variationId": "321793048455",
+        "sellerSku": "IC-005802",
+        "sellerGtin": "3337875597326",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 215,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 105,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "004",
+        "packBasis": "Hydrating 88 mL sold as one bottle; variation GTIN agrees with POS bottle."
+      },
+      "bindings": [
+        {
+          "fingerprint": "1d33293f25a7ea66b619fceefed55357458f1340dd51d46b9525b96e9a47b5ba",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 3877
+        },
+        {
+          "fingerprint": "ad528cb528c9085801375d00ee07042d6b1774a9ff4df0b8aad4aa941e48a440",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5284
+        },
+        {
+          "fingerprint": "8118170b6414caa71040a3aa9afbe5837fddab90a78c7fc8190a35ba7f01a24e",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 567
+        },
+        {
+          "fingerprint": "3dcd460f64eaa97e8d3ee198ffc0cec3b9a90779b174368005b3a9c8dc0ff729",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 826
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-005802"
+        },
+        "approvalDigest": "78fd3b0162dd396ba1dc6735dfe0d2e98d685ae01e221b56e08e6a6c466cf31d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-07",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลา โรช-โพเซย์ ซิคาพลาส โบม บี5+ La Roche-Posay Cicaplast Baume B5+ 15/40/100 มล.",
+      "variant": "B5+ 15 มล.",
+      "sourceSku": "IC-005447",
+      "components": [
+        {
+          "companySku": "IC-005447",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ ลา โรช โพเซย์ ซิคาพลาส โบม บี5+ 15 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875816779"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "47322481961",
+        "variationId": "446796005098",
+        "sellerSku": "IC-005447",
+        "sellerGtin": "3337875816779",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 606,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 308,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "B5+ 15 mL one tube; matched GTIN is one POS retail box containing that tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "759ebc274224d3b5ab06d726a67d176168edcca0439b2bc84698f96d6d50aebb",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 3974
+        },
+        {
+          "fingerprint": "769580b445560d1b6c1aa9e2c7c19e4dc2d29fb76fe328c1c4e0b7959f9aff08",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 4411
+        },
+        {
+          "fingerprint": "11ffbe4f65f835ff8e142e72ec950130db1b64587b3cd394b7d41927cc25fd53",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 869
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-005447"
+        },
+        "approvalDigest": "28ba9e81c47cb55e2813bbde6f81f3d1777c4829904c39446c53c931963e46c3"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-08",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "วิชี่ เดอร์คอส แชมพู สูตรสีเขียวและสีแดง 200 มล. Vichy Dercos Shampoo 1 ขวด",
+      "variant": "เขียว Anti-Dandruff",
+      "sourceSku": "IC-005446",
+      "components": [
+        {
+          "companySku": "IC-005446",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ วิชี่ เดอคอส แอนตี้ แดนดรัฟ แชมพู 200 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337871330286"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "52622429061",
+        "variationId": "421796623845",
+        "sellerSku": "IC-005446",
+        "sellerGtin": "3337871330286",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 325,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 170,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "004",
+        "packBasis": "Green Anti-Dandruff 200 mL one bottle; GTIN agrees with POS bottle."
+      },
+      "bindings": [
+        {
+          "fingerprint": "2286d05b6a307057975c0640e7db158d9023439cf781f29e145265f6d046b259",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 4607
+        },
+        {
+          "fingerprint": "77f4bcc0df42e048dc21f6f7b9e561d217c03b6943b675d17ca7d082cee3e224",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5148
+        },
+        {
+          "fingerprint": "b4a5a1fbba3c781d53638287a5a74b38804c78b3c873a0b00f4bf8c36a817cd8",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5850
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-04",
+        "sourceIdentity": {
+          "sourceSku": "IC-005446"
+        },
+        "approvalDigest": "37efec989c43c4c69268908bd2545e214b53425c23bf89ea9486a430e071dcdd"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-09",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "วันเกิร์ด เบลสิด เกิร์ด และกัททูร์ ดูอัล แบบซอง 10 มล. One Gerd Belcid Gerd Guttru Dual",
+      "variant": "วันเกิร์ด 1 ซอง",
+      "sourceSku": "IC-002441",
+      "components": [
+        {
+          "companySku": "IC-002441",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ วันเกิร์ด 10  มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852673000830"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "57515692979",
+        "variationId": "446341698205",
+        "sellerSku": "IC-002441",
+        "sellerGtin": "8852673000830",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 52,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 26,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "002",
+        "packBasis": "One Gerd 10 mL single sachet; selected option, description and GTIN agree with POS sachet."
+      },
+      "bindings": [
+        {
+          "fingerprint": "978c227c0949a8c9e7280e8ddaf061eb1f8f0fe5ae6e8155d40fad663e75241b",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5354
+        },
+        {
+          "fingerprint": "78e57797a9f9df0aa449731ccd9d86963f2d6da175dc979e35094de8cff6f080",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 432
+        },
+        {
+          "fingerprint": "13c749b40da62338a963606f7160a06524c920363f0ebd1553182521217e366b",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 987
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-002441"
+        },
+        "approvalDigest": "db9512c1e673899548640b8ff1f5ba66663019797b96ad6b27b5ec33d9fe811c"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-10",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "NanoMed อุปกรณ์ประคบเย็นและร้อน CSI-CH-1 160 450 700 และหมอนเจลเย็น Cool Kids",
+      "variant": "เล็ก 160 กรัม",
+      "sourceSku": "IC-000457",
+      "components": [
+        {
+          "companySku": "IC-000457",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ อุปกรณ์ประคบร้อนเย็น นาโนเมด18x9 ซม 1 กล่อง",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8857121193362"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "46622677760",
+        "variationId": "446810984823",
+        "sellerSku": "IC-000457",
+        "sellerGtin": "8857121193362",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 629,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 324,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "NanoMed CSI-CH-1 160 g one boxed set; variation GTIN agrees with POS retail box."
+      },
+      "bindings": [
+        {
+          "fingerprint": "5b38c289aa6379c79ad14866222286d5682cfa5df62ad423531fa64f01b05f6d",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5999
+        },
+        {
+          "fingerprint": "d5bd217a2fcef45e2af5352caaf5f8f550ba1190549957c22dcf0bbd2cf048f3",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 6069
+        },
+        {
+          "fingerprint": "472effa4bb01c1c59ea089ae33963ed7c938dbcda5b4eb85bcd0bccf30503f2f",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 678
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-06",
+        "sourceIdentity": {
+          "sourceSku": "IC-000457"
+        },
+        "approvalDigest": "f2c5b42ecfb09cab8c2ad25e9ed9f86f79b12beefee05d89b0e58bd2d2b2486f"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-11",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี มอยซ์เจอไรซิ่ง ครีมบำรุงผิวหน้าและผิวกาย CeraVe Moisturising Cream 50 มล. / 454 กรัม",
+      "variant": "ครีม 454 กรัม",
+      "sourceSku": "IC-004835",
+      "components": [
+        {
+          "companySku": "IC-004835",
+          "quantityPerSale": 1,
+          "unit": "กระปุก",
+          "productName": "สามัญ เซราวี มอยซ์เจอไรซิ่ง ครีม 454 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875597388"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "44872516509",
+        "variationId": "411793728505",
+        "sellerSku": "IC-004835",
+        "sellerGtin": "3337875597388",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 750,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 380,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "018",
+        "packBasis": "Moisturising Cream 454 g one jar; GTIN agrees with POS jar."
+      },
+      "bindings": [
+        {
+          "fingerprint": "d2c226d5ede8c3988e4291d29fbe58219a1b66fdbb5fc9c3c8ea0249d592281b",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 4324
+        },
+        {
+          "fingerprint": "5067557df860ce8da28a28834792e2bbec752da73a92bfb4bcb6b58cf4fba589",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 4418
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-03",
+        "sourceIdentity": {
+          "sourceSku": "IC-004835"
+        },
+        "approvalDigest": "e28e8135cbdd1e8a23de19f082dbf6e8670738782304a2968bd0d77488785a1d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-15",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "วิชี่ เดอร์คอส แชมพู สูตรสีเขียวและสีแดง 200 มล. Vichy Dercos Shampoo 1 ขวด",
+      "variant": "แดง Energy+Aminexil",
+      "sourceSku": "IC-005508",
+      "components": [
+        {
+          "companySku": "IC-005508",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ วิชี่ เดอร์คอส เอนเนอร์จี อะมิเน็คซิล แชมพู 200 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337871311292"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "52622429061",
+        "variationId": "421796623846",
+        "sellerSku": "IC-005508",
+        "sellerGtin": "3337871311292",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 326,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 170,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Red Energy+Aminexil 200 mL one boxed bottle; variation GTIN agrees with POS retail box; separate Seller listing explicitly states one bottle in carton."
+      },
+      "bindings": [
+        {
+          "fingerprint": "c0531c62d4e90fad03e6ec9e5a40dca091fce7115eec12c85cd5afdb1dfe54a6",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5016
+        },
+        {
+          "fingerprint": "fdcaa3abf81a5b51e5c2ebb245abd266a0559771a4e0af2e9edbe6f08038245a",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5942
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-005508"
+        },
+        "approvalDigest": "2016c55cbf0506df9bcd76f0d359171804bba034baff8bf9c98fe3b9ae1bb83f"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-17",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "วันเกิร์ด เบลสิด เกิร์ด และกัททูร์ ดูอัล แบบซอง 10 มล. One Gerd Belcid Gerd Guttru Dual",
+      "variant": "เบลสิด เกิร์ด 1 ซอง",
+      "sourceSku": "IC-003092",
+      "components": [
+        {
+          "companySku": "IC-003092",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ เบสิด เกิร์ด ซัสเพนชั่น รส ราสเบอรี่ 10 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852662200555"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "57515692979",
+        "variationId": "426809998904",
+        "sellerSku": "IC-003092",
+        "sellerGtin": "8852662200555",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 53,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 26,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "002",
+        "packBasis": "Belcid Gerd 10 mL single sachet; selected option, description and GTIN agree with POS sachet."
+      },
+      "bindings": [
+        {
+          "fingerprint": "a527fb88d4109b72b8b2b59754297a323049e27643f4b3d367cfed5d530d470c",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5358
+        },
+        {
+          "fingerprint": "8d7c633bdd8a5f5c5ced40e66dd11feb5ad4eb3ad538d5a226467c957f60e2cf",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5854
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-003092"
+        },
+        "approvalDigest": "e12503427cc19b4e6f970ac37e17f4376dd72864dee22066467be48e6aaa603f"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-18",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เคาน์เตอร์เพน เอชอาร์ เซียงเพียว รีลีฟครีม เอชอาร์ นีโอติก้า บาล์ม เอชเอช 25/32/100 กรัม 1 หลอด",
+      "variant": "เคาน์เตอร์เพน HR100ก",
+      "sourceSku": "IC-006255",
+      "components": [
+        {
+          "companySku": "IC-006255",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เคาน์เตอร์เพน เอชเอชอาร์ 100 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8995201801827"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49622492371",
+        "variationId": "346797701808",
+        "sellerSku": "IC-006255",
+        "sellerGtin": "8995201801827",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 507,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 257,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Counterpain HR 100 g one tube; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "08a7e8e52de1d2c037308c0260f252933bf8edd958449039fa64e7305988fe3a",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5481
+        },
+        {
+          "fingerprint": "5e155179607fc4a9a9f90b068b63a4af0d9268c413a6f28959f7cd1c5d796cd6",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5855
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-006255"
+        },
+        "approvalDigest": "0bb65cca533076ea3cee6fba9924f3bf2f8ff811ff5c7422ea0fab4b0417ddfe"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-19",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี คลีนเซอร์ สมูทติ้ง ไฮเดรติ้ง โฟมมิ่ง วิตามินซี ครีมทูโฟม CeraVe Cleanser 88/473 มล.",
+      "variant": "สมูทติ้ง 473 มล.",
+      "sourceSku": "IC-004832",
+      "components": [
+        {
+          "companySku": "IC-004832",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ เซราวี เอสเอ สมูทติ้ง คลีนเซอร์ 473 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875795456"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "55022387660",
+        "variationId": "321793048454",
+        "sellerSku": "IC-004832",
+        "sellerGtin": "3337875795456",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 214,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 105,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "004",
+        "packBasis": "SA Smoothing Cleanser 473 mL one bottle; GTIN agrees with POS bottle."
+      },
+      "bindings": [
+        {
+          "fingerprint": "550f0b26b8da1b1683bb0f2cc02ab4c01f70e56f831b9f601932c64a46593ce0",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5521
+        },
+        {
+          "fingerprint": "1b6ed6aa831bc6e1b63c8d026f783b8e97c19119cb2730048b8da16afdfd4382",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 155
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-004832"
+        },
+        "approvalDigest": "9324c73113f03c206d066c27891a39fc8a4558135ab19935d3e4bf045686c4df"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-20",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เคาน์เตอร์เพน เอชอาร์ เซียงเพียว รีลีฟครีม เอชอาร์ นีโอติก้า บาล์ม เอชเอช 25/32/100 กรัม 1 หลอด",
+      "variant": "นีโอติก้า HH25ก",
+      "sourceSku": "IC-006218",
+      "components": [
+        {
+          "companySku": "IC-006218",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ นีโอติก้า บาล์ม เอชเอช 25 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8851473013385"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49622492371",
+        "variationId": "346797701811",
+        "sellerSku": "IC-006218",
+        "sellerGtin": "8851473013385",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 505,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 257,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Neotica HH 25 g one tube; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "3223b5875a583f7c0417fa664985258a734a0e969e8a98fe2aaaa5c6a49067ec",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5558
+        },
+        {
+          "fingerprint": "ee0f171abc6ee39b3e21db77aefcf4c7da594ecacea78623d1aa46a96246645b",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5856
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-05",
+        "sourceIdentity": {
+          "sourceSku": "IC-006218"
+        },
+        "approvalDigest": "0b7bd1a1da7ed534396b241b89f98e30b7803339ffa47c71500ccf4162a646a8"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-22",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "NanoMed อุปกรณ์ประคบเย็นและร้อน CSI-CH-1 160 450 700 และหมอนเจลเย็น Cool Kids",
+      "variant": "กลาง 450 กรัม",
+      "sourceSku": "IC-000458",
+      "components": [
+        {
+          "companySku": "IC-000458",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ อุปกรณ์ประคบร้อนเย็น นาโนเมด 28x13.5 ซม 1 กล่อง",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859255100490"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "46622677760",
+        "variationId": "446810984820",
+        "sellerSku": "IC-000458",
+        "sellerGtin": "8859255100490",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 630,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 324,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "NanoMed CSI-CH-1 450 g one boxed set; variation GTIN agrees with POS retail box."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f367d962fa11f311629b1c0ca47da9b7db679ed74b3ef994bc33cefa1e4e7a7e",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 504
+        },
+        {
+          "fingerprint": "6f53cdf5d5caba4bccba3a289a46b42e5d91cc8062f4e5a649a7cff9fdbc196e",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 677
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-000458"
+        },
+        "approvalDigest": "b821dad8e58377e77d49faef9f6b0ca18c176b21edc0e8683258792836e11432"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-23",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "แฟรี่เมด สายให้อาหารซิลิโคน เบอร์ 14 และ 16 Fr ยาว 125 ซม. กล่อง 10 เส้น Fairymed Stomach Tube",
+      "variant": "16 Fr กล่อง 10 เส้น",
+      "sourceSku": "IC-004872",
+      "components": [
+        {
+          "companySku": "IC-004872",
+          "quantityPerSale": 10,
+          "unit": "ชิ้น",
+          "productName": "สามัญ สายให้อาหารซิลิโคน แฟรี่เมด เบอร์16 1 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "6974429972153"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "52721996524",
+        "variationId": "401764042390",
+        "sellerSku": "IC-004872",
+        "sellerGtin": "6974429972160",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 322,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 168,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "001",
+        "packBasis": "Fairymed 16 Fr carton label records GTIN 6974429972160 and box is marked 10/box. Individual 16 Fr 1/bag label is 6974429972153, the POS base piece. The unrelated POS ×3 unit has another barcode.",
+        "packagingPhotosSha256": {
+          "outer": "897fecb32e4cf876ee0700bfc63fa20a49e31316958a280ef681748a45b4de92",
+          "inner": "4468721a40f50a3b36ee14b6347d903c11390c9aaadaae94fe70f105e1e5b334",
+          "quantity": "406ed14b3aae7138771eb25deefee677db73fd97cce9158079f5770db1ae752a"
+        },
+        "posPackReadbackSha256": "a7ebfe97a053621cf292395656c45e5d056d8823a7a193de2b1f379479d6f4d2"
+      },
+      "bindings": [
+        {
+          "fingerprint": "e5ccaf1a8b23cfc899c80e752746daefbcb48fa7a56b23a1bf9ca6d4b8147960",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 841
+        },
+        {
+          "fingerprint": "5a18f230022bc777e5d8f007256ac7ef1073d2c8ff7cf4f8fe545c8583ec0bfe",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 846
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-08",
+        "sourceIdentity": {
+          "sourceSku": "IC-004872"
+        },
+        "approvalDigest": "a4b2781f1b61704305a0b8fbb5b63150dd6bea56fb0bb18a8ecc89b6b1858706"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-26",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี โลชั่น มอยซ์เจอไรซิ่ง อินเทนซีฟ เฟเชียล PM CeraVe Moisturising Lotion 52/88/236/473 มล.",
+      "variant": "มอยส์ 473 มล.",
+      "sourceSku": "IC-004828",
+      "components": [
+        {
+          "companySku": "IC-004828",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ เซราวี มอยซ์เจอไรซิ่ง โลชั่น 473 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875597395"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45972513784",
+        "variationId": "416794032456",
+        "sellerSku": "IC-004828",
+        "sellerGtin": "3337875597395",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 665,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 339,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "004",
+        "packBasis": "Moisturising Lotion 473 mL one pump bottle; GTIN agrees with POS bottle."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f3a892733898148a3a5ab94b54f497f084e1c6379762afd3c9790086398a4f8b",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 4482
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-04",
+        "sourceIdentity": {
+          "sourceSku": "IC-004828"
+        },
+        "approvalDigest": "8ed60cedcacb5f396e89cfdb32346083cd3e94be6f85ae2fc0f1dd71b9cb03f5"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-27",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Durex ดูเร็กซ์ ถุงยางอนามัย 3 ชิ้น/กล่อง",
+      "variant": "คอมฟอร์ท 1 กล่อง",
+      "sourceSku": "IC-002570",
+      "components": [
+        {
+          "companySku": "IC-002570",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ ถุงยางดูเร็กซ์คอมฟอร์ท 56 มม 3 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850163000452"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49315394404",
+        "variationId": "406558669088",
+        "sellerSku": "IC-002570",
+        "sellerGtin": "8850163000452",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 523,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 264,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "003",
+        "packBasis": "Comfort 56 mm one retail box of three; selected option says one box and GTIN agrees with POS box."
+      },
+      "bindings": [
+        {
+          "fingerprint": "d28ce8ded3f85f8afa80fa1a4b7149be8797181ce7e586906973aaf804fda3f3",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5715
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-06",
+        "sourceIdentity": {
+          "sourceSku": "IC-002570"
+        },
+        "approvalDigest": "e9c2a73dc600a8be881c8a191f19760d8d2f3dca6ff2775ef1d5ec62c524a019"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-28",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "บีแพนเธน ออยเมนต์ 30/50/100 กรัม และเซนซิเดิร์ม ครีม 20/50 กรัม (Bepanthen)",
+      "variant": "ออยเมนต์ 50 กรัม",
+      "sourceSku": "IC-000481",
+      "components": [
+        {
+          "companySku": "IC-000481",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ บีแพนเธนออยเมนต์ 50 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850172243048"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "52564345285",
+        "variationId": "401532221527",
+        "sellerSku": "IC-000481",
+        "sellerGtin": "8850172243048",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 336,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 174,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Bepanthen Ointment 50 g one retail tube in carton, separate from Sensiderm; selected GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "44d2ee23d60e284616d3cc858595626bbb161f594204df40673da2bb50f2b171",
+          "sourceSha256": "0cb32452d54295f6fdf609c1df7ca1115276a5be7ae5e5d49267af940552ca55",
+          "sourceRow": 5990
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-06",
+        "sourceIdentity": {
+          "sourceSku": "IC-000481"
+        },
+        "approvalDigest": "30fe2a074d373788559a198e20fe04a6ff5010e65f007833127a2b4ec097dfa7"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-29",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "มามารีน ผลิตภัณฑ์เสริมอาหารชนิดน้ำ 120 มล. เลือกสูตร Bio-C Elderberry Omega-3 Mamarine",
+      "variant": "ม่วง Elderberry",
+      "sourceSku": "IC-001634",
+      "components": [
+        {
+          "companySku": "IC-001634",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ มามารีนคิดส์ ไบโอซี พลัส เอลเดอร์เบอร์รี่ 120 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8858757011327"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "52221612973",
+        "variationId": "401736123437",
+        "sellerSku": "IC-001634",
+        "sellerGtin": "8858757011327",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 344,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 179,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "004",
+        "packBasis": "Mamarine Elderberry 120 mL one bottle; GTIN agrees with POS bottle."
+      },
+      "bindings": [
+        {
+          "fingerprint": "ca17e716e08c8b5dc843b7999ca5fe6048226998db834333141016c9ff1461eb",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 15
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-001634"
+        },
+        "approvalDigest": "f93cdfa6409e19a2585f04e27a643f519ea7f3d1907f16a7ad9065413648e10a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-30",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เคาน์เตอร์เพน เอชอาร์ เซียงเพียว รีลีฟครีม เอชอาร์ นีโอติก้า บาล์ม เอชเอช 25/32/100 กรัม 1 หลอด",
+      "variant": "เซียงเพียว HR32ก",
+      "sourceSku": "IC-005742",
+      "components": [
+        {
+          "companySku": "IC-005742",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เซียงเพียว รีลีฟ ครีม เอชอาร์ 32 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850109116117"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49622492371",
+        "variationId": "346797701809",
+        "sellerSku": "IC-005742",
+        "sellerGtin": "8850109116117",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 508,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 257,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Siangpure Relief HR 32 g one tube; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "29b5e320f46116d11391bb2d511ae201dbe037779867904e68b154430a9977e1",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 436
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-005742"
+        },
+        "approvalDigest": "ad055fc9c5f420e3c00fc28959c8cdc1d8c47388a9af3aca708813a15ea9a77a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-31",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "NanoMed Cool Kids Color Changing คูลคิดส์ คัลเลอร์ เชนจิง แผ่นเจลเปลี่ยนสี 6 หรือ 12 แผ่น",
+      "variant": "กล่องเล็ก 6 แผ่น",
+      "sourceSku": "IC-005882",
+      "components": [
+        {
+          "companySku": "IC-005882",
+          "quantityPerSale": 3,
+          "unit": "ซอง",
+          "productName": "สามัญ แผ่นเจลลดไข้สำหรับเด็ก คูลคิดส์ 2 แผ่น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859255101954"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "53872773908",
+        "variationId": "391819541409",
+        "sellerSku": "IC-005882",
+        "sellerGtin": "8859255101947",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 259,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 128,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "002",
+        "packBasis": "Seller small carton: six patches in three two-patch sachets. Carton GTIN equals POS medium GTIN factor 3. Twelve patches are a separate option and a different large-unit barcode.",
+        "posPackReadbackSha256": "a7ebfe97a053621cf292395656c45e5d056d8823a7a193de2b1f379479d6f4d2"
+      },
+      "bindings": [
+        {
+          "fingerprint": "ed806489adb5d717d7a7ed2a24b936fd9dab92b508d320a92528c827f33aafa1",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 473
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-005882"
+        },
+        "approvalDigest": "b9aafe08369ca2b781161bdfcb37a65dd64e84ea5ac7814ec9bbf395ab551f6f"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-32",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เคาน์เตอร์เพน เอชอาร์ เซียงเพียว รีลีฟครีม เอชอาร์ นีโอติก้า บาล์ม เอชเอช 25/32/100 กรัม 1 หลอด",
+      "variant": "เซียงเพียว HR100ก",
+      "sourceSku": "IC-005741",
+      "components": [
+        {
+          "companySku": "IC-005741",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เซียงเพียว รีลีฟ ครีม เอชอาร์ 100 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850109501760"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "49622492371",
+        "variationId": "346797701810",
+        "sellerSku": "IC-005741",
+        "sellerGtin": "8850109501760",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 509,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 257,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Siangpure Relief HR 100 g one tube; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "b9182768b82bc85b322e7c0f9f8601defe452dad8ccd891908eac056c85fba1d",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 505
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-005741"
+        },
+        "approvalDigest": "c4b3a518cad721aef2f28698c903687783ba0fc97357ca5459c71caa8273b638"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-34",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "วันเกิร์ด เบลสิด เกิร์ด และกัททูร์ ดูอัล แบบซอง 10 มล. One Gerd Belcid Gerd Guttru Dual",
+      "variant": "กัททูร์ ดูอัล 1ซอง",
+      "sourceSku": "IC-003747",
+      "components": [
+        {
+          "companySku": "IC-003747",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ กัททูร์ ดูอัล รสเปปเปอร์มินท์ 10 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8851473010056"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "57515692979",
+        "variationId": "426809998903",
+        "sellerSku": "IC-003747",
+        "sellerGtin": "8851473010056",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 51,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 26,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "002",
+        "packBasis": "Guttru Dual 10 mL single sachet; selected option, description and GTIN agree with POS sachet."
+      },
+      "bindings": [
+        {
+          "fingerprint": "e5e9c1c128ed89bfd096d3e8f8c061ce356a6a8ec1855ff5564fb175c7c736f7",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 431
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-07",
+        "sourceIdentity": {
+          "sourceSku": "IC-003747"
+        },
+        "approvalDigest": "0cdece22fe6d9938c4e8146af44772a3f9a36a129a25475166c84601d6054c1d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-35",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อุปกรณ์ล้างจมูก คลีนแอนด์แคร์ จุก 2 ชิ้น นุ๊มนุ่ม อุปกรณ์ต่อขวด และชุดคิท Klean&Kare Nasal Connect Nasal Kit",
+      "variant": "จุก 2 ชิ้น",
+      "sourceSku": "630010206",
+      "components": [
+        {
+          "companySku": "630010206",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ จุกล้างจมูกคลีนแคร์เอเอ็นบี 2 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8854060901010"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45972218428",
+        "variationId": "366772226038",
+        "sellerSku": "630010206",
+        "sellerGtin": "8854060901010",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 672,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 340,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "001",
+        "packBasis": "SKU 630010206 is the sealed two-tip retail package; Seller GTIN agrees with POS base piece for that package. One package consumes one POS unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "aa0271a5ae92f14a44b5ffa733ce15a65c264a5f1996aba52e19f96c748abe61",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 594
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-08",
+        "sourceIdentity": {
+          "sourceSku": "630010206"
+        },
+        "approvalDigest": "41868d2a4ff49dcacdae172482415b5624419721972e86a62979dedc59e39f3d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-38",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาทา ขาวละออ ชนิดเจล 5 กรัม 1 หลอดพร้อมกล่อง Khaolaor Mouth Gel",
+      "variant": "5 กรัม 1 หลอด",
+      "sourceSku": "IC-003417",
+      "components": [
+        {
+          "companySku": "IC-003417",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ ยาทารักษาแผลในปาก ขาวละออ 5 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850138010394"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45721175451",
+        "variationId": "436697350142",
+        "sellerSku": "IC-003417",
+        "sellerGtin": "8850138010394",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 687,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 350,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "006",
+        "packBasis": "Khaolaor 5 g one tube with retail box; GTIN agrees with POS tube."
+      },
+      "bindings": [
+        {
+          "fingerprint": "6d3473f00713415ee46d97fb02d7a55d700a9ec512bc1801fdda07217a6a0d01",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1149
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-08",
+        "sourceIdentity": {
+          "sourceSku": "IC-003417"
+        },
+        "approvalDigest": "775bf45c672eac4955d397413f538d177292d3fa9ce238e77df2d8b3b7292beb"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-39",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไฮซี 100 ยาเม็ดวิตามินซีชนิดอม 100 มก. ซองละ 4 เม็ด แพ็ค 20 และ 40 ซอง HICEE 100",
+      "variant": "20 ซอง",
+      "sourceSku": "630010028",
+      "components": [
+        {
+          "companySku": "630010028",
+          "quantityPerSale": 20,
+          "unit": "ซอง",
+          "productName": "สามัญ ไฮซี 100 มก 4 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8851963174251"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "55472123942",
+        "variationId": "446770883709",
+        "sellerSku": "630010028",
+        "sellerGtin": "8852027353254",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 186,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 89,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "002",
+        "packBasis": "Explicit 20-sachet option; Seller GTIN equals POS medium GTIN factor 20. 40 sachets use a different variation ID and the existing factor 40.",
+        "posPackReadbackSha256": "a7ebfe97a053621cf292395656c45e5d056d8823a7a193de2b1f379479d6f4d2"
+      },
+      "bindings": [
+        {
+          "fingerprint": "b6b8f1251e2c7546a0b54d0a1e188848cab0d4a95f8b5ff0ba19c9495062330a",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1150
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-08",
+        "sourceIdentity": {
+          "sourceSku": "630010028"
+        },
+        "approvalDigest": "cfef826ba9eb159009adb5d6d66bd5c16a364bb68175226f5cea2ba6db998164"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261209-40",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Air-X แอร์เอ็กซ์ 3 รส ส้ม มินต์ มะนาว แผง 10 เม็ด",
+      "variant": "มะนาว4เม็ดexp15.1.27",
+      "sourceSku": "IC-005779",
+      "components": [
+        {
+          "companySku": "IC-005779",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ แอร์ เอ็กซ์ มะนาว 4 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852673004418"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-09T13:53:52+07:00",
+        "masterSourceSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "53165692767",
+        "variationId": "381685694463",
+        "sellerSku": "IC-005779",
+        "sellerGtin": "8852673004418",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 306,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 157,
+        "posReadbackSha256": "32aceb46be2a55e84e2ae994802bf4743610f2e9212bdd8f04989154e1196a51",
+        "posUnitCode": "008",
+        "packBasis": "Specific 4-tablet variant and its separate GTIN equal POS 4-tablet blister; stable variation and GTIN in both exports. The listing-level description is for the standard 10-tablet options."
+      },
+      "bindings": [
+        {
+          "fingerprint": "2239576cdd2fcdfc510727ef3e3aef0251ce08d9b23a61609233559f1af1ad94",
+          "sourceSha256": "2f1c046a0ddeffb658e10ebdff14f18f52e5d048548246622aaebb345c0c35cb",
+          "sourceRow": 1307
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-08",
+        "sourceIdentity": {
+          "sourceSku": "IC-005779"
+        },
+        "approvalDigest": "821b4974f22ba47627d3ada66402bb4a9ec49e60f19ad9acc8fbfa51158b1d12"
       }
     }
   ]

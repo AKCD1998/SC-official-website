@@ -161,6 +161,50 @@ test('changed names and options need their own evidence, and SKU-only or swapped
   expect(buildReviewedCopyLineResolver(f.registry)(SC,f.item,f.order,0).reason).toBeTruthy();
 });
 
+test('an approved rename reuses the same option and pack on new orders while the original name still works',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const resolve=buildReviewedCopyLineResolver(data);
+  const contract=data.reviewedCopySourceContracts.find(c=>c.contractId==='sc-copy-review-20261126-11');
+  const [alias]=contract.productReuse.approvedLabels;
+  const original={name:contract.productName,variant:contract.variant,copySourceIdentity:{sourceSku:'IC-000017'}};
+  const renamed={...original,name:alias.productName,variant:alias.variant};
+  const identifiers={sourceSku:'IC-000017',listingId:alias.listingId,variationId:alias.variationId};
+  const before={...reusableFixture().order,orderedAt:'2026-12-02T16:59:59Z'};
+  const after={...before,orderedAt:'2026-12-02T17:00:00Z'};
+  const match={sku:'IC-000017',unit:'ชิ้น',factor:12};
+  expect(resolve(SC,original,before,0)).toMatchObject(match);
+  expect(resolve(SC,{...original,copySourceIdentity:identifiers},after,0)).toMatchObject(match);
+  expect(resolve(SC,renamed,after,0)).toMatchObject(match);
+  expect(resolve(SC,{...renamed,copySourceIdentity:identifiers},after,0)).toMatchObject(match);
+  expect(resolve(SC,renamed,before,0)).toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...renamed,variant:'3 นิ้วConform 24ม้วน',copySourceIdentity:identifiers},after,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...renamed,copySourceIdentity:{...identifiers,sourceSku:'IC-000018'}},after,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...renamed,copySourceIdentity:{...identifiers,variationId:'999'}},after,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve('dr-morepen',renamed,{...after,shopCode:'dr-morepen'},0)).toBeNull();
+
+  const altered=structuredClone(data);
+  const changed=altered.reviewedCopySourceContracts.find(c=>c.contractId===contract.contractId);
+  changed.productReuse.approvedLabels[0].validFrom='2026-12-02';
+  expect(buildReviewedCopyLineResolver(altered)(SC,renamed,after,0)).toMatchObject({matchingReview:{status:'review'}});
+});
+
+test.each([
+  ['23','IC-004872','ชิ้น',10],
+  ['31','IC-005882','ซอง',3],
+  ['39','630010028','ซอง',20],
+  ['40','IC-005779','แผง',1],
+])('December seller pack %s expands only to the confirmed POS base units', (suffix,sku,unit,factor)=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const rule=data.reviewedCopySourceContracts.find(c=>c.contractId==='sc-copy-review-20261209-'+suffix);
+  const resolve=buildReviewedCopyLineResolver(data);
+  const order={...reusableFixture().order,orderedAt:'2026-12-10T00:00:00Z'};
+  const item={name:rule.productName,variant:rule.variant,copySourceIdentity:{sourceSku:sku}};
+  expect(resolve(SC,item,order,0)).toMatchObject({sku,unit,factor});
+});
+
 test('pack versions use creation time, hold gaps or overlaps, and preserve older orders',()=>{
   const f=reusableFixture();
   f.contract.productReuse.validThrough='2026-11-18';
@@ -192,7 +236,7 @@ test('the promoted SC approvals retain their individually reviewed SKU, ERP unit
   const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
   const promoted=data.reviewedCopySourceContracts.filter(c=>c.productReuse&&!c.productReuse.bundleAllocation
     &&c.contractId.startsWith('sc-copy-review-20261113-'));
-  expect(promoted).toHaveLength(41);
+  expect(promoted).toHaveLength(47);
   const resolve=buildReviewedCopyLineResolver(data);
   for(const c of promoted) {
     const item={name:c.productName,variant:c.variant,quantity:1,unitPrice:100,copySourceIdentity:{...c.productReuse.sourceIdentity}};
