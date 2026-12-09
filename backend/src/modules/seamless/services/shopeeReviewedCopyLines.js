@@ -25,6 +25,7 @@ function reviewedCopyProductDigest(contract) {
     sourceSku:contract.sourceSku,components:contract.components,evidence:contract.evidence,
     sourceIdentity:contract.productReuse?.sourceIdentity,validFrom:contract.productReuse?.validFrom,
     validThrough:contract.productReuse?.validThrough ?? null,
+    ...(contract.productReuse?.approvedLabels ? { approvedLabels:contract.productReuse.approvedLabels } : {}),
     ...(contract.productReuse?.bundleAllocation ? { bundleAllocation:contract.productReuse.bundleAllocation } : {}),
   })).digest('hex');
 }
@@ -137,9 +138,13 @@ function buildReviewedCopyLineResolver(data = registry) {
       const missingSku = !contract.productReuse.sourceIdentity?.sourceSku && missingSkuProofAgrees(contract, data.rules);
       const option = evidencedOption(contract,missingSku);
       const record = { contract, missingSku, option };
-      const matches = products.get(key) || [];
-      matches.push(record);
-      products.set(key,matches);
+      const labels = Array.isArray(contract.productReuse.approvedLabels) ? contract.productReuse.approvedLabels : [];
+      for (const approvedKey of new Set([key, ...labels.filter(Boolean)
+        .map(alias => productKey(contract.shopCode,alias))])) {
+        const matches = products.get(approvedKey) || [];
+        matches.push(record);
+        products.set(approvedKey,matches);
+      }
       if (option) {
         const key = optionKey(contract.shopCode,option.variationId);
         const matches = options.get(key) || [];
@@ -188,6 +193,16 @@ function buildReviewedCopyLineResolver(data = registry) {
       reviewOption = option;
       const approvedKey = productKey(shopCode,c);
       const bundle = approval.bundleAllocation;
+      const aliases = Array.isArray(approval.approvedLabels) ? approval.approvedLabels.filter(alias =>
+        alias && productKey(shopCode,alias) === key) : [];
+      const [alias] = aliases;
+      const approvedRename = !bundle && option && aliases.length === 1
+        && validDate(alias.validFrom) && alias.validFrom >= approval.validFrom && date >= alias.validFrom
+        && alias.listingId === option.listingId && alias.variationId === option.variationId
+        && code(alias.sellerSku) && alias.sellerSku === c.sourceSku
+        && alias.sellerGtin === c.evidence.sellerGtin && Boolean(alias.packBasis) && hash(alias.sellerSourceSha256)
+        && hash(alias.descriptionSourceSha256) && hash(alias.posReadbackSha256)
+        && [alias.sellerSourceRow, alias.descriptionSourceRow].every(row => Number.isSafeInteger(row) && row > 1);
       const activeHolds = [...(holds.get(key) || []), ...(key === approvedKey ? [] : holds.get(approvedKey) || [])];
       // A renewed approval can supersede only the exact conflict the owner reviewed.
       if (activeHolds.length && (!bundle || activeHolds.length !== 1
@@ -213,7 +228,7 @@ function buildReviewedCopyLineResolver(data = registry) {
         || conflicting || !c.bindings?.length) return review('SKU หรือหลักฐานสินค้าและแพ็กไม่ตรงกับคำยืนยันเดิม');
       // Stable IDs can corroborate a formatting-only change. A substantive
       // new label can indicate repackaging under an otherwise unchanged ID.
-      if (key !== approvedKey && (bundle || !(identified.length && formattingKey(c.productName) === formattingKey(item.name)
+      if (key !== approvedKey && !approvedRename && (bundle || !(identified.length && formattingKey(c.productName) === formattingKey(item.name)
         && formattingKey(c.variant) === formattingKey(item.variant)))) {
         return review('ชื่อตัวเลือกหรือสินค้าเปลี่ยน ต้องยืนยันว่าแพ็กเดิมยังใช้ได้');
       }
