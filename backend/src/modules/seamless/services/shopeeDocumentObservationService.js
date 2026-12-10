@@ -3,6 +3,7 @@ const pool = require("../../../../db");
 const { badRequest, conflict } = require("../errors");
 const { getTables } = require("../tables");
 const { SHOPEE_SHOP_PROFILES } = require("./shopeeShops");
+const { PRODUCT_INSIGHTS_TYPE, verifyProductInsightsIdentity } = require("./shopeeProductInsightsSourceService");
 
 const FIELDS = ["shopCode", "reportType", "dateFrom", "dateTo", "portalAccount", "jobId", "observedAt", "resultStatus", "reasonCode", "sourceValidation"];
 const PROOF_FIELDS = ["portalAccount", "selectedDate", "exactDailyRangeVerified", "resultRowCount", "searchResponseVerified", "searchEndpoint"];
@@ -22,6 +23,29 @@ function exactFields(value, fields) {
     && fields.every((key) => Object.hasOwn(value, key));
 }
 function validateObservation(body, now = new Date()) {
+  if (body?.reportType === PRODUCT_INSIGHTS_TYPE) {
+    const proof = body.sourceValidation;
+    if (!exactFields(body, FIELDS) || !exactFields(proof, ["sourceFilename", "sourceSha256"])
+      || !validDate(body.dateFrom) || body.dateTo !== body.dateFrom
+      || typeof body.jobId !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,159}$/u.test(body.jobId)
+      || body.resultStatus !== "downloaded" || body.reasonCode !== "SHOPEE_PRODUCT_INSIGHTS_DOWNLOADED"
+      || typeof proof.sourceFilename !== "string" || typeof proof.sourceSha256 !== "string"
+      || !/^[a-f0-9]{64}$/u.test(proof.sourceSha256)
+      || typeof body.observedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/u.test(body.observedAt)
+      || !Number.isFinite(Date.parse(body.observedAt)) || Date.parse(body.observedAt) > now.getTime() + 300000) {
+      throw badRequest("Invalid Shopee product insights download evidence.");
+    }
+    try {
+      verifyProductInsightsIdentity({ ...body, sourceFilename: proof.sourceFilename, startDate: body.dateFrom, endDate: body.dateTo });
+    } catch (error) {
+      throw badRequest(error.message);
+    }
+    return {
+      ...Object.fromEntries(FIELDS.map(key => [key, body[key]])),
+      observedAt: new Date(body.observedAt).toISOString(),
+      sourceValidation: { sourceFilename: proof.sourceFilename, sourceSha256: proof.sourceSha256 },
+    };
+  }
   const outsideWindow = body?.resultStatus === "unavailable";
   const notReady = body?.resultStatus === "not_ready";
   const proofFields = outsideWindow ? WINDOW_PROOF_FIELDS : notReady ? NOT_READY_PROOF_FIELDS : PROOF_FIELDS;

@@ -1,10 +1,15 @@
 const { getTables } = require("../tables");
 
+function dateOnly(value) {
+  if (!(value instanceof Date)) return String(value).slice(0, 10);
+  // pg decodes SQL DATE as local midnight. An ISO UTC conversion can move it back one day.
+  const month = String(value.getMonth() + 1).padStart(2, "0");
+  const day = String(value.getDate()).padStart(2, "0");
+  return `${value.getFullYear()}-${month}-${day}`;
+}
+
 function mapJob(row) {
   if (!row) return null;
-  const dateOnly = (value) => value instanceof Date
-    ? value.toISOString().slice(0, 10)
-    : String(value).slice(0, 10);
   return {
     jobId: row.job_id,
     shopCode: row.shop_code,

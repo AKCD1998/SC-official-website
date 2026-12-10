@@ -15,6 +15,7 @@ const {
 } = require("./shopeeOfficialDocumentService");
 const { readReturnSourceBuffer } = require("./shopeeReturnSourceService");
 const { readEtaxReceiptInvoiceSourceBuffer } = require("./shopeeEtaxReceiptInvoiceService");
+const { PRODUCT_INSIGHTS_TYPE, readProductInsightsSourceBuffer } = require("./shopeeProductInsightsSourceService");
 const { readSalesSourceBuffer } = require("./shopeeSalesSourceService");
 const { requireShopeeShopCode } = require("./shopeeShops");
 
@@ -30,6 +31,7 @@ const PDF_MIME_TYPES = new Set(["application/pdf", "application/octet-stream"]);
 const ZIP_MIME_TYPES = new Set(["application/zip", "application/x-zip-compressed", "application/octet-stream"]);
 const REPORT_TYPES = new Set([
   "business-insights",
+  PRODUCT_INSIGHTS_TYPE,
   "orders",
   "financial-statement",
   "seller-balance",
@@ -40,6 +42,7 @@ const REPORT_TYPES = new Set([
 ]);
 const XLSX_REPORT_TYPES = new Set([
   "business-insights",
+  PRODUCT_INSIGHTS_TYPE,
   "orders",
   "seller-balance",
   "income-transferred",
@@ -49,6 +52,7 @@ const BASE_MANIFEST_FIELDS = Object.freeze([
   "shopCode", "reportType", "dateFrom", "dateTo", "observedAt", "sha256", "jobId",
 ]);
 const DIRECT_MANIFEST_FIELDS = new Set([...BASE_MANIFEST_FIELDS, "originalFilename"]);
+const PRODUCT_INSIGHTS_MANIFEST_FIELDS = new Set([...DIRECT_MANIFEST_FIELDS, "portalAccount"]);
 const ETAX_MANIFEST_FIELDS = new Set([
   ...DIRECT_MANIFEST_FIELDS,
   "portalAccount", "sourceValidation",
@@ -208,6 +212,7 @@ function parseManifest(body) {
   }
   const allowedFields = assembled
     ? ASSEMBLED_MANIFEST_FIELDS
+    : reportType === PRODUCT_INSIGHTS_TYPE ? PRODUCT_INSIGHTS_MANIFEST_FIELDS
     : reportType === "etax-receipt-invoice" ? ETAX_MANIFEST_FIELDS : DIRECT_MANIFEST_FIELDS;
   assertExactFields(body, allowedFields,
     assembled ? "Assembled" : "Direct official");
@@ -240,7 +245,7 @@ function parseManifest(body) {
     || path.extname(originalFilename).toLowerCase() !== requiredExtension)) {
     throw badRequest(`originalFilename must be a plain ${requiredExtension} filename for ${reportType}.`);
   }
-  let portalAccount = null;
+  let portalAccount = reportType === PRODUCT_INSIGHTS_TYPE ? stringField(body, "portalAccount", 40) : null;
   let sourceValidation = null;
   if (reportType === "etax-receipt-invoice") {
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}-\d{10,16}(?: ?\(\d+\))?\.zip$/iu.test(originalFilename)) {
@@ -373,6 +378,7 @@ async function ingestShopeeSalesSource({ body, file }) {
   try {
     const readers = {
       "business-insights": readConfirmedSalesSourceBuffer,
+      [PRODUCT_INSIGHTS_TYPE]: readProductInsightsSourceBuffer,
       orders: readSalesSourceBuffer,
       "financial-statement": readFinancialStatementSourceBuffer,
       "seller-balance": readSellerBalanceSourceBuffer,
@@ -403,7 +409,7 @@ async function ingestShopeeSalesSource({ body, file }) {
 
   const coverage = manifest.reportType === "business-insights"
     ? { coveredDays: source.facts.length, expectedDays: manifest.dayCount }
-    : ["financial-statement", "seller-balance", "income-transferred", "income-pending", "return-refund-cancel", "etax-receipt-invoice"]
+    : [PRODUCT_INSIGHTS_TYPE, "financial-statement", "seller-balance", "income-transferred", "income-pending", "return-refund-cancel", "etax-receipt-invoice"]
       .includes(manifest.reportType)
       ? { coveredDays: manifest.dayCount, expectedDays: manifest.dayCount }
       : null;

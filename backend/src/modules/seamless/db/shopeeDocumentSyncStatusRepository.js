@@ -2,6 +2,7 @@ const { getTables } = require("../tables");
 
 const REPORT_TYPES = Object.freeze([
   "business-insights",
+  "business-insights-products",
   "orders",
   "return-refund-cancel",
   "financial-statement",
@@ -34,6 +35,10 @@ function mapObservation(row) {
     observedAt: new Date(row.observed_at).toISOString(),
     importedAt: new Date(row.recorded_at).toISOString(),
     resultStatus: row.result_status, reasonCode: row.reason_code, portalAccount: row.portal_account,
+    ...(row.result_status === "downloaded" ? {
+      sourceFilename: row.source_validation.sourceFilename,
+      sourceSha256: row.source_validation.sourceSha256,
+    } : {}),
     earliestAvailableDate: row.source_validation?.earliestAvailableDate,
     documentStatusText: row.source_validation?.documentStatusText,
   };

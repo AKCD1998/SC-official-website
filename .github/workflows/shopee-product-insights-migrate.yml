@@ -1,0 +1,31 @@
+name: Apply Shopee daily product insights migration
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type APPLY_039_SHOPEE_PRODUCT_INSIGHTS
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: seamless-production-migration
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirmation == 'APPLY_039_SHOPEE_PRODUCT_INSIGHTS' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SC_OFFICIAL_SUPABASE_DATABASE_URL: ${{ secrets.SC_OFFICIAL_SUPABASE_DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: node scripts/apply-shopee-product-insights-migration.cjs

@@ -16,6 +16,12 @@ const REPORTS = Object.freeze([
     cadence: "daily",
   }),
   Object.freeze({ key: "business-insights", label: "Business Insights — ภาพรวมยอดขาย", cadence: "daily" }),
+  Object.freeze({
+    key: "business-insights-products",
+    label: "Business Insights — สินค้าและตัวเลือกรายวัน",
+    cadence: "daily",
+    expectedFrom: "2026-12-09",
+  }),
   Object.freeze({ key: "orders", label: "คำสั่งซื้อทั้งหมด (Order All)", cadence: "rolling" }),
   Object.freeze({
     key: "return-refund-cancel",
@@ -82,13 +88,18 @@ function mondayOfWeek(date) {
 function latestJobForDate(jobs, date) {
   const matches = jobs.filter((job) => job.dateFrom <= date && job.dateTo >= date);
   // A real downloaded document always takes precedence over an empty historical search.
-  return matches.find((job) => !["no_file", "unavailable", "not_ready"].includes(job.resultStatus)) || matches[0] || null;
+  return matches.find(isIngested) || matches[0] || null;
+}
+
+function isIngested(job) {
+  return !["no_file", "unavailable", "not_ready", "downloaded"].includes(job.resultStatus);
 }
 
 function cellStatus(report, date, currentMonday, evidence, timing) {
-  if (evidence) return ["no_file", "unavailable", "not_ready"].includes(evidence.resultStatus)
-    ? evidence.resultStatus : "ingested";
+  if (evidence) return isIngested(evidence) ? "ingested"
+    : evidence.resultStatus === "downloaded" ? "processing" : evidence.resultStatus;
   if (report.unavailableUntilExported) return "unavailable";
+  if (report.expectedFrom && date < report.expectedFrom) return "not_due";
   if (report.cadence === "weekly" && date >= currentMonday) return "not_due";
   if (report.cadence !== "weekly" && date === timing.latestExpectedDate) {
     if (timing.minutes < timing.scheduleMinutes) return "waiting";
@@ -131,13 +142,12 @@ function summarizeRow({ currentMonday, dates, jobs, report, timing }) {
   const notReadyCount = expectedCells.filter((cell) => cell.status === "not_ready").length;
   const missingCount = expectedCells.filter((cell) => cell.status === "missing").length;
   const pendingCount = cells.filter((cell) => ["waiting", "processing", "not_ready"].includes(cell.status)).length;
-  const ingestedJobs = jobs.filter((job) => !["no_file", "unavailable", "not_ready"].includes(job.resultStatus) && job.dateFrom <= dates[0] && job.dateTo >= dates.at(-1));
+  const ingestedJobs = jobs.filter((job) => isIngested(job) && job.dateFrom <= dates[0] && job.dateTo >= dates.at(-1));
   const latestCoveredDate = jobs.length
     ? jobs.map((job) => job.dateTo).sort().at(-1)
     : null;
-  const latestImportedAt = jobs.length
-    ? jobs.map((job) => job.importedAt).sort().at(-1)
-    : null;
+  const latestImportedAt = jobs.filter((job) => job.resultStatus !== "downloaded")
+    .map((job) => job.importedAt).sort().at(-1) ?? null;
   let status = missingCount ? "incomplete" : "complete";
   if (!missingCount && pendingCount) {
     status = cells.some((cell) => cell.status === "not_ready") ? "not_ready"
@@ -196,9 +206,8 @@ function buildDocumentSyncStatus({ days, jobs, now = new Date() }) {
       incompleteRowCount: requiredRows.filter((row) => row.status === "incomplete").length,
       pendingRowCount: requiredRows.filter((row) => ["waiting", "processing", "not_ready"].includes(row.status)).length,
       scheduleTime: schedule.time,
-      latestImportedAt: shopJobs.length
-        ? shopJobs.map((job) => job.importedAt).sort().at(-1)
-        : null,
+      latestImportedAt: shopJobs.filter((job) => job.resultStatus !== "downloaded")
+        .map((job) => job.importedAt).sort().at(-1) ?? null,
       rows,
     };
   });
