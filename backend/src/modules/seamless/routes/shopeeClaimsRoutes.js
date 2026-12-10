@@ -1,12 +1,12 @@
 const express = require("express");
-const { appAuth } = require("../middleware/appAuth");
+const { shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { badRequest } = require("../errors");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { listCases, detail, createCase, updateCaseDetails, appendEvent } = require("../services/shopeeClaims");
 const { searchClaimProducts } = require("../services/shopeeClaimCatalog");
 
 const router = express.Router();
-router.use(appAuth, (req, res, next) => {
+router.use(shopeeDocumentsAuth, (req, res, next) => {
   res.set("Cache-Control", "private, no-store");
   if ((req.method === "POST" || req.method === "PATCH") &&
       (!req.is("application/json") || !req.body || Array.isArray(req.body))) {

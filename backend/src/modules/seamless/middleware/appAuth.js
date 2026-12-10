@@ -65,7 +65,7 @@ function authenticate(req, res, next, allowShopeeDocuments) {
   const sessionIdentity = getSessionIdentity(req);
   if (sessionIdentity) {
     if (sessionIdentity.role === SHOPEE_DOCUMENTS_ROLE && !allowShopeeDocuments) {
-      next(forbidden("บัญชีนี้เข้าถึงได้เฉพาะสถานะเอกสาร Shopee"));
+      next(forbidden("บัญชีนี้เข้าถึงได้เฉพาะสถานะเอกสาร Shopee และศูนย์เคลม"));
       return;
     }
     req.appRole = sessionIdentity.role;
@@ -130,6 +130,7 @@ function appAuth(req, res, next) {
 }
 
 function shopeeDocumentsAuth(req, res, next) {
+  // The scoped Shopee account also works on the dedicated Claims Center router.
   return authenticate(req, res, next, true);
 }
 
