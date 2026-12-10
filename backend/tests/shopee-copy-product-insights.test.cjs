@@ -129,3 +129,25 @@ test('does not use a renamed option for an older order or a changed pack with th
   expect(buildCopyProductInsightsResolver([{ ...row, variationName: caseVariant }], masters)
     (shopCode, { ...line, variant: caseVariant }, order, incomplete)).toBeNull();
 });
+
+test('uses each verified pack independently when its seller SKU and GTIN are shared', () => {
+  const sku = 'IC-002516';
+  const gtin = '8856513000127';
+  const packs = ['386673747977', '386673747981', '262972841231'].map(id =>
+    registry.supplementalCopyIdentities.find(rule => rule.scope === 'accounting_copy_only'
+      && !rule.variationReusePeriods?.length && rule.evidence.variationId === id && rule.companySku === sku));
+  const entries = packs.map(rule => ({ ...offer, listingId: rule.evidence.listingId, variationId: rule.evidence.variationId,
+    sellerSku: sku, title: rule.productName, variationName: rule.variant, catalog: {
+      captureDate: '2026-12-10', captureSha256: 'c'.repeat(64), title: rule.productName,
+      variationName: rule.variant, sellerSku: sku, gtin, sourceSha256: 'd'.repeat(64), sourceRow: 10,
+    } }));
+  const join = buildCopyProductInsightsResolver(entries, masters);
+  expect(entries.map(row => join(shopCode, { name: row.title, variant: row.variationName,
+    copySourceIdentity: { sourceSku: sku } }, order, unresolved)?.factor)).toEqual([1, 3, 25]);
+  const single = entries[0];
+  const singleOrderLine = { name: single.title, variant: single.variationName, copySourceIdentity: { sourceSku: sku } };
+  expect(buildCopyProductInsightsResolver([{ ...single, catalog: { ...single.catalog, gtin: '8856513000004' } }], masters)
+    (shopCode, singleOrderLine, order, unresolved)).toBeNull();
+  expect(buildCopyProductInsightsResolver([{ ...single, catalog: { ...single.catalog, variationName: entries[1].variationName } }], masters)
+    (shopCode, singleOrderLine, order, unresolved)).toBeNull();
+});

@@ -132,9 +132,19 @@ async function listCopyProductInsights({ shopCode, dates }, client = pool) {
       ds.observed_at AS "observedAt", f.source_row AS "sourceRow",
       f.listing_id AS "listingId", f.variation_id AS "variationId",
       f.product_row->>'title' AS title, f.product_row->>'variationName' AS "variationName",
-      f.product_row->>'sellerSku' AS "sellerSku"
+      f.product_row->>'sellerSku' AS "sellerSku",
+      CASE WHEN catalog.source_sha256 IS NOT NULL THEN jsonb_build_object(
+        'captureDate', catalog.capture_date, 'captureSha256', catalog.source_sha256,
+        'title', cv.title, 'variationName', cv.variation_name, 'sellerSku', cv.seller_sku, 'gtin', cv.gtin,
+        'sourceSha256', cv.source_sha256, 'sourceRow', cv.source_row
+      ) END AS catalog
     FROM daily_sources ds
     JOIN ${tables.shopeeProductInsightsFacts} f ON f.shop_code = $1 AND f.source_sha256 = ds.source_sha256
+    LEFT JOIN ${tables.shopeeCatalogGtinCaptures} catalog
+      ON catalog.shop_code = $1 AND catalog.capture_date = ds.start_date + 1
+    LEFT JOIN ${tables.shopeeCatalogGtinVersions} cv
+      ON cv.shop_code = catalog.shop_code AND cv.listing_id = f.listing_id AND cv.variation_id = f.variation_id
+      AND cv.valid_from <= catalog.capture_date AND (cv.valid_until IS NULL OR cv.valid_until > catalog.capture_date)
     WHERE f.variation_id IS NOT NULL
   `, [shopCode, dates]);
   return rows;

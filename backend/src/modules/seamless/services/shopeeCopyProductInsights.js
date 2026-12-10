@@ -3,7 +3,7 @@ const { localDate, validDate } = require('./shopeeCopyBusinessDate');
 const { formattingKey } = require('./shopeeVerifiedCopyMatcher');
 const { copyIdentityHold, resolveSupplementalCopyIdentity } = require('./shopeeCopyIdentityEvidence');
 
-const VERSION = 'daily-product-insights-copy-v2';
+const VERSION = 'daily-product-insights-copy-v3';
 const identity = (shop, listing, variation) => JSON.stringify([shop, listing, variation]);
 const label = value => String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
 const optionId = value => typeof value === 'string' && /^\d{1,40}$/u.test(value);
@@ -31,6 +31,15 @@ const reportKey = (shop, date, name, variant) => JSON.stringify([shop, date, tit
 function labelMatches(approved, offer) {
   return optionKey(approved.variant) === optionKey(offer.variationName)
     && titleKey(approved.productName) === titleKey(offer.title);
+}
+
+function agreesWithCatalog(offer, approvedBarcode) {
+  const catalog = offer.catalog;
+  if (!catalog) return true;
+  return catalog.sellerSku === offer.sellerSku
+    && titleKey(catalog.title) === titleKey(offer.title)
+    && optionKey(catalog.variationName) === optionKey(offer.variationName)
+    && (!catalog.gtin || !approvedBarcode || catalog.gtin === approvedBarcode);
 }
 
 function approvedOfferLabel(rule, offer, day) {
@@ -87,6 +96,7 @@ function buildCopyProductInsightsResolver(rows, masters) {
     const matched = (byOffer.get(identity(shopCode, offer.listingId, offer.variationId)) || []).flatMap(rule => {
       const periods = rule.variationReusePeriods || [];
       if (rule.evidence.sellerSku !== offer.sellerSku || rule.companySku !== offer.sellerSku
+        || !agreesWithCatalog(offer, rule.evidence.sellerPackBarcode)
         || (periods.length && !periods.some(period => day >= period.validFrom && day <= period.validThrough))) return [];
       const approvedLabel = approvedOfferLabel(rule, offer, day);
       return approvedLabel ? [{ rule, approvedLabel }] : [];
@@ -102,6 +112,10 @@ function buildCopyProductInsightsResolver(rows, masters) {
     return { ...product, matchingProvenance: { ...product.matchingProvenance, productInsights: {
       version: VERSION, reportDate: offer.reportDate, observedAt: offer.observedAt,
       sourceFilename: offer.sourceFilename, sourceSha256: offer.sourceSha256, sourceRow: offer.sourceRow,
+      ...(offer.catalog ? { catalog: {
+        captureDate: offer.catalog.captureDate, captureSha256: offer.catalog.captureSha256,
+        sourceSha256: offer.catalog.sourceSha256, sourceRow: offer.catalog.sourceRow, gtin: offer.catalog.gtin,
+      } } : {}),
       ...(approvedLabel !== rule ? { approvedAlias: approvedLabel } : {}),
     } } };
   };

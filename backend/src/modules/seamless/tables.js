@@ -63,6 +63,8 @@ function getTables() {
     shopeeDocumentObservations: qualifyTable("shopee_document_observations"),
     shopeeOfficialDocumentSources: qualifyTable("shopee_official_document_sources"),
     shopeeProductInsightsFacts: qualifyTable("shopee_product_insights_facts"),
+    shopeeCatalogGtinVersions: qualifyTable("shopee_catalog_gtin_versions"),
+    shopeeCatalogGtinCaptures: qualifyTable("shopee_catalog_gtin_captures"),
     shopeeFinancialStatementFacts: qualifyTable("shopee_financial_statement_facts"),
     shopeeIncomeFacts: qualifyTable("shopee_income_facts"),
     shopeeSellerBalanceFacts: qualifyTable("shopee_seller_balance_facts"),
