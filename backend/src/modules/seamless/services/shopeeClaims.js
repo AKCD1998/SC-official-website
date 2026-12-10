@@ -134,6 +134,27 @@ async function createCase(input = {}, actor = "") {
   });
 }
 
+async function updateCaseDetails(code, input) {
+  const id = caseId(code);
+  const hasCustomer = Object.hasOwn(input, "customerName");
+  const hasOrdered = Object.hasOwn(input, "orderedItem");
+  const hasSent = Object.hasOwn(input, "sentItem");
+  if (!hasCustomer && !hasOrdered && !hasSent) throw badRequest("กรุณาระบุข้อมูลที่ต้องการแก้ไข");
+
+  const customerName = hasCustomer ? text(input.customerName, "ชื่อลูกค้า", 160) : null;
+  const orderedItem = hasOrdered ? claimItem(input.orderedItem) : null;
+  const sentItem = hasSent ? claimItem(input.sentItem) : null;
+  const { rows: [row] } = await pool.query(`UPDATE ${cases} c
+    SET customer_name = COALESCE($2, customer_name),
+        ordered_item = CASE WHEN $3::boolean THEN $4::jsonb ELSE ordered_item END,
+        sent_item = CASE WHEN $5::boolean THEN $6::jsonb ELSE sent_item END,
+        updated_at = now()
+    WHERE id = $1 RETURNING ${caseFields}, ${itemFields}, ${costTotal}`,
+  [id, customerName, hasOrdered, orderedItem, hasSent, sentItem]);
+  if (!row) throw notFound("ไม่พบเคสนี้");
+  return toCase(row);
+}
+
 async function appendEvent(code, input = {}, actor = "") {
   const id = caseId(code);
   const day = date(input.date);
@@ -158,4 +179,4 @@ async function appendEvent(code, input = {}, actor = "") {
   });
 }
 
-module.exports = { listCases, detail, createCase, appendEvent };
+module.exports = { listCases, detail, createCase, updateCaseDetails, appendEvent };
