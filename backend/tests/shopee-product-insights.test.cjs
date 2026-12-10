@@ -55,6 +55,7 @@ postgresTest("reports downloads until ingest, persists both shops and keeps repl
   const { ingestShopeeSalesSource } = require("../src/modules/seamless/services/shopeeSalesIngestService");
   const { recordDocumentObservation } = require("../src/modules/seamless/services/shopeeDocumentObservationService");
   const { getShopeeDocumentSyncStatus } = require("../src/modules/seamless/services/shopeeDocumentSyncStatusService");
+  const { listCopyProductInsights } = require("../src/modules/seamless/db/shopeeAdaSmartCopyRepository");
   const { getTables } = require("../src/modules/seamless/tables");
   const tables = getTables();
   const uploads = [sc, dr].map(fixture).map(source => ({
@@ -83,6 +84,9 @@ postgresTest("reports downloads until ingest, persists both shops and keeps repl
       const result = await localPool.query(`SELECT variation_id FROM ${tables.shopeeProductInsightsFacts}
         WHERE shop_code=$1 AND source_sha256=$2 ORDER BY source_row`, [upload.body.shopCode, upload.body.sha256]);
       expect(result.rows.map(row => row.variation_id)).toEqual([null, "000200"]);
+      await expect(listCopyProductInsights({ shopCode: upload.body.shopCode, dates: ["2026-12-08", day] }))
+        .resolves.toMatchObject([{ shopCode: upload.body.shopCode, reportDate: day, sourceRow: 3,
+          sourceSha256: upload.body.sha256, listingId: "100000001", variationId: "000200", sellerSku: "000100-1" }]);
     }
     for (const row of await productRows()) {
       expect(row).toMatchObject({ ingestedCount: 1, sourceCount: 1, cells: [{ status: "ingested" }, { status: "not_due" }] });
