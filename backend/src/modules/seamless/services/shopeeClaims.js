@@ -10,6 +10,23 @@ const cases = `${schema}.shopee_claims`;
 const events = `${schema}.shopee_claim_events`;
 const caseFields = `id, to_char(claim_date, 'YYYY-MM-DD') AS date, kind, product,
   order_ref AS "orderRef", summary, status, next_task AS task`;
+const itemFields = 'ordered_item AS "orderedItem", sent_item AS "sentItem"';
+const costTotal = `(SELECT SUM(e.handling_cost_cents) FROM ${events} e WHERE e.claim_id = c.id)
+  AS "handlingCostCents"`;
+
+function handlingCost(value) {
+  if (value == null || value === "") return null;
+  if (typeof value !== "string" && typeof value !== "number") {
+    throw badRequest("ค่าใช้จ่ายต้องเป็นตัวเลขตั้งแต่ 0 บาท ทศนิยมไม่เกิน 2 ตำแหน่ง");
+  }
+  const input = String(value).trim();
+  if (!input) return null;
+  if (!/^\d{1,7}(?:\.\d{1,2})?$/.test(input)) {
+    throw badRequest("ค่าใช้จ่ายต้องอยู่ระหว่าง 0 ถึง 9,999,999.99 บาท ทศนิยมไม่เกิน 2 ตำแหน่ง");
+  }
+  const [baht, fraction = ""] = input.split(".");
+  return Number(baht) * 100 + Number(fraction.padEnd(2, "0"));
+}
 
 function text(value, label, limit, required = false) {
   if (value == null && !required) return "";
@@ -38,7 +55,21 @@ function caseId(value) {
 }
 
 function toCase(row) {
-  return { ...row, id: `CS-${String(row.id).padStart(3, "0")}` };
+  return {
+    ...row,
+    id: `CS-${String(row.id).padStart(3, "0")}`,
+    handlingCostCents: row.handlingCostCents == null ? null : Number(row.handlingCostCents),
+  };
+}
+
+function claimItem(value) {
+  if (value == null) return null;
+  if (typeof value !== "object" || Array.isArray(value)) throw badRequest("กรุณาตรวจข้อมูลสินค้า");
+  const name = text(value.name, "ชื่อสินค้า", 240, true);
+  const companyCode = text(value.companyCode, "รหัส IC", 64);
+  const barcode = text(value.barcode, "บาร์โค้ด", 64);
+  const packaging = text(value.packaging, "แพ็กหรือหน่วยสินค้า", 120);
+  return { name, companyCode, barcode, packaging };
 }
 
 async function transaction(run) {
@@ -57,16 +88,17 @@ async function transaction(run) {
 }
 
 async function listCases() {
-  const { rows } = await pool.query(`SELECT ${caseFields} FROM ${cases}
+  const { rows } = await pool.query(`SELECT ${caseFields}, ${itemFields}, ${costTotal} FROM ${cases} c
     ORDER BY (status = 'ปิดแล้ว'), updated_at DESC, id DESC`);
   return rows.map(toCase);
 }
 
 async function detail(code) {
-  const { rows } = await pool.query(`SELECT ${caseFields}, original_notes AS notes,
+  const { rows } = await pool.query(`SELECT ${caseFields}, ${itemFields}, ${costTotal}, customer_name AS "customerName", original_notes AS notes,
     (SELECT COALESCE(json_agg(json_build_object(
       'id', e.id, 'date', to_char(e.event_date, 'YYYY-MM-DD'), 'time', left(e.event_time::text, 5),
-      'title', e.title, 'result', e.result, 'status', e.status, 'task', e.next_task, 'actor', e.actor
+      'title', e.title, 'result', e.result, 'status', e.status, 'task', e.next_task, 'actor', e.actor,
+      'handlingCostCents', e.handling_cost_cents
     ) ORDER BY e.event_date ASC NULLS LAST, e.event_time ASC NULLS FIRST, e.id), '[]'::json)
     FROM ${events} e WHERE e.claim_id = c.id) AS events
     FROM ${cases} c WHERE id = $1`, [caseId(code)]);
@@ -74,32 +106,38 @@ async function detail(code) {
   return toCase(rows[0]);
 }
 
-function recordEvent(client, id, { day, time = null, title, result, status, task, actor }) {
+function recordEvent(client, id, { day, time = null, title, result, status, task, actor, handlingCostCents }) {
   return client.query(`INSERT INTO ${events}
-    (claim_id, event_date, event_time, title, result, status, next_task, actor)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [id, day, time, title, result, status || null, task, actor]);
+    (claim_id, event_date, event_time, title, result, status, next_task, actor, handling_cost_cents)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [id, day, time, title, result, status || null, task, actor, handlingCostCents]);
 }
 
 async function createCase(input = {}, actor = "") {
   const { kind, status } = input;
   if (!kinds.includes(kind) || !statuses.includes(status)) throw badRequest("กรุณาเลือกประเภทปัญหาและสถานะ");
   const day = date(input.date);
-  const product = text(input.product, "สินค้า", 160, true);
+  const handlingCostCents = handlingCost(input.costBaht);
+  const orderedItem = claimItem(input.orderedItem);
+  const sentItem = claimItem(input.sentItem);
+  const product = orderedItem?.name || text(input.product, "สินค้า", 240, true);
+  const customerName = text(input.customerName, "ชื่อลูกค้า", 160);
   const orderRef = text(input.orderRef, "เลขออเดอร์", 80);
   const summary = text(input.summary, "สิ่งที่เกิดขึ้น", 3000, true);
   const task = text(input.task, "งานถัดไป", 500, true);
   return transaction(async (client) => {
     const { rows: [row] } = await client.query(`INSERT INTO ${cases}
-      (claim_date, kind, product, order_ref, summary, status, next_task)
-      VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING ${caseFields}`, [day, kind, product, orderRef, summary, status, task]);
-    await recordEvent(client, row.id, { day, title: "เปิดเคส", result: summary, status, task, actor });
-    return toCase(row);
+      (claim_date, kind, product, order_ref, summary, status, next_task, customer_name, ordered_item, sent_item)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ${caseFields}, ${itemFields}`,
+    [day, kind, product, orderRef, summary, status, task, customerName, orderedItem, sentItem]);
+    await recordEvent(client, row.id, { day, title: "เปิดเคส", result: summary, status, task, actor, handlingCostCents });
+    return toCase({ ...row, handlingCostCents });
   });
 }
 
 async function appendEvent(code, input = {}, actor = "") {
   const id = caseId(code);
   const day = date(input.date);
+  const handlingCostCents = handlingCost(input.costBaht);
   const time = text(input.time, "เวลา", 5);
   if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) throw badRequest("กรุณาตรวจเวลา");
   const title = text(input.title, "เหตุการณ์", 160, true);
@@ -110,10 +148,13 @@ async function appendEvent(code, input = {}, actor = "") {
   return transaction(async (client) => {
     const { rows: [row] } = await client.query(`UPDATE ${cases}
       SET status = COALESCE(NULLIF($2,''), status), next_task = COALESCE(NULLIF($3,''), next_task), updated_at = now()
-      WHERE id = $1 RETURNING ${caseFields}`, [id, status, task]);
+      WHERE id = $1 RETURNING ${caseFields}, ${itemFields}`, [id, status, task]);
     if (!row) throw notFound("ไม่พบเคสนี้");
-    await recordEvent(client, id, { day, time: time || null, title, result, status, task: row.task, actor });
-    return toCase(row);
+    await recordEvent(client, id, { day, time: time || null, title, result, status, task: row.task, actor, handlingCostCents });
+    const { rows: [total] } = await client.query(
+      `SELECT SUM(handling_cost_cents) AS "handlingCostCents" FROM ${events} WHERE claim_id = $1`, [id],
+    );
+    return toCase({ ...row, ...total });
   });
 }
 

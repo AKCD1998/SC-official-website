@@ -3,6 +3,7 @@ const { appAuth } = require("../middleware/appAuth");
 const { badRequest } = require("../errors");
 const { asyncHandler } = require("../utils/asyncHandler");
 const { listCases, detail, createCase, appendEvent } = require("../services/shopeeClaims");
+const { searchClaimProducts } = require("../services/shopeeClaimCatalog");
 
 const router = express.Router();
 router.use(appAuth, (req, res, next) => {
@@ -13,6 +14,7 @@ router.use(appAuth, (req, res, next) => {
   return next();
 });
 router.get("/", asyncHandler(async (_req, res) => res.json({ cases: await listCases() })));
+router.get("/products", asyncHandler(async (req, res) => res.json({ products: await searchClaimProducts(req.query.q) })));
 router.get("/:id", asyncHandler(async (req, res) => res.json(await detail(req.params.id))));
 router.post("/", asyncHandler(async (req, res) => res.status(201).json(await createCase(req.body, req.appActor))));
 router.post("/:id/events", asyncHandler(async (req, res) => {
