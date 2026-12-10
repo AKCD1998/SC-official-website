@@ -3,7 +3,7 @@ const { localDate, validDate } = require('./shopeeCopyBusinessDate');
 const { formattingKey } = require('./shopeeVerifiedCopyMatcher');
 const { copyIdentityHold, resolveSupplementalCopyIdentity } = require('./shopeeCopyIdentityEvidence');
 
-const VERSION = 'daily-product-insights-copy-v1';
+const VERSION = 'daily-product-insights-copy-v2';
 const identity = (shop, listing, variation) => JSON.stringify([shop, listing, variation]);
 const label = value => String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
 const optionId = value => typeof value === 'string' && /^\d{1,40}$/u.test(value);
@@ -11,6 +11,7 @@ const skuPattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/u;
 const validSha = /^[a-f0-9]{64}$/u;
 const signalCodes = new Set([
   'automatic_family_not_supported',
+  'automatic_attributes_or_pack_incomplete',
   'automatic_attributes_or_pack_not_verified',
   'missing_or_invalid_order_identity',
   'unverified_order_pack_label',
@@ -26,6 +27,21 @@ const titleKey = value => formattingKey(value)
   .replace(/\s+/gu, ' ').trim();
 const optionKey = value => formattingKey(value).replace(/(\d)\s+(?=กล่อง|ชิ้น|ขวด|ซอง|กระป๋อง|แผง|แพ็ก|ลัง|หลอด|ก้อน)/gu, '$1');
 const reportKey = (shop, date, name, variant) => JSON.stringify([shop, date, titleKey(name), optionKey(variant)]);
+
+function labelMatches(approved, offer) {
+  return optionKey(approved.variant) === optionKey(offer.variationName)
+    && titleKey(approved.productName) === titleKey(offer.title);
+}
+
+function approvedOfferLabel(rule, offer, day) {
+  if (labelMatches(rule, offer)) return rule;
+  return rule.evidence.productInsightsAliases?.find(alias =>
+    validDate(alias.observedDate) && alias.observedDate <= day
+    && Boolean(alias.gtin) && alias.gtin === rule.evidence.sellerPackBarcode
+    && [alias.sellerSourceSha256, alias.descriptionSourceSha256].every(hash => validSha.test(hash || ''))
+    && [alias.sellerSourceRow, alias.descriptionSourceRow].every(row => Number.isSafeInteger(row) && row > 1)
+    && labelMatches(alias, offer));
+}
 
 function isNextDayReport(row) {
   return validDate(row.reportDate) && localDate(row.observedAt)
@@ -68,16 +84,16 @@ function buildCopyProductInsightsResolver(rows, masters) {
     const [offer] = candidates;
     if (!skuPattern.test(offer.sellerSku || '') || [source.sourceSku, item.sourceSku, item.variantSku]
       .some(value => value && value !== offer.sellerSku)) return null;
-    const matched = (byOffer.get(identity(shopCode, offer.listingId, offer.variationId)) || []).filter(rule => {
+    const matched = (byOffer.get(identity(shopCode, offer.listingId, offer.variationId)) || []).flatMap(rule => {
       const periods = rule.variationReusePeriods || [];
-      return rule.evidence.sellerSku === offer.sellerSku && rule.companySku === offer.sellerSku
-        && optionKey(rule.variant) === optionKey(offer.variationName)
-        && titleKey(rule.productName) === titleKey(offer.title)
-        && (!periods.length || periods.some(period => day >= period.validFrom && day <= period.validThrough));
+      if (rule.evidence.sellerSku !== offer.sellerSku || rule.companySku !== offer.sellerSku
+        || (periods.length && !periods.some(period => day >= period.validFrom && day <= period.validThrough))) return [];
+      const approvedLabel = approvedOfferLabel(rule, offer, day);
+      return approvedLabel ? [{ rule, approvedLabel }] : [];
     });
     if (matched.length !== 1) return null;
-    const [rule] = matched;
-    if (copyIdentityHold(shopCode, { name: rule.productName, variant: rule.variant })) return null;
+    const [{ rule, approvedLabel }] = matched;
+    if ([rule, approvedLabel].some(entry => copyIdentityHold(shopCode, { name: entry.productName, variant: entry.variant }))) return null;
     const product = resolveSupplementalCopyIdentity(shopCode, {
       ...item, name: rule.productName, variant: rule.variant,
       listingProductId: offer.listingId, listingVariationId: offer.variationId, sourceSku: offer.sellerSku,
@@ -86,6 +102,7 @@ function buildCopyProductInsightsResolver(rows, masters) {
     return { ...product, matchingProvenance: { ...product.matchingProvenance, productInsights: {
       version: VERSION, reportDate: offer.reportDate, observedAt: offer.observedAt,
       sourceFilename: offer.sourceFilename, sourceSha256: offer.sourceSha256, sourceRow: offer.sourceRow,
+      ...(approvedLabel !== rule ? { approvedAlias: approvedLabel } : {}),
     } } };
   };
 }

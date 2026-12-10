@@ -70,3 +70,62 @@ test('the reader batches Bangkok order days for the selected shop', async () => 
   expect(readRows).toHaveBeenCalledWith({ shopCode, dates: [reportDate] });
   expect(result).toEqual({ status: 'available', rows: [offer] });
 });
+
+const reviewedOptions = [
+  ['401690297096', 'IC-005082', 'ขวด', 1, false],
+  ['401690297097', 'IC-005939', 'ขวด', 1, false],
+  ['311555660540', 'IC-000645', 'กล่อง', 1, false],
+  ['119623913728', 'IC-004806', 'ซอง', 12, false],
+  ['436685946234', '630020333', 'กระป๋อง', 1, true],
+  ['381685694461', '630010147', 'แผง', 1, true],
+  ['381685694462', 'IC-000023', 'แผง', 1, true],
+  ['381685694463', 'IC-005779', 'แผง', 1, true],
+  ['381685694464', '630010148', 'แผง', 1, true],
+  ['421695473786', 'IC-004881', 'แผง', 1, true],
+  ['421695473787', 'IC-005345', 'แผง', 1, true],
+  ['416682175239', '630010170', 'ม้วน', 1, true],
+  ['416682175240', '630010169', 'ม้วน', 1, true],
+  ['416682175241', 'IC-000572', 'ชิ้น', 1, true],
+  ['351660865989', '630010024', 'หลอด', 1, true],
+];
+
+test.each(reviewedOptions)('reuses option %s for a new order with SKU %s', (id, sku, unit, factor, usesAlias) => {
+  const rule = registry.supplementalCopyIdentities.find(row => row.evidence?.variationId === id
+    && row.scope === 'accounting_copy_only' && !row.variationReusePeriods?.length && row.companySku === sku);
+  const approvedLabel = usesAlias ? rule.evidence.productInsightsAliases[0] : rule;
+  const day = '2026-12-12';
+  const row = { ...offer, reportDate: day, observedAt: '2026-12-13T02:15:00Z',
+    listingId: rule.evidence.listingId, variationId: id, sellerSku: sku,
+    title: approvedLabel.productName, variationName: approvedLabel.variant };
+  const line = { ...item, name: `${row.title} พร้อมส่ง`, variant: row.variationName,
+    copySourceIdentity: { sourceSku: sku } };
+  const newOrder = { ...order, orderNumber: `NEW-OPTION-${id}`, orderedAt: `${day}T08:00:00Z`,
+    paidAt: `${day}T08:01:00Z`, observedAt: row.observedAt, items: [line] };
+  const period = { ...filters, startDate: day, endDate: day };
+  const plan = buildAdaSmartCopyPlan([newOrder], { ...confirmed, ...period }, period, [], [],
+    { productInsights: { status: 'available', rows: [row] } });
+  expect(plan).toMatchObject({ status: 'ready', productInsightsAssistedLineCount: 1,
+    orderCount: 1, totalQuantity: 2 * factor, totalCents: 30000, varianceCents: 0, issues: [] });
+  const part = plan.rows[0];
+  expect(part).toMatchObject({ sku, unit, quantity: 2 * factor });
+  if (usesAlias) expect(part.sources[0].matchingProvenance.productInsights.approvedAlias).toEqual(approvedLabel);
+});
+
+test('does not use a renamed option for an older order or a changed pack with the same SKU and IDs', () => {
+  const rule = registry.supplementalCopyIdentities.find(row => row.evidence?.variationId === '436685946234'
+    && row.evidence.productInsightsAliases);
+  const approvedLabel = rule.evidence.productInsightsAliases[0];
+  const variant = approvedLabel.variant;
+  const sku = rule.companySku;
+  const row = { ...offer, listingId: rule.evidence.listingId, variationId: rule.evidence.variationId,
+    sellerSku: sku, title: approvedLabel.productName, variationName: variant };
+  const line = { ...item, name: row.title, variant, copySourceIdentity: { sourceSku: sku } };
+  const incomplete = { ...unresolved, matchingReview: { reasonCode: 'automatic_attributes_or_pack_incomplete' } };
+  const oldDate = '2026-12-08';
+  const oldReport = { ...row, reportDate: oldDate, observedAt: '2026-12-09T02:15:00Z' };
+  const oldOrder = { ...order, orderedAt: `${oldDate}T08:00:00Z` };
+  expect(buildCopyProductInsightsResolver([oldReport], masters)(shopCode, line, oldOrder, incomplete)).toBeNull();
+  const caseVariant = 'จิงโจ้ 3 กระป๋อง';
+  expect(buildCopyProductInsightsResolver([{ ...row, variationName: caseVariant }], masters)
+    (shopCode, { ...line, variant: caseVariant }, order, incomplete)).toBeNull();
+});
