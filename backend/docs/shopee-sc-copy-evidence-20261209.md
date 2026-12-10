@@ -6,6 +6,30 @@ Six exact options (10 lines) already had order-line evidence. Their existing con
 
 The selected quantity is multiplied by the number of POS base units in the selected pack. A 100-piece glove box is one POS box, and the sealed Klean&Kare two-tip pack is one POS unit. The single-sachet One Gerd, Belcid Gerd, and Guttru Dual variants each use one POS sachet. See the base-unit code and multiplier below.
 
+## Product Insights follow-up, 10 December 2026
+
+The accounting copy matcher now checks the daily `parentskudetail` report when the existing name parser could not establish the pack. Approval still requires a unique same-shop, same-order-day variation, matching SKU and identifiers, and an existing verified POS pack. The newly covered options are GHP 1000 mL (`IC-005082` ×1 bottle), SOS Plus 1000 mL (`IC-005939` ×1 bottle), SOS S 3×3 (`IC-000645` ×1 POS box of 3 dressings), and I-HERB (`IC-004806` ×12 sachets per box).
+
+Eleven exact labels from the 9 December exports were added to the existing variation proofs. Listing ID, variation ID, seller SKU, and GTIN also agree in the 26 November sales export. The 9 December basics sheet confirms the selected pack against the retained POS 004 proof. The labels apply to matching daily reports from 9 December onward. Each alias stores the source hashes and rows alongside the original verified quantity and unit.
+
+| Listing and option | Order option label | POS unit per sale | GTIN | 9 Dec sales / basic row |
+| --- | --- | --- | --- | ---: |
+| [จิงโจ้ 300 มล.](https://seller.shopee.co.th/portal/product/44721016534) · `436685946234` | จิงโจ้ 300 มล. → จิงโจ้ 1 กระป๋อง | `630020333` ×1 กระป๋อง | `8850672010058` | 760 / 386 |
+| [Air-X แอร์เอ็กซ์ 3 รส](https://seller.shopee.co.th/portal/product/53165692767) · `381685694461` | รสส้ม → Air-x รสส้ม | `630010147` ×1 แผง | `8852673000205` | 304 / 157 |
+| [Air-X แอร์เอ็กซ์ 3 รส](https://seller.shopee.co.th/portal/product/53165692767) · `381685694462` | รสมะนาว → Air-x รสมะนาว | `IC-000023` ×1 แผง | `8852673000359` | 305 / 157 |
+| [Air-X แอร์เอ็กซ์ 3 รส](https://seller.shopee.co.th/portal/product/53165692767) · `381685694463` | มะนาว4เม็ดexp15.1.27 → มะนาว4เม็ดexp15.1.27 (changed listing title) | `IC-005779` ×1 แผง | `8852673004418` | 306 / 157 |
+| [Air-X แอร์เอ็กซ์ 3 รส](https://seller.shopee.co.th/portal/product/53165692767) · `381685694464` | รสมิ้นต์ → Air-x รสมิ้นต์ | `630010148` ×1 แผง | `8852673000144` | 307 / 157 |
+| [แอนตาซิล / อาโมจิน / คาร์โยพิน-เอฟ](https://seller.shopee.co.th/portal/product/56171097867) · `421695473786` | อาโมจินOTC10เม็ด → อาโมจินOTC10เม็ด (changed listing title) | `IC-004881` ×1 แผง | `8855459009683` | 132 / 65 |
+| [แอนตาซิล / อาโมจิน / คาร์โยพิน-เอฟ](https://seller.shopee.co.th/portal/product/56171097867) · `421695473787` | แอนตาซิลพลัส10เม็ด → แอนตาซิลพลัส10เม็ด (changed listing title) | `IC-005345` ×1 แผง | `8851473013781` | 133 / 65 |
+| [ลองเมด เมดอีลาส เพิ่มชื่อขนาด 6 นิ้ว](https://seller.shopee.co.th/portal/product/28646168528) · `416682175239` | 2 นิ้ว → 2 นิ้ว (changed listing title) | `630010170` ×1 ม้วน | `8859095900120` | 895 / 454 |
+| [ลองเมด เมดอีลาส เพิ่มชื่อขนาด 6 นิ้ว](https://seller.shopee.co.th/portal/product/28646168528) · `416682175240` | 3 นิ้ว → 3 นิ้ว (changed listing title) | `630010169` ×1 ม้วน | `8859095900137` | 896 / 454 |
+| [ลองเมด เมดอีลาส เพิ่มชื่อขนาด 6 นิ้ว](https://seller.shopee.co.th/portal/product/28646168528) · `416682175241` | 4 นิ้ว → 4 นิ้ว (changed listing title) | `IC-000572` ×1 ชิ้น | `8859095900267` | 893 / 454 |
+| [ซีเบล สกาเจล คิดส์](https://seller.shopee.co.th/portal/product/49669911004) · `351660865989` | 9 กรัม → Kids 9 กรัม | `630010024` ×1 หลอด | `8858663804174` | 499 / 255 |
+
+The regular Air-X options are 10-tablet blisters. The distinct lemon 4-tablet variant has its own GTIN and POS SKU, which agree across both exports and POS 004. For Amogin, the seller describes 1 box ×10 tablets, the [product packaging record](https://www.thaib2b.com/th/catalog/59770) specifies one 10-tablet blister per box, and the same GTIN is recorded in POS 004 as one blister. The Medelas 4-inch roll retains its POS unit label `ชิ้น`.
+
+The Seller Centre bulk sales-data workbook carries GTIN by variation. The two inspected Order All workbooks carry Parent SKU, SKU Reference No. and variant labels. Neither Order All workbook nor the daily `parentskudetail` variant sheet has a GTIN column.
+
 ## Evidence
 
 - SC Seller Centre sales export <code>mass_update_sales_info_1763530749_20261209144524.xlsx</code>, SHA-256 <code>d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542</code>. Each listed name, option and source SKU resolves to exactly one row. The listing and option IDs are retained in the rules for use when available.
