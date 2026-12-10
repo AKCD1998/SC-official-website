@@ -22056,6 +22056,348 @@
         },
         "approvalDigest": "821b4974f22ba47627d3ada66402bb4a9ec49e60f19ad9acc8fbfa51158b1d12"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-391695027964",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+      "variant": "ซีมอลเซ็นทรัล 50แผง",
+      "sourceSku": "630010104",
+      "components": [
+        {
+          "companySku": "630010104",
+          "quantityPerSale": 50,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอลพาราเซตามอล 500 มก. 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978007459"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "44621141331",
+        "variationId": "391695027964",
+        "sellerSku": "630010104",
+        "sellerGtin": "8852978010343",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 768,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 391,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "012",
+        "posOptionUnitCode": "055",
+        "posOptionPackBarcode": "8852978010343",
+        "posOptionPackFactor": 50,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Exact 50-blister Seller option and its GTIN match the separate POS 004 pack unit with factor 50."
+      },
+      "bindings": [
+        {
+          "fingerprint": "d29c1dca75906354610a276d0e2324a137c1749734c8eba46121336a3bf31a3b",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 974
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "630010104"
+        },
+        "approvalDigest": "feffb113df4a7c54b1b67f6615e7511970e5140a3569eccf7a6bed9ecc56843d"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-321824200792",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+      "variant": "ซีมอล 50 แผง",
+      "sourceSku": "IC-006284",
+      "components": [
+        {
+          "companySku": "IC-006284",
+          "quantityPerSale": 50,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอล เม็ดรีขาว 500 มก 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978010787"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "44621141331",
+        "variationId": "321824200792",
+        "sellerSku": "IC-006284",
+        "sellerGtin": "8852978010732",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 765,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 391,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "008",
+        "posOptionUnitCode": "055",
+        "posOptionPackBarcode": "8852978010732",
+        "posOptionPackFactor": 50,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Exact 50-blister Seller option and its GTIN match the separate POS 004 pack unit with factor 50."
+      },
+      "bindings": [
+        {
+          "fingerprint": "19673fddbcb429aee559f27e62cc8c019ef9b8cb7fb5e4937762443657fd50ef",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 1163
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-006284"
+        },
+        "approvalDigest": "e5554d2e9be4dbbbf8659079e40eccd3c279c337fc17af301a028e17e4213916"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-316818944789",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อีโน ฟรุตซ้อลต์ ยาผงฟู่ 4.3 กรัม กล่อง 60 ซอง รสส้ม รสมะนาว ENO Fruit Salt",
+      "variant": "รสส้ม 60 ซอง",
+      "sourceSku": "630010144",
+      "components": [
+        {
+          "companySku": "630010144",
+          "quantityPerSale": 60,
+          "unit": "ซอง",
+          "productName": "สามัญ อีโนส้ม 4.3 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850615100129"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "53522714052",
+        "variationId": "316818944789",
+        "sellerSku": "630010144",
+        "sellerGtin": "8850615100129",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 283,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 144,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "002",
+        "posOptionUnitCode": "063",
+        "posOptionPackBarcode": "8851007199462",
+        "posOptionPackFactor": 60,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Seller option and current description specify 60 orange sachets. Seller GTIN is the POS 004 sachet GTIN; the independent outer pack has a separate GTIN and POS factor 60."
+      },
+      "bindings": [
+        {
+          "fingerprint": "d01a3d9328381357127f9bb0f454942f4640d8650f31e8f12d67613c5e4ad801",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 1070
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "630010144"
+        },
+        "approvalDigest": "36720a5d1ed87de95b0569616c8c0a6a372c7296f1488d8cf195c40a04999dca"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-366819723467",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "สเปรย์น้ำทะเลพ่นจมูกสำหรับเด็ก มาร์ เบบี้ โนส 100 มล. อควา มาริส เบบี้ 50 มล. Mar Baby Nose Aqua Maris Baby",
+      "variant": "อควา มาริส 50 มล.",
+      "sourceSku": "IC-003699",
+      "components": [
+        {
+          "companySku": "IC-003699",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ อควา มาริส เบบี้ สเปรย์ 50 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3856013218201"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "45217876223",
+        "variationId": "366819723467",
+        "sellerSku": "IC-003699",
+        "sellerGtin": "3856013218201",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 721,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 367,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "3856013218201",
+        "posOptionPackFactor": 1,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Exact Seller selection and GTIN match one retail bottle in POS 004; the variant has no multipack suffix."
+      },
+      "bindings": [
+        {
+          "fingerprint": "8be733a1ef22340ba1fe849d6888aeb2760c56d7633501b7081197cd414ce7f6",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 1108
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-003699"
+        },
+        "approvalDigest": "365021854f5153c120c94e41c8cd4e5eee560e2e1c8c2172964f9b04ff48a436"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-302991144959",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "I-HERB OTC ยาน้ำ ตราไอ-เฮิร์บ โอทีซี 60 มล./100 มล.  0% Alcohol",
+      "variant": "100 มล",
+      "sourceSku": "IC-005465",
+      "components": [
+        {
+          "companySku": "IC-005465",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาน้ำแก้ไอ ไอเฮิร์บ โอทีซี 100 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855459009300"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "47115220232",
+        "variationId": "302991144959",
+        "sellerSku": "IC-005465",
+        "sellerGtin": "8855459009300",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 611,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 312,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8855459009300",
+        "posOptionPackFactor": 1,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Exact Seller selection and GTIN match one retail bottle in POS 004; the variant has no multipack suffix."
+      },
+      "bindings": [
+        {
+          "fingerprint": "8c2f0724eaa4f49c6f3ba573a0b7e1dc61fe9a60b66b194ebc26499bbe6fee65",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 1127
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-005465"
+        },
+        "approvalDigest": "613b3346dc149a727ce49d055228c0db581bb306cc9a0fef55713eb03089a9a9"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261210-406302747989",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "I-HERB OTC ยาน้ำ ตราไอ-เฮิร์บ โอทีซี 60 มล./100 มล.  0% Alcohol",
+      "variant": "60 มล",
+      "sourceSku": "IC-004261",
+      "components": [
+        {
+          "companySku": "IC-004261",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาน้ำแก้ไอ ไอเฮิร์บ โอทีซี 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855459008754"
+        }
+      ],
+      "evidence": {
+        "reviewedAt": "2026-12-10T10:26:01.3688569+07:00",
+        "masterSourceSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "reviewSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "basis": "unique_exact_seller_option_description_and_current_pos_004_unit",
+        "listingId": "47115220232",
+        "variationId": "406302747989",
+        "sellerSku": "IC-004261",
+        "sellerGtin": "8855459008754",
+        "sellerSource": "mass_update_sales_info_1763530749_20261209144524.xlsx",
+        "sellerSourceSha256": "d1e149d6ffff1a93e40e9734fc4d4cb74d62c400690ede1d296bd31622d0c542",
+        "sellerSourceRow": 610,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 312,
+        "posOptionReadbackSha256": "4244cd145966565b6f4385ef1eff975068532a6d073bafa2237376de19dd5d6b",
+        "posUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8855459008754",
+        "posOptionPackFactor": 1,
+        "sellerOptionVerifiedFrom": "2026-12-09",
+        "packBasis": "Exact Seller selection and GTIN match one retail bottle in POS 004; the variant has no multipack suffix."
+      },
+      "bindings": [
+        {
+          "fingerprint": "2cb2affe1b17b1a0385beda155468083735bfdeeb99f60f151a8023c451198ff",
+          "sourceSha256": "081db61ce29119dbac8953b39783881a8b8e7907c44f155f0728704e5e9b31fc",
+          "sourceRow": 1225
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-004261"
+        },
+        "approvalDigest": "5b4e494954111f5046a2d1ef38b3ab202a624efc60d60cc12fd80e3382e94cd2"
+      }
     }
   ]
 }
