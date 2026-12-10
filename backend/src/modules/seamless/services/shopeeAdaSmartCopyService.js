@@ -10,6 +10,7 @@ const { datesInRange, summarizeConfirmedSales } = require('./shopeeConfirmedSale
 const {copyIdentityKey,readCopyIdentityEvidence,resolveCopyIdentityEvidence,resolveSupplementalCopyIdentity,copyIdentityHold}=require('./shopeeCopyIdentityEvidence');
 const { resolveLiveCopyVariationProduct } = require('./shopeeCopyVariationMatcher');
 const { resolveReviewedCopyLine } = require('./shopeeReviewedCopyLines');
+const { buildCopyProductInsightsResolver, readCopyProductInsights } = require('./shopeeCopyProductInsights');
 
 const masters = new Map(rules.masters.map(row => [row.companySku, row]));
 const UNIT_LABELS = { bar: 'ก้อน', blister: 'แผง', box: 'กล่อง', can: 'กระป๋อง', jar: 'กระปุก',
@@ -208,6 +209,9 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
   const keys = new Set();
   const allocationPolicies = context.allocationPolicies || [];
   const copyIdentities=new Map((context.copyIdentityEvidence?.records||[]).map(r=>[r.key,r]));
+  const resolveFromProductInsights = context.resolveFromProductInsights
+    || buildCopyProductInsightsResolver(context.productInsights?.rows || [], masters);
+  let productInsightsAssistedLineCount = 0;
   const usedPolicies = new Map(); const voucherRestorations = [];
   let merchandiseCents = 0; let supportCents = 0; let sellerCents = 0;
   let cohortCents = 0; let financialComplete = true; let sourceLineCount = 0;
@@ -261,9 +265,11 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
       if (!Number.isSafeInteger(item.quantity) || item.quantity < 1) {
         addIssue('จำนวนสินค้าในไฟล์ไม่ถูกต้อง', order, item, index); return;
       }
-      const product = resolveReviewedCopyLine(shopCode, item, order, index)
+      const previous = resolveReviewedCopyLine(shopCode, item, order, index)
         || context.copyVariationResolver?.(shopCode, item, order, index)
         || resolveCopyProduct(shopCode, item,copyIdentities.get(copyIdentityKey(shopCode,item)));
+      const product = resolveFromProductInsights(shopCode, item, order, previous) || previous;
+      if (product.matchingProvenance?.productInsights) productInsightsAssistedLineCount++;
       const bundle = product.components && bundleAllocation(allocationPolicies, shopCode, item, product.components,
         money.amounts[index], product.bundleApproval);
       if (product.reason && !bundle) { addIssue(product.reason, order, item, index, product.sku, product.components, product.matchingReview); return; }
@@ -330,7 +336,7 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
       const facts = (confirmedSales?.daily || []).filter(row => row.shopCode === shopCode && row.date === date);
       const dailyConfirmed = summarizeConfirmedSales(facts, dailyFilters);
       const dailyPlan = buildAdaSmartCopyPlan(orders, dailyConfirmed, dailyFilters,
-        businessDateCorrections, lineFinancialEvidence, context);
+        businessDateCorrections, lineFinancialEvidence, { ...context, resolveFromProductInsights });
       return { date, status: dailyPlan.status, orderCount: dailyPlan.orderCount,
         confirmedOrderCount: dailyConfirmed.orderCount, sourceLineCount: dailyPlan.sourceLineCount,
         totalQuantity: dailyPlan.totalQuantity, totalCents: dailyPlan.totalCents,
@@ -354,6 +360,8 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
   }
   const ready = issues.length === 0 && financialComplete && targetCents === readyTotalCents;
   return { ...filters, matchingAlgorithmVersion: VERIFIED_COPY_MATCH_VERSION,
+    productInsightsReadStatus: context.productInsights?.status || 'not_requested',
+    productInsightsAssistedLineCount,
     copyIdentityVersion:`canonical-copy-identity-v1+${rules.supplementalCopyIdentityVersion || 'none'}`,
     copyIdentityReadStatus:context.copyIdentityEvidence?.status || 'not_requested',
     timezone: 'Asia/Bangkok', dateBasis: cohort.corrections.length ? 'verified_business_date' : 'paid_at',
@@ -373,14 +381,17 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
 }
 
 async function getAdaSmartCopyPlan(filters) {
-  const { getOrdersForCopyCohort } = require('../db/shopeeAdaSmartCopyRepository');
+  const { getOrdersForCopyCohort, listCopyProductInsights } = require('../db/shopeeAdaSmartCopyRepository');
   const { getConfirmedSalesSummary } = require('./shopeeConfirmedSalesService');
   const [cohort, confirmed] = await Promise.all([getOrdersForCopyCohort(filters), getConfirmedSalesSummary(filters)]);
   const { orders, businessDateCorrections, lineFinancialEvidence } = cohort;
   const enriched = orders.map(order => ({ ...order, items: enrichShopeeOrderItems(order.shopCode, order.items) }));
-  const copyIdentityEvidence=await readCopyIdentityEvidence(enriched);
+  const [copyIdentityEvidence, productInsights] = await Promise.all([
+    readCopyIdentityEvidence(enriched),
+    readCopyProductInsights(filters.shopCode, enriched, listCopyProductInsights),
+  ]);
   return buildAdaSmartCopyPlan(enriched, confirmed, filters, businessDateCorrections, lineFinancialEvidence, {
-    ...cohort,copyIdentityEvidence,
+    ...cohort,copyIdentityEvidence,productInsights,
     ...(filters.shopCode === 'sc-drug-store' ? { copyVariationResolver:resolveLiveCopyVariationProduct } : {}),
   });
 }

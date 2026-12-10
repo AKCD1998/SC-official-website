@@ -114,4 +114,30 @@ async function getOrdersForCopyCohort({ shopCode, startDate, endDate }) {
     sellerVoucherEvidence: rows[0].campaigns || [], allocationPolicies: rows[0].policies || [] };
 }
 
-module.exports = { listPaidOrdersForCopy, getOrdersForCopyCohort };
+async function listCopyProductInsights({ shopCode, dates }, client = pool) {
+  requireShopeeShopCode(shopCode);
+  if (!dates.length) return [];
+  const tables = getTables();
+  const { rows } = await client.query(`
+    WITH daily_sources AS (
+      SELECT DISTINCT ON (start_date) start_date, source_sha256, source_filename, observed_at
+      FROM ${tables.shopeeOfficialDocumentSources}
+      WHERE shop_code = $1 AND report_type = 'business-insights-products'
+        AND start_date = ANY($2::date[]) AND end_date = start_date
+        AND (observed_at AT TIME ZONE 'Asia/Bangkok')::date = start_date + 1
+      ORDER BY start_date, observed_at, source_sha256
+    )
+    SELECT $1::text AS "shopCode", to_char(ds.start_date, 'YYYY-MM-DD') AS "reportDate",
+      ds.source_sha256 AS "sourceSha256", ds.source_filename AS "sourceFilename",
+      ds.observed_at AS "observedAt", f.source_row AS "sourceRow",
+      f.listing_id AS "listingId", f.variation_id AS "variationId",
+      f.product_row->>'title' AS title, f.product_row->>'variationName' AS "variationName",
+      f.product_row->>'sellerSku' AS "sellerSku"
+    FROM daily_sources ds
+    JOIN ${tables.shopeeProductInsightsFacts} f ON f.shop_code = $1 AND f.source_sha256 = ds.source_sha256
+    WHERE f.variation_id IS NOT NULL
+  `, [shopCode, dates]);
+  return rows;
+}
+
+module.exports = { listPaidOrdersForCopy, getOrdersForCopyCohort, listCopyProductInsights };
