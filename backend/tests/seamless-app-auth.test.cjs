@@ -5,9 +5,14 @@ const request = require("supertest");
 const workbookRoutes = require("../src/modules/seamless/routes/workbookRoutes");
 const sessionRoutes = require("../src/modules/seamless/routes/sessionRoutes");
 const { errorHandler } = require("../src/modules/seamless/middleware/errorHandler");
+const claimServices = require("../src/modules/seamless/services/shopeeClaims");
+const claimCatalog = require("../src/modules/seamless/services/shopeeClaimCatalog");
 const {
   createAdaSmartShopeeController,
 } = require("../src/modules/seamless/controllers/adaSmartShopeeController");
+
+jest.mock("../src/modules/seamless/services/shopeeClaims");
+jest.mock("../src/modules/seamless/services/shopeeClaimCatalog");
 
 describe("seamless appAuth middleware", () => {
   function buildApp() {
@@ -45,6 +50,7 @@ describe("seamless appAuth middleware", () => {
       role: req.appRole,
     }));
     app.get("/documents", shopeeDocumentsAuth, (req, res) => res.json({ role: req.appRole }));
+    app.use("/api/app/shopee/claims", require("../src/modules/seamless/routes/shopeeClaimsRoutes"));
     app.use(errorHandler);
     return app;
   }
@@ -262,7 +268,7 @@ describe("seamless appAuth middleware", () => {
     delete process.env.SEAMLESS_APP_ADMIN_BASIC_PASSWORD;
   });
 
-  test("the documents account can only use the document policy and rotation revokes its session", async () => {
+  test("the scoped Shopee account can work in Claims Center and document status, and rotation revokes its session", async () => {
     const username = "documents-fixture";
     const password = "fixture-password-for-documents";
     process.env.SEAMLESS_APP_BASIC_USER = `staff,${username}`;
@@ -278,9 +284,33 @@ describe("seamless appAuth middleware", () => {
     await request(app).get("/api/app/session").set("Cookie", cookie).expect(200, { authenticated: true, role: "shopee_documents" });
     await request(app).get("/documents").set("Cookie", cookie).expect(200, { role: "shopee_documents" });
     await request(app).get("/protected").set("Cookie", cookie).expect(403);
+    const claims = "/api/app/shopee/claims";
+    const id = "CS-001";
+    const caseFixture = { id };
+    const create = { product: "Fixture product" };
+    const edit = { customerName: "Fixture customer" };
+    const event = { title: "Fixture event" };
+    claimServices.listCases.mockResolvedValue([caseFixture]);
+    claimServices.detail.mockResolvedValue(caseFixture);
+    claimServices.createCase.mockResolvedValue(caseFixture);
+    claimServices.updateCaseDetails.mockResolvedValue(caseFixture);
+    claimServices.appendEvent.mockResolvedValue(caseFixture);
+    claimCatalog.searchClaimProducts.mockResolvedValue([]);
+    await request(app).get(claims).expect(401);
+    const list = await request(app).get(claims).set("Cookie", cookie).expect(200, { cases: [caseFixture] });
+    expect(list.headers["cache-control"]).toBe("private, no-store");
+    await request(app).get(claims + "/products?q=fixture").set("Cookie", cookie).expect(200, { products: [] });
+    await request(app).get(claims + "/" + id).set("Cookie", cookie).expect(200, caseFixture);
+    await request(app).post(claims).set("Cookie", cookie).send(create).expect(201, caseFixture);
+    await request(app).patch(claims + "/" + id).set("Cookie", cookie).send(edit).expect(200, caseFixture);
+    await request(app).post(claims + "/" + id + "/events").set("Cookie", cookie).send(event).expect(201, caseFixture);
+    expect(claimServices.createCase).toHaveBeenCalledWith(create, username);
+    expect(claimServices.updateCaseDetails).toHaveBeenCalledWith(id, edit);
+    expect(claimServices.appendEvent).toHaveBeenCalledWith(id, event, username);
 
     process.env.SEAMLESS_SHOPEE_DOCUMENTS_ACCOUNT = `${username}:${await bcrypt.hash("rotated-fixture-password", 12)}`;
     await request(app).get("/api/app/session").set("Cookie", cookie).expect(200, { authenticated: false });
+    await request(app).get(claims).set("Cookie", cookie).expect(401);
   });
 
   test("SEAMLESS_APP_BASIC_USER accepts a comma-separated list of usernames sharing one password", async () => {
