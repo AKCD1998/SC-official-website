@@ -216,7 +216,8 @@ function getRowFill(cells, values) {
 
 function previewSheet(buffer, index, reportType) {
   try {
-    const maxRows = reportType === 'business-insights' ? MAX_INSIGHTS_ROWS : MAX_ROWS;
+    const maxRows = ['business-insights', 'business-insights-products'].includes(reportType) ? MAX_INSIGHTS_ROWS : MAX_ROWS;
+    const maxColumns = reportType === 'business-insights-products' ? 80 : MAX_COLUMNS;
     const options = {
       type: 'buffer', sheets: index, sheetRows: maxRows, cellStyles: true, cellFormula: false, cellHTML: false,
     };
@@ -231,12 +232,12 @@ function previewSheet(buffer, index, reportType) {
     const sheets = workbook.SheetNames;
     if (!sheets[index]) throw notFound("ไม่พบชีตที่เลือก");
     const sheet = workbook.Sheets[sheets[index]];
-    const limits = { rows: maxRows, columns: MAX_COLUMNS };
+    const limits = { rows: maxRows, columns: maxColumns };
     if (!sheet?.['!ref']) return { sheets, rows: [], rowFills: [], truncated: false, limits };
     const range = XLSX.utils.decode_range(sheet['!ref']);
     const full = XLSX.utils.decode_range(sheet['!fullref'] || sheet['!ref']);
     const lastRow = Math.min(range.e.r, range.s.r + maxRows - 1);
-    const lastCol = Math.min(range.e.c, range.s.c + MAX_COLUMNS - 1);
+    const lastCol = Math.min(range.e.c, range.s.c + maxColumns - 1);
     const rowFills = [];
     const rows = Array.from({ length: Math.max(0, lastRow - range.s.r + 1) }, (_, row) => {
       const cells = Array.from({ length: lastCol - range.s.c + 1 }, (_, col) => (

@@ -191,6 +191,19 @@ async function insertFacts(client, tables, source) {
   if (["income-transferred", "income-pending"].includes(source.reportType)) return insertIncome(client, tables, source);
   if (source.reportType === "seller-balance") return insertSellerBalance(client, tables, source);
   if (source.reportType === "return-refund-cancel") return insertReturns(client, tables, source);
+  if (source.reportType === "business-insights-products") {
+    if (!source.facts.length) return;
+    await client.query(`
+      INSERT INTO ${tables.shopeeProductInsightsFacts}
+        (shop_code, source_sha256, source_row, listing_id, variation_id, product_row)
+      SELECT $1, $2, item."sourceRow", item."listingId", item."variationId", to_jsonb(item)
+      FROM jsonb_to_recordset($3::jsonb) AS item(
+        "sourceRow" integer, "listingId" text, "variationId" text, title text, "listingStatus" text,
+        "variationName" text, "variationStatus" text, "sellerSku" text, "parentSku" text, metrics jsonb
+      )
+    `, [source.shopCode, source.sourceSha256, JSON.stringify(source.facts)]);
+    return;
+  }
   if (source.reportType === "etax-receipt-invoice" && source.facts.length === 0) return undefined;
   throw new Error(`Unsupported official Shopee document type: ${source.reportType}`);
 }
@@ -210,10 +223,12 @@ async function importOfficialDocumentSources(sources, {
       await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [`shopee-official-document:${shopCode}`]);
     }
     for (const source of sources) {
+      const product = source.reportType === "business-insights-products";
+      const scope = product ? "report_type = 'business-insights-products' AND shop_code = $2"
+        : "report_type <> 'business-insights-products'";
       const existing = await client.query(`
-        SELECT * FROM ${tables.shopeeOfficialDocumentSources}
-        WHERE source_sha256 = $1
-      `, [source.sourceSha256]);
+        SELECT * FROM ${tables.shopeeOfficialDocumentSources} WHERE source_sha256 = $1 AND ${scope}
+      `, product ? [source.sourceSha256, source.shopCode] : [source.sourceSha256]);
       if (existing.rows.length) {
         assertExistingSource(existing.rows[0], source);
         await enrichIncomeComponents(client, tables, source);
