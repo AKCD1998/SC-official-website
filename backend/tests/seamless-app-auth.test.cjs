@@ -5,14 +5,20 @@ const request = require("supertest");
 const workbookRoutes = require("../src/modules/seamless/routes/workbookRoutes");
 const sessionRoutes = require("../src/modules/seamless/routes/sessionRoutes");
 const { errorHandler } = require("../src/modules/seamless/middleware/errorHandler");
-const claimServices = require("../src/modules/seamless/services/shopeeClaims");
-const claimCatalog = require("../src/modules/seamless/services/shopeeClaimCatalog");
 const {
   createAdaSmartShopeeController,
 } = require("../src/modules/seamless/controllers/adaSmartShopeeController");
 
-jest.mock("../src/modules/seamless/services/shopeeClaims");
-jest.mock("../src/modules/seamless/services/shopeeClaimCatalog");
+jest.mock("../src/modules/seamless/services/shopeeClaims", () => ({
+  listCases: jest.fn(),
+  detail: jest.fn(),
+  createCase: jest.fn(),
+  updateCaseDetails: jest.fn(),
+  appendEvent: jest.fn(),
+}));
+jest.mock("../src/modules/seamless/services/shopeeClaimCatalog", () => ({ searchClaimProducts: jest.fn() }));
+const claimServices = require("../src/modules/seamless/services/shopeeClaims");
+const claimCatalog = require("../src/modules/seamless/services/shopeeClaimCatalog");
 
 describe("seamless appAuth middleware", () => {
   function buildApp() {
