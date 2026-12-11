@@ -1,7 +1,9 @@
 const pool = require("../../../../db");
 const { readSchemaName } = require("../config");
 const { quoteIdentifier } = require("../tables");
-const { badRequest, notFound } = require("../errors");
+const { badRequest, conflict, notFound } = require("../errors");
+const { findSourceOrderForCopy } = require("../db/shopeeAdaSmartCopyRepository");
+const { SHOP, readOrderNumber, orderEvidence, buildClaimReview } = require("./shopeeClaimManagement");
 
 const statuses = ["เปิดเคส", "เช็กก่อนคีย์", "รอตรวจการคีย์", "รอลูกค้าตอบ", "รอรับคืน", "กำลังดำเนินการ", "ปิดแล้ว"];
 const kinds = ["ส่งผิดขนาด", "ส่งผิดสินค้า", "ส่งผิดรุ่น", "ส่งเกิน", "ส่งขาด", "รับคืน", "ตรวจสอบ SKU / จำนวน", "อื่น ๆ"];
@@ -98,7 +100,7 @@ async function detail(code) {
     (SELECT COALESCE(json_agg(json_build_object(
       'id', e.id, 'date', to_char(e.event_date, 'YYYY-MM-DD'), 'time', left(e.event_time::text, 5),
       'title', e.title, 'result', e.result, 'status', e.status, 'task', e.next_task, 'actor', e.actor,
-      'handlingCostCents', e.handling_cost_cents
+      'handlingCostCents', e.handling_cost_cents, 'review', e.review
     ) ORDER BY e.event_date ASC NULLS LAST, e.event_time ASC NULLS FIRST, e.id), '[]'::json)
     FROM ${events} e WHERE e.claim_id = c.id) AS events
     FROM ${cases} c WHERE id = $1`, [caseId(code)]);
@@ -106,10 +108,61 @@ async function detail(code) {
   return toCase(rows[0]);
 }
 
-function recordEvent(client, id, { day, time = null, title, result, status, task, actor, handlingCostCents }) {
-  return client.query(`INSERT INTO ${events}
-    (claim_id, event_date, event_time, title, result, status, next_task, actor, handling_cost_cents)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [id, day, time, title, result, status || null, task, actor, handlingCostCents]);
+async function recordEvent(client, id, { day, time = null, title, result, status, task, actor, handlingCostCents, review = null }) {
+  try {
+    await client.query(`INSERT INTO ${events}
+      (claim_id, event_date, event_time, title, result, status, next_task, actor, handling_cost_cents, review)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+    [id, day, time, title, result, status || null, task, actor, handlingCostCents, review]);
+  } catch (error) {
+    if (error.code === "23505" && error.constraint === "shopee_claim_events_review_operation_idx") {
+      throw conflict("เหตุการณ์นี้มีผลตรวจแล้ว เปิดประวัติการจัดการก่อนเตรียมไฟล์ซ้ำ");
+    }
+    throw error;
+  }
+}
+
+async function findCaseForReview(code, client = pool, lock = false) {
+  const { rows: [row] } = await client.query(`SELECT ${caseFields} FROM ${cases}
+    WHERE id = $1${lock ? " FOR UPDATE" : ""}`, [caseId(code)]);
+  if (!row) throw notFound("ไม่พบเคสนี้");
+  return toCase(row);
+}
+
+async function claimSourceOrder(claim, value, client = pool) {
+  const orderNumber = readOrderNumber(value || claim.orderRef);
+  if (claim.orderRef && readOrderNumber(claim.orderRef) !== orderNumber) {
+    throw badRequest("เลขออเดอร์ขัดกับทะเบียนเคลม");
+  }
+  const order = await findSourceOrderForCopy({ shopCode: SHOP, orderNumber }, client);
+  if (!order) throw notFound("ไม่พบออเดอร์ใน All Orders ของ SC Drug Store");
+  return order;
+}
+
+async function getCaseOrderEvidence(code, orderRef) {
+  return orderEvidence(await claimSourceOrder(await findCaseForReview(code), orderRef));
+}
+
+async function prepareEventReview(claim, review, client) {
+  if (!review || typeof review !== "object" || Array.isArray(review)) {
+    throw badRequest("กรุณาตรวจข้อมูลหลักฐานเคลม");
+  }
+  const order = await claimSourceOrder(claim, review.orderRef, client);
+  return buildClaimReview(review, claim, order);
+}
+
+async function previewCaseReview(code, review) {
+  return prepareEventReview(await findCaseForReview(code), review);
+}
+
+async function getEventReview(code, eventId) {
+  if (!/^\d{1,10}$/u.test(eventId) || Number(eventId) < 1 || Number(eventId) > 2147483647) {
+    throw notFound("ไม่พบผลตรวจนี้");
+  }
+  const { rows: [row] } = await pool.query(`SELECT review FROM ${events}
+    WHERE claim_id = $1 AND id = $2 AND review IS NOT NULL`, [caseId(code), Number(eventId)]);
+  if (!row) throw notFound("ไม่พบผลตรวจนี้");
+  return row.review;
 }
 
 async function createCase(input = {}, actor = "") {
@@ -167,11 +220,14 @@ async function appendEvent(code, input = {}, actor = "") {
   if (status && !statuses.includes(status)) throw badRequest("กรุณาตรวจสถานะ");
   const task = text(input.task, "งานถัดไป", 500);
   return transaction(async (client) => {
+    const review = input.review == null ? null
+      : await prepareEventReview(await findCaseForReview(code, client, true), input.review, client);
     const { rows: [row] } = await client.query(`UPDATE ${cases}
-      SET status = COALESCE(NULLIF($2,''), status), next_task = COALESCE(NULLIF($3,''), next_task), updated_at = now()
-      WHERE id = $1 RETURNING ${caseFields}, ${itemFields}`, [id, status, task]);
+      SET status = COALESCE(NULLIF($2,''), status), next_task = COALESCE(NULLIF($3,''), next_task),
+          order_ref = COALESCE(NULLIF(order_ref,''), $4, ''), updated_at = now()
+      WHERE id = $1 RETURNING ${caseFields}, ${itemFields}`, [id, status, task, review?.source.orderNumber ?? null]);
     if (!row) throw notFound("ไม่พบเคสนี้");
-    await recordEvent(client, id, { day, time: time || null, title, result, status, task: row.task, actor, handlingCostCents });
+    await recordEvent(client, id, { day, time: time || null, title, result, status, task: row.task, actor, handlingCostCents, review });
     const { rows: [total] } = await client.query(
       `SELECT SUM(handling_cost_cents) AS "handlingCostCents" FROM ${events} WHERE claim_id = $1`, [id],
     );
@@ -179,4 +235,5 @@ async function appendEvent(code, input = {}, actor = "") {
   });
 }
 
-module.exports = { listCases, detail, createCase, updateCaseDetails, appendEvent };
+module.exports = { listCases, detail, createCase, updateCaseDetails, appendEvent,
+  getCaseOrderEvidence, previewCaseReview, getEventReview };
