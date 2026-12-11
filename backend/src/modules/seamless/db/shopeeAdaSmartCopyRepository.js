@@ -33,6 +33,20 @@ function mapSourceOrder(row) {
     sourceFilename: row.source_filename, observedAt: row.observed_at };
 }
 
+async function findSourceOrderForCopy({ shopCode, orderNumber }, client = pool) {
+  requireShopeeShopCode(shopCode);
+  const tables = getTables();
+  const { rows: [row] } = await client.query(`
+    SELECT f.*, s.source_filename, s.observed_at
+    FROM ${tables.shopeeSalesOrderFacts} f
+    JOIN ${tables.shopeeSalesSources} s USING (shop_code, source_sha256)
+    WHERE f.shop_code = $1 AND f.order_number = $2
+    ORDER BY s.observed_at DESC, f.source_sha256 ASC
+    LIMIT 1
+  `, [shopCode, orderNumber]);
+  return row ? mapSourceOrder(row) : null;
+}
+
 // Load source orders AND the private correction ledger in one statement so
 // selector and builder see the same snapshot. Fetch both sides of a correction,
 // including orders now paid outside the range, to detect drift or missing facts.
@@ -150,4 +164,4 @@ async function listCopyProductInsights({ shopCode, dates }, client = pool) {
   return rows;
 }
 
-module.exports = { listPaidOrdersForCopy, getOrdersForCopyCohort, listCopyProductInsights };
+module.exports = { listPaidOrdersForCopy, findSourceOrderForCopy, getOrdersForCopyCohort, listCopyProductInsights };
