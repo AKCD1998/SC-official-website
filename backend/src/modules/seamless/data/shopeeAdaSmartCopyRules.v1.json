@@ -15824,7 +15824,26 @@
         "sourceIdentity": {
           "sourceSku": "IC-001049"
         },
-        "approvalDigest": "b901fdcd9112a11ada9a24d60b822dec53347828f1b88346f7336e7dd90f7338"
+        "approvalDigest": "0d38e03d1ee3a4105ac7a29b52a5b89070950c6ba89316f5bdee4c10dbbc6e42",
+        "approvedLabels": [
+          {
+            "productName": "นีโอ-มูน อาหารทางการแพทย์ชนิดผง กลิ่นวานิลลา 400 กรัม 1 กระป๋อง Neo-Mune",
+            "variant": "นีโอมูน 1 กระป๋อง",
+            "validFrom": "2026-12-10",
+            "listingId": "53921715736",
+            "variationId": "346743173825",
+            "sellerSku": "IC-001049",
+            "sellerGtin": "8852629214052",
+            "packBasis": "The original one-can description is retained. The new Seller label explicitly still states one can, with the same listing, variant, seller SKU and retail GTIN, corroborated by December 10 daily product insights and the current POS 004 one-can base unit.",
+            "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+            "sellerSourceRow": 256,
+            "descriptionSourceSha256": "13ed753880c5baec59d92f3876d8febbf98f16607f9340c5d8e312f2d2827f05",
+            "descriptionSourceRow": 116,
+            "posReadbackSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+            "productInsightsSourceSha256": "1729451060e2463bc4acecb33e2d049b9821e453c2bcfa0a50e508c254ba8d0c",
+            "productInsightsSourceRow": 218
+          }
+        ]
       }
     },
     {
@@ -22682,6 +22701,108 @@
           "sourceSku": "IC-002489"
         },
         "approvalDigest": "ce07f2c95713f21880b9c83b537c03c4d26613fff6279fcf902f8806a22d5a60"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-188899908873",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Blackmores Bio Magnesium Advance + D3 แบลคมอร์ส ไบโอ แมกนีเซียม แอดวานซ์ + ดี3 50 เม็ด",
+      "variant": "แมกนีเซียม 50 เม็ด",
+      "sourceSku": "IC-003423",
+      "components": [
+        {
+          "companySku": "IC-003423",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ แบลคมอร์ส ไบโอแมกนีเซียม แอดวานซ์+ ดี3 50 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "93564755"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "29147207829",
+        "variationId": "188899908873",
+        "sellerGtin": "93564755",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 889,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "93564755",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "5aaf6df90eb0a6640c9110519eaf2eb95ff93422ad3ccfc2314c745bdbeebf63",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5574
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-003423"
+        },
+        "approvalDigest": "18107e85645ffb6c70aa058f4459428f7c843f1955481e7da76ac7b40ecfd142"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-308144753755",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาน้ำ ตราไอ-เฮิร์บ โอทีซี I-Herb OTC แพ็ก 6 ขวด เลือกขนาด 60 มล. หรือ 100 มล.",
+      "variant": "60 มล. × 6 ขวด",
+      "sourceSku": "IC-004261",
+      "components": [
+        {
+          "companySku": "IC-004261",
+          "quantityPerSale": 6,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาน้ำแก้ไอ ไอเฮิร์บ โอทีซี 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855459008754"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "55222831443",
+        "variationId": "308144753755",
+        "sellerGtin": "8855459008754",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 201,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "059",
+        "posOptionPackBarcode": "9999900201307",
+        "posOptionPackFactor": 6,
+        "packBasis": "The exact Seller option states its pack count. The Seller GTIN is the POS base barcode; the independent POS pack factor confirms the selected count."
+      },
+      "bindings": [
+        {
+          "fingerprint": "6a7d045b1c54326607c0466a143c1dafd8820c19deb8ddae35a1541383175079",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 6345
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-004261"
+        },
+        "approvalDigest": "6060a23a4856a1ccd6955c15be7f22345d4081997546060556cbf4fa9ae34ed9"
       }
     },
     {
