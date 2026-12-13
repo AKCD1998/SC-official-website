@@ -22188,7 +22188,7 @@
         },
         "approvalDigest": "821b4974f22ba47627d3ada66402bb4a9ec49e60f19ad9acc8fbfa51158b1d12"
       }
-    },
+    },
     {
       "contractId": "sc-copy-review-20261210-391695027964",
       "scope": "accounting_copy_only",
@@ -22529,6 +22529,975 @@
           "sourceSku": "IC-004261"
         },
         "approvalDigest": "5b4e494954111f5046a2d1ef38b3ab202a624efc60d60cc12fd80e3382e94cd2"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-302952462458",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "AMINOLEBAN-ORAL อะมิโนเลแบน-ออราล กลิ่นส้ม 450 กรัม อาหารทางการแพทย์ 1 กระป๋อง",
+      "variant": "1 กระป๋อง",
+      "sourceSku": "IC-003317",
+      "components": [
+        {
+          "companySku": "IC-003317",
+          "quantityPerSale": 1,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ อะมิโนเลแบน ออราล 450 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629215080"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "55517669691",
+        "variationId": "302952462458",
+        "sellerGtin": "8852629215080",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 182,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "009",
+        "posOptionUnitCode": "009",
+        "posOptionPackBarcode": "8852629215080",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "de08365bb0548876aad9a52d21f07733f76164483f27e026247bbb22dd1061c6",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5695
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-003317"
+        },
+        "approvalDigest": "42881497297eb6a9d1aafbb04b0525809d6f57577d6b6240cf75177cc0b4d8a4"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-316818944790",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อีโน ฟรุตซ้อลต์ ยาผงฟู่ 4.3 กรัม กล่อง 60 ซอง รสส้ม รสมะนาว ENO Fruit Salt",
+      "variant": "รสมะนาว 60 ซอง",
+      "sourceSku": "630010145",
+      "components": [
+        {
+          "companySku": "630010145",
+          "quantityPerSale": 60,
+          "unit": "ซอง",
+          "productName": "สามัญ อีโนมะนาว 4.3 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850615100150"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "53522714052",
+        "variationId": "316818944790",
+        "sellerGtin": "8850615100150",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 283,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "063",
+        "posOptionPackBarcode": "8851007199479",
+        "posOptionPackFactor": 60,
+        "packBasis": "The exact Seller option states its pack count. The Seller GTIN is the POS base barcode; the independent POS pack factor confirms the selected count."
+      },
+      "bindings": [
+        {
+          "fingerprint": "071d5946af5562ee99538e0faa693d5fb651cdd43659127862d8cdd8f1066761",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5460
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "630010145"
+        },
+        "approvalDigest": "a02c38c3268b2792b0095371db78b31fd29b8da4c59f52ffabf6cf5413d881ea"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-356827278724",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Longmed Softip สำลีพันก้าน 15 ซม. 100 ก้านต่อห่อ แพ็ก 10 ห่อ ไซส์ S M L",
+      "variant": "M - 10 ห่อ",
+      "sourceSku": "IC-002489",
+      "components": [
+        {
+          "companySku": "IC-002489",
+          "quantityPerSale": 10,
+          "unit": "ซอง",
+          "productName": "สามัญ ไม้พันสำลีลองเมด ไซส์ M 100 ก้าน",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095901035"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "56572854929",
+        "variationId": "356827278724",
+        "sellerGtin": "8859095901035",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 100,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "043",
+        "posOptionPackBarcode": "18859095901035",
+        "posOptionPackFactor": 10,
+        "packBasis": "The exact Seller option states its pack count. The Seller GTIN is the POS base barcode; the independent POS pack factor confirms the selected count."
+      },
+      "bindings": [
+        {
+          "fingerprint": "aa85e2ea24fbd9ee4ea328963f5d7895146c362a14bbdace36e7cf22ff34523a",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 6306
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-002489"
+        },
+        "approvalDigest": "ce07f2c95713f21880b9c83b537c03c4d26613fff6279fcf902f8806a22d5a60"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-346499848009",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "1 กระป๋อง ONCE Renal วันซ์ รีนอล กลิ่นนม 400 กรัม อาหารทางการแพทย์",
+      "variant": "1 กระป๋อง",
+      "sourceSku": "IC-002100",
+      "components": [
+        {
+          "companySku": "IC-002100",
+          "quantityPerSale": 1,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ อาหารผู้ป่วยล้างไต วันซ์รีนอล รสนม 400 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629000174"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "51667674334",
+        "variationId": "346499848009",
+        "sellerGtin": "8852629000174",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 363,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "009",
+        "posOptionUnitCode": "009",
+        "posOptionPackBarcode": "8852629000174",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "ffdf1403b0859b68ce2ebba060b3d468083b09b5d1ba08eb56ef1cb480847faa",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5613
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-002100"
+        },
+        "approvalDigest": "6b285038ece5e7c3f65ff9d0ba1d725ab579c959f0e6da879451149389a3963a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-371819849858",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อุปกรณ์ล้างจมูก คลีนแอนด์แคร์ จุก 2 ชิ้น นุ๊มนุ่ม อุปกรณ์ต่อขวด และชุดคิท Klean&Kare Nasal Connect Nasal Kit",
+      "variant": "ชุดคิท Nasal Kit",
+      "sourceSku": "IC-005845",
+      "components": [
+        {
+          "companySku": "IC-005845",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ ชุดอุปกรณ์ล้างจมูก คลีนแอนด์แคร์ นาซาลคิท 1 ชุด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8854060901034"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "45972218428",
+        "variationId": "371819849858",
+        "sellerGtin": "8854060901034",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 670,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "003",
+        "posOptionUnitCode": "003",
+        "posOptionPackBarcode": "8854060901034",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "9553283d9580749fc8d9c96c818747297668551032169a0b938fcd01b3c92388",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5372
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-005845"
+        },
+        "approvalDigest": "866a237f2880a60dd614a0c3bfdc7dada970db4eb5de2825b6305f622f8415fd"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-391819541410",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "NanoMed Cool Kids Color Changing คูลคิดส์ คัลเลอร์ เชนจิง แผ่นเจลเปลี่ยนสี 6 หรือ 12 แผ่น",
+      "variant": "กล่องใหญ่ 12 แผ่น",
+      "sourceSku": "IC-005882",
+      "components": [
+        {
+          "companySku": "IC-005882",
+          "quantityPerSale": 6,
+          "unit": "ซอง",
+          "productName": "สามัญ แผ่นเจลลดไข้สำหรับเด็ก คูลคิดส์ 2 แผ่น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859255101954"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "53872773908",
+        "variationId": "391819541410",
+        "sellerGtin": "8859255102357",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 260,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "059",
+        "posOptionPackBarcode": "8859255102357",
+        "posOptionPackFactor": 6,
+        "packBasis": "The exact Seller option pack agrees with the POS 004 retail pack GTIN and the factor into base units."
+      },
+      "bindings": [
+        {
+          "fingerprint": "eae516ea72ae21859065a57f09e7e957432dbc24cc7d7bfcd8b1b53ff610337f",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5474
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-005882"
+        },
+        "approvalDigest": "68b5250c89d08608961a6cac225a65634e0c59e23eacd2fcb346bf0151672971"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-308143126585",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล พาราเซตามอล 500 มก. 1 แผง 10 เม็ด Cemol",
+      "variant": "ซีมอล ซ็นทรัลเม็ดกลม",
+      "sourceSku": "630010104",
+      "components": [
+        {
+          "companySku": "630010104",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอลพาราเซตามอล 500 มก. 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978007459"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987341467",
+        "variationId": "308143126585",
+        "sellerGtin": "8852978007459",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 798,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "012",
+        "posOptionUnitCode": "012",
+        "posOptionPackBarcode": "8852978007459",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "979d868acc84828fe9592f50f2abe208292ed02d87154d038073ad927a02f847",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 55
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "630010104"
+        },
+        "approvalDigest": "ce7b750d6373270c254f13ecb5017945ac392c64390017f08b9caa8a4aee727a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-366824423917",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "บาคามอล 500 พาราเซตามอล 500 มก. ชนิดเม็ด 1 แผง 10 เม็ด Bakamol 500",
+      "variant": "1 แผง 10 เม็ด",
+      "sourceSku": "IC-002039",
+      "components": [
+        {
+          "companySku": "IC-002039",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ บาคามอล พาราเซตามอล 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855451003306"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "53472855980",
+        "variationId": "366824423917",
+        "sellerGtin": "8855451003306",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 284,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "008",
+        "posOptionUnitCode": "008",
+        "posOptionPackBarcode": "8855451003306",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "135970ec60259a50d5b0397ff2c65bdfdf5643c3d1334f6f9dab9126b7a7a880",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 6017
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-002039"
+        },
+        "approvalDigest": "2fd2412aa1a270fdf8a82be6e72aec752ac50cdfd7b837c3a3996fbbcee1efeb"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-346499848011",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "1 กระป๋อง ONCE Renal วันซ์ รีนอล กลิ่นนม 400 กรัม อาหารทางการแพทย์",
+      "variant": "3 กระป๋อง",
+      "sourceSku": "IC-002100",
+      "components": [
+        {
+          "companySku": "IC-002100",
+          "quantityPerSale": 3,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ อาหารผู้ป่วยล้างไต วันซ์รีนอล รสนม 400 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629000174"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "51667674334",
+        "variationId": "346499848011",
+        "sellerGtin": "8852629000174",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 365,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "009",
+        "posOptionUnitCode": "040",
+        "posOptionPackBarcode": "9999900152883",
+        "posOptionPackFactor": 3,
+        "packBasis": "The exact Seller option states its pack count. The Seller GTIN is the POS base barcode; the independent POS pack factor confirms the selected count."
+      },
+      "bindings": [
+        {
+          "fingerprint": "a0732a2105571523689bfd4b3056b24e2492d24be2b025e891dfffd992354b55",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 100
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-002100"
+        },
+        "approvalDigest": "39e8f5430d385df2b9d174b4b628d08a019f46ed7139047948795f448282d499"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-308143126584",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล พาราเซตามอล 500 มก. 1 แผง 10 เม็ด Cemol",
+      "variant": "ซีมอลเม็ดยาว",
+      "sourceSku": "IC-006284",
+      "components": [
+        {
+          "companySku": "IC-006284",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอล เม็ดรีขาว 500 มก 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978010787"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987341467",
+        "variationId": "308143126584",
+        "sellerGtin": "8852978010787",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 799,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "008",
+        "posOptionUnitCode": "008",
+        "posOptionPackBarcode": "8852978010787",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "064ba5116c20b2be916236b959e7f9b9b0b0bec58d3976ebd36c0b6f843f2ca1",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 535
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-006284"
+        },
+        "approvalDigest": "fe234e4c5b6ad2a0801df6c124aebc3fff44a3c2bc0a2fbee495ca60ace28ef6"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-346781396096",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำผึ้งมะนาว 24ซอง",
+      "sourceSku": "IC-006159",
+      "components": [
+        {
+          "companySku": "IC-006159",
+          "quantityPerSale": 24,
+          "unit": "ซอง",
+          "productName": "สามัญ ยาแก้ไอตราเสือดาว รสน้ำผึ้งมะนาว 15 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287003057"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "55772279510",
+        "variationId": "346781396096",
+        "sellerGtin": "8853287003064",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 153,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "048",
+        "posOptionPackBarcode": "8853287003064",
+        "posOptionPackFactor": 24,
+        "packBasis": "The exact Seller option pack agrees with the POS 004 retail pack GTIN and the factor into base units."
+      },
+      "bindings": [
+        {
+          "fingerprint": "c8d936240172cf667235215c310ed3ce7d07220bf7170e3f940f58537c7c4148",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 754
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-006159"
+        },
+        "approvalDigest": "a229dce98249659bbcb69444a3a06b490b4729a43244740675f4b0eaf2dfaaf8"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-268144839387",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "นีโอ-มูน อาหารทางการแพทย์ชนิดผง กลิ่นวานิลลา 400 กรัม 1 กระป๋อง Neo-Mune",
+      "variant": "นีโอมูน 3 กระป๋อง",
+      "sourceSku": "IC-001049",
+      "components": [
+        {
+          "companySku": "IC-001049",
+          "quantityPerSale": 3,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ นีโอมูน กลิ่นวนิลา 400 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629214052"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "53921715736",
+        "variationId": "268144839387",
+        "sellerGtin": "8852629214052",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 257,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "009",
+        "posOptionUnitCode": "040",
+        "posOptionPackBarcode": "9999900242591",
+        "posOptionPackFactor": 3,
+        "packBasis": "The exact Seller option states its pack count. The Seller GTIN is the POS base barcode; the independent POS pack factor confirms the selected count."
+      },
+      "bindings": [
+        {
+          "fingerprint": "8069a0eefd996fbc7cf61d23a0a02fe159725f98c59b8c644955c2bf09f98269",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 326
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-001049"
+        },
+        "approvalDigest": "03b97199571ffe2cc999998dd638a3f21bc66ec76a7a5af4b97f7c3df7144e71"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-371810698728",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "กัททูร์ ดูอัล รสเปปเปอร์มินท์ 10 มล. กล่อง 24 ซอง Guttru Dual",
+      "variant": "1 กล่อง 24 ซอง",
+      "sourceSku": "IC-003747",
+      "components": [
+        {
+          "companySku": "IC-003747",
+          "quantityPerSale": 24,
+          "unit": "ซอง",
+          "productName": "สามัญ กัททูร์ ดูอัล รสเปปเปอร์มินท์ 10 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8851473010056"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "45322686777",
+        "variationId": "371810698728",
+        "sellerGtin": "8851473010063",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 718,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "048",
+        "posOptionPackBarcode": "8851473010063",
+        "posOptionPackFactor": 24,
+        "packBasis": "The exact Seller option pack agrees with the POS 004 retail pack GTIN and the factor into base units."
+      },
+      "bindings": [
+        {
+          "fingerprint": "9e9de9918ced4b0b770bfd4f13bed9ca2fe05ac87ea3e176c4479655d141ba51",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 760
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-003747"
+        },
+        "approvalDigest": "ba401ff3074fd6510185a8034fcde9defe61213e45cbab29c88ee1f3137a3441"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-303126660755",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลา โรช-โพเซย์ เมลา บี3 ดูอัล บอดี้ ทรีทเมนต์ La Roche-Posay Mela B3 Dual Body Treatment 200 มล.",
+      "variant": "เมลา 200 มล. 1 หลอด",
+      "sourceSku": "IC-005980",
+      "components": [
+        {
+          "companySku": "IC-005980",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ ลา โรช โพเซย์ เมลาบี3 ดูอัลบอดี้ทรีทเมนต์ 200 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875952958"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "55322419036",
+        "variationId": "303126660755",
+        "sellerGtin": "3337875952958",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 192,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "006",
+        "posOptionUnitCode": "006",
+        "posOptionPackBarcode": "3337875952958",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "050e8ff6fe55ba0e6c070672e3fe174dee0dddcc81bf27f0908f5a1817d9290f",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 1126
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-005980"
+        },
+        "approvalDigest": "0626d322fe0708b03fdd9b1295eef96107170f74217b3469bbc599fe01e47679"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-366824577203",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "มายบาซิน ซิงค์ พลัส เม็ดอม 1 ซอง 10 เม็ด เลือก 4 กลิ่น Mybacin Zinc Plus",
+      "variant": "สตรอว์เบอร์รี",
+      "sourceSku": "IC-005366",
+      "components": [
+        {
+          "companySku": "IC-005366",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ มายเซพติค มายบาซิน ซิงค์พลัสเบต้า กลูแคน กลิ่นสตรอว์เบอร์รี่ 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852294034016"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987346480",
+        "variationId": "366824577203",
+        "sellerGtin": "8852294034016",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 796,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "002",
+        "posOptionPackBarcode": "8852294034016",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "0628a6015cbef16c786d649229122145d579175b57b46521f7e7b2c45d0bc54a",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 2260
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-005366"
+        },
+        "approvalDigest": "d2856a46aec66833b1663a8680bc36cdc1370626e598eaaa8217b50b126a0fcb"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-366824577204",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "มายบาซิน ซิงค์ พลัส เม็ดอม 1 ซอง 10 เม็ด เลือก 4 กลิ่น Mybacin Zinc Plus",
+      "variant": "แบล็คเคอร์แรนท์",
+      "sourceSku": "IC-004321",
+      "components": [
+        {
+          "companySku": "IC-004321",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ เกร๊ทเตอร์ มายเซพติค มายบาซินเม็ดอมซิงค์ พลัสลูทีนและบิลเบอร์รี่ กลิ่นแบล็คเคอร์แรนท์ 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852294032043"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987346480",
+        "variationId": "366824577204",
+        "sellerGtin": "8852294032043",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 797,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "002",
+        "posOptionPackBarcode": "8852294032043",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "4b07c4004f92d26cbccaeda63cbd03aff5200140906056eccd2d8430def98c1e",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5750
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-004321"
+        },
+        "approvalDigest": "b8ebf8869c3a6a308e00a3137000160027b707415f305f7d1c6384982deaba16"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-366824577202",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "มายบาซิน ซิงค์ พลัส เม็ดอม 1 ซอง 10 เม็ด เลือก 4 กลิ่น Mybacin Zinc Plus",
+      "variant": "ลิ้นจี่",
+      "sourceSku": "IC-005715",
+      "components": [
+        {
+          "companySku": "IC-005715",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ เม็ดอมซิงค์ พลัส วิตามินซี กลิ่นลิ้นจี่ 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852294037017"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987346480",
+        "variationId": "366824577202",
+        "sellerGtin": "8852294037017",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 795,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "002",
+        "posOptionPackBarcode": "8852294037017",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "51ad4d3ee5bf2102d0283f2ff2cfa11d063c3b140b81c864c23689875a9628b4",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 2374
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-005715"
+        },
+        "approvalDigest": "a90aef15a5e394fd8c2be37d9ab980149c161aaf8dae25456303109eab4d7b76"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-366824577205",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "มายบาซิน ซิงค์ พลัส เม็ดอม 1 ซอง 10 เม็ด เลือก 4 กลิ่น Mybacin Zinc Plus",
+      "variant": "องุ่นมะนาว",
+      "sourceSku": "IC-004322",
+      "components": [
+        {
+          "companySku": "IC-004322",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ เม็ดอมซิงค์ พลัสวิตามินซีและโคคิวเทน กลิ่นองุ่น มะนาว 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852294033040"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "42987346480",
+        "variationId": "366824577205",
+        "sellerGtin": "8852294033040",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 794,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "002",
+        "posOptionPackBarcode": "8852294033040",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "7ba702a3b87c4d282a3835a9f3e2737d29701de1035ef0ddc9a3d21f30a588e1",
+          "sourceSha256": "e37a96776d95d17fd5e08450a0365edf4793cddf24f385b99596a65cc960f1da",
+          "sourceRow": 2377
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-004322"
+        },
+        "approvalDigest": "7ff8823ca8a077873a7a3e1a15e4c5acedb3ef1104a056bb5366dcaaf760edca"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261213-seller-pos-421822338411",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาขี้ผึ้งซันก้า 20 กรัม Sunga Balm แสงสว่างตราค้างคาว เลือก 1 หลอด หรือ 1 กล่อง 3 หลอด",
+      "variant": "1 หลอด",
+      "sourceSku": "IC-006156",
+      "components": [
+        {
+          "companySku": "IC-006156",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ ยาขี้ผึ้งซันก้า แสงสว่างตราค้างคาว 20 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287000148"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "f101bfe8e23549fd91ed70e9d54bddb66f490e6c60cc226f61696fc45f47ec96",
+        "reviewSourceSha256": "c979bcc3174bd5eefe887548d3c26b875998ce8a27fdbd491b67d42788521711",
+        "reviewedAt": "2026-12-13T17:40:23.1505063+07:00",
+        "listingId": "46372872231",
+        "variationId": "421822338411",
+        "sellerGtin": "8853287000148",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 642,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "posBaseUnitCode": "006",
+        "posOptionUnitCode": "006",
+        "posOptionPackBarcode": "8853287000148",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact selected Seller SKU and retail unit agree with the POS 004 base unit and GTIN."
+      },
+      "bindings": [
+        {
+          "fingerprint": "2dd0bd8d6822ff9ab59587accee0c9f1fd699fe1b7216d920ae5f9c17c533e4f",
+          "sourceSha256": "f924d4e563964463bc20c6eaeabb2e0f85003b01cd67b515b03d2a099720c7ed",
+          "sourceRow": 5781
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-006156"
+        },
+        "approvalDigest": "127eb31501657c809ce27815f5f813fa78b1627b27f4d796f09b592c5986f877"
       }
     }
   ]
