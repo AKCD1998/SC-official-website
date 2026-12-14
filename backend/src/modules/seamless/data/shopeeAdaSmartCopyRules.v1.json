@@ -24635,6 +24635,60 @@
         },
         "approvalDigest": "aada35d188d0c407ad189b7004b982ffa6120cf8244f903a9c23810d6626cc84"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-302952462459",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "AMINOLEBAN-ORAL อะมิโนเลแบน-ออราล กลิ่นส้ม 450 กรัม อาหารทางการแพทย์ 1 กระป๋อง",
+      "variant": "2 กระป๋อง",
+      "sourceSku": "IC-003317",
+      "components": [
+        {
+          "companySku": "IC-003317",
+          "quantityPerSale": 2,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ อะมิโนเลแบน ออราล 450 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629215080"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "33f3c908f3b64df034a12d10170d10fd10f884942461e29b4ef2c074721525eb",
+        "reviewedAt": "2026-12-14T04:22:18.758Z",
+        "listingId": "55517669691",
+        "variationId": "302952462459",
+        "sellerGtin": "8852629215080",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 183,
+        "sellerCaptureDate": "2026-12-13",
+        "sellerSourceUrl": "https://seller.shopee.co.th/portal/product/55517669691",
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 88,
+        "productInsightsSourceSha256": "376735fe248e9c8f8621cc8143ad1c48381a8801a834d6dac169fa66d01be53f",
+        "productInsightsSourceRow": 274,
+        "posBaseUnitCode": "009",
+        "sellerUnitsPerOption": 2,
+        "packBasis": "The live Seller Centre lists distinct one-, two- and three-can sale options for the same 450 g one-can POS GTIN. The exact live order selects one two-can option and matches the paid Order All line. The product description and POS establish the individual base can."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f7b2273a08e348cd019d2111f1ed68a77e576637de24004d0a0846d2da747da3",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 1611
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-003317"
+        },
+        "approvalDigest": "ef00642282ca1a1f6459f71c7e52fb6c808a4ff76a8789bbc19ab74265f0a459"
+      }
     }
   ]
 }
