@@ -56,10 +56,14 @@ function caseId(value) {
   return id;
 }
 
+function formatCaseId(id) {
+  return `CS-${String(id).padStart(3, "0")}`;
+}
+
 function toCase(row) {
   return {
     ...row,
-    id: `CS-${String(row.id).padStart(3, "0")}`,
+    id: formatCaseId(row.id),
     handlingCostCents: row.handlingCostCents == null ? null : Number(row.handlingCostCents),
   };
 }
@@ -93,6 +97,13 @@ async function listCases() {
   const { rows } = await pool.query(`SELECT ${caseFields}, ${itemFields}, ${costTotal} FROM ${cases} c
     ORDER BY (status = 'ปิดแล้ว'), updated_at DESC, id DESC`);
   return rows.map(toCase);
+}
+
+async function findCaseIdsByCustomerName(query) {
+  const name = text(query, "ชื่อลูกค้า", 160, true);
+  const { rows } = await pool.query(`SELECT id FROM ${cases}
+    WHERE strpos(lower(customer_name), lower($1)) > 0`, [name]);
+  return rows.map(({ id }) => formatCaseId(id));
 }
 
 async function detail(code) {
@@ -235,5 +246,5 @@ async function appendEvent(code, input = {}, actor = "") {
   });
 }
 
-module.exports = { listCases, detail, createCase, updateCaseDetails, appendEvent,
+module.exports = { listCases, findCaseIdsByCustomerName, detail, createCase, updateCaseDetails, appendEvent,
   getCaseOrderEvidence, previewCaseReview, getEventReview };
