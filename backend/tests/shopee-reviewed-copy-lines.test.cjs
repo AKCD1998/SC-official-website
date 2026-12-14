@@ -584,3 +584,39 @@ test('SC December Order All options preserve base units and exact carton quantit
     expect(resolve(SC,item,{...order,orderedAt:'2026-11-30T03:00:00Z'},0)).toBeNull();
   }
 });
+
+
+test.each([
+  ['421822338412', '1 กล่อง 3 หลอด', 'IC-006156', 'หลอด', 3],
+  ['308144753756', '100 มล. × 6 ขวด', 'IC-005465', 'ขวด', 6],
+  ['406558669090', 'เซ็นเซชั่น 1 กล่อง', 'IC-000129', 'ชิ้น', 1],
+  ['346499848010', '2 กระป๋อง', 'IC-002100', 'กระป๋อง', 2],
+  ['391695027964', 'ซีมอลแดง 50แผง', '630010104', 'แผง', 50],
+  ['441780876314', 'ไม่ใส่น้ำตาล เขียว', 'IC-005973', 'ขวด', 1],
+])('SC reviewed variation %s reuses its evidenced package on a new order', (variationId, variant, sku, unit, factor) => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === variationId);
+  const { item, order } = fixture({ number: 'SYNTHETIC-DEC14-' + variationId });
+  Object.assign(order, { orderedAt:'2026-12-14T03:00:00Z', paidAt:'2026-12-14T03:01:00Z' });
+  Object.assign(item, { name:contract.productName, variant, copySourceIdentity:{ sourceSku:sku } });
+  const resolve = buildReviewedCopyLineResolver(data);
+
+  expect(resolve(SC,item,order,0)).toMatchObject({ sku, unit, factor,
+    matchingProvenance:{ method:'reviewed_product_option', contractId:contract.contractId } });
+  expect(resolve(SC,{ ...item, copySourceIdentity:{ sourceSku:'WRONG', variationId } },order,0))
+    .toMatchObject({ matchingReview:{ status:'review' } });
+});
+
+test.each([
+  ['321824200790', 'ซีมอลเซ็นทรัล 10 แผง', '630010104'],
+  ['321824200791', 'ซีมอล 10 แผง', 'IC-006284'],
+])('a conflicting ten-strip option %s cannot borrow the reviewed 50-strip copy rule', (variationId, variant, sku) => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const carton = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === '391695027964');
+  const { item, order } = fixture({ number: 'SYNTHETIC-DEC14-HELD-' + variationId });
+  Object.assign(order, { orderedAt:'2026-12-14T03:00:00Z', paidAt:'2026-12-14T03:01:00Z' });
+  Object.assign(item, { name:carton.productName, variant,
+    copySourceIdentity:{ sourceSku:sku, listingId:carton.evidence.listingId, variationId } });
+
+  expect(buildReviewedCopyLineResolver(data)(SC,item,order,0)?.sku).toBeUndefined();
+});
