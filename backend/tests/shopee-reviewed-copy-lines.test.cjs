@@ -591,6 +591,7 @@ test.each([
   ['308144753756', '100 มล. × 6 ขวด', 'IC-005465', 'ขวด', 6],
   ['406558669090', 'เซ็นเซชั่น 1 กล่อง', 'IC-000129', 'ชิ้น', 1],
   ['346499848010', '2 กระป๋อง', 'IC-002100', 'กระป๋อง', 2],
+  ['302952462459', '2 กระป๋อง', 'IC-003317', 'กระป๋อง', 2],
   ['391695027964', 'ซีมอลแดง 50แผง', '630010104', 'แผง', 50],
   ['441780876314', 'ไม่ใส่น้ำตาล เขียว', 'IC-005973', 'ขวด', 1],
 ])('SC reviewed variation %s reuses its evidenced package on a new order', (variationId, variant, sku, unit, factor) => {
@@ -608,15 +609,24 @@ test.each([
 });
 
 test.each([
-  ['321824200790', 'ซีมอลเซ็นทรัล 10 แผง', '630010104'],
-  ['321824200791', 'ซีมอล 10 แผง', 'IC-006284'],
-])('a conflicting ten-strip option %s cannot borrow the reviewed 50-strip copy rule', (variationId, variant, sku) => {
+  ['321824200790', '391695027964', 'ซีมอลแดง 10 แผง', 'ซีมอลแดง 50แผง', '630010104', '8852978010343'],
+  ['321824200791', '321824200792', 'ซีมอลน้ำเงิน 10 แผง', 'ซีมอล 50 แผง', 'IC-006284', '8852978010732'],
+])('the reviewed ten-strip option %s stays distinct from its 50-strip carton', (smallId, cartonId, rename, cartonName, sku, barcode) => {
   const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
-  const carton = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === '391695027964');
-  const { item, order } = fixture({ number: 'SYNTHETIC-DEC14-HELD-' + variationId });
+  const small = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === smallId);
+  const { item, order } = fixture({ number: 'SYNTHETIC-DEC14-CEMOL-' + smallId });
   Object.assign(order, { orderedAt:'2026-12-14T03:00:00Z', paidAt:'2026-12-14T03:01:00Z' });
-  Object.assign(item, { name:carton.productName, variant,
-    copySourceIdentity:{ sourceSku:sku, listingId:carton.evidence.listingId, variationId } });
+  const resolve = buildReviewedCopyLineResolver(data);
+  const product = { ...item, name:small.productName, barcode };
+  const ten = { ...product, variant:rename, copySourceIdentity:{ sourceSku:sku, variationId:smallId } };
+  const fifty = { ...product, variant:cartonName, copySourceIdentity:{ sourceSku:sku, variationId:cartonId } };
 
-  expect(buildReviewedCopyLineResolver(data)(SC,item,order,0)?.sku).toBeUndefined();
+  expect(resolve(SC,ten,order,0)).toMatchObject({ sku, factor:10, unit:'แผง' });
+  expect(resolve(SC,{ ...ten, variant:small.variant, copySourceIdentity:{ sourceSku:sku } },order,0))
+    .toMatchObject({ sku, factor:10, unit:'แผง' });
+  expect(resolve(SC,fifty,order,0)).toMatchObject({ sku, factor:50, unit:'แผง' });
+  expect(resolve(SC,{ ...ten, copySourceIdentity:fifty.copySourceIdentity },order,0))
+    .toMatchObject({ matchingReview:{ status:'review' } });
+  expect(resolve(SC,{ ...fifty, copySourceIdentity:ten.copySourceIdentity },order,0))
+    .toMatchObject({ matchingReview:{ status:'review' } });
 });
