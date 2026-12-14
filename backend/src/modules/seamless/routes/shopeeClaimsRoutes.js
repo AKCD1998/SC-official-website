@@ -2,7 +2,7 @@ const express = require("express");
 const { shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { badRequest } = require("../errors");
 const { asyncHandler } = require("../utils/asyncHandler");
-const { listCases, detail, createCase, updateCaseDetails, appendEvent,
+const { listCases, findCaseIdsByCustomerName, detail, createCase, updateCaseDetails, appendEvent,
   getCaseOrderEvidence, previewCaseReview, getEventReview } = require("../services/shopeeClaims");
 const { claimReviewWorkbook } = require("../services/shopeeClaimManagement");
 const { searchClaimProducts } = require("../services/shopeeClaimCatalog");
@@ -17,6 +17,9 @@ router.use(shopeeDocumentsAuth, (req, res, next) => {
   return next();
 });
 router.get("/", asyncHandler(async (_req, res) => res.json({ cases: await listCases() })));
+router.post("/customer-name-search", asyncHandler(async (req, res) => {
+  res.json({ caseIds: await findCaseIdsByCustomerName(req.body.query) });
+}));
 router.get("/products", asyncHandler(async (req, res) => res.json({ products: await searchClaimProducts(req.query.q) })));
 router.get("/:id/order-evidence", asyncHandler(async (req, res) => {
   res.json(await getCaseOrderEvidence(req.params.id, req.query.orderRef));

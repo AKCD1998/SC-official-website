@@ -11,6 +11,7 @@ const {
 
 jest.mock("../src/modules/seamless/services/shopeeClaims", () => ({
   listCases: jest.fn(),
+  findCaseIdsByCustomerName: jest.fn(),
   detail: jest.fn(),
   createCase: jest.fn(),
   updateCaseDetails: jest.fn(),
@@ -297,6 +298,7 @@ describe("seamless appAuth middleware", () => {
     const edit = { customerName: "Fixture customer" };
     const event = { title: "Fixture event" };
     claimServices.listCases.mockResolvedValue([caseFixture]);
+    claimServices.findCaseIdsByCustomerName.mockResolvedValue([id]);
     claimServices.detail.mockResolvedValue(caseFixture);
     claimServices.createCase.mockResolvedValue(caseFixture);
     claimServices.updateCaseDetails.mockResolvedValue(caseFixture);
@@ -305,6 +307,13 @@ describe("seamless appAuth middleware", () => {
     await request(app).get(claims).expect(401);
     const list = await request(app).get(claims).set("Cookie", cookie).expect(200, { cases: [caseFixture] });
     expect(list.headers["cache-control"]).toBe("private, no-store");
+    const customerSearch = claims + "/customer-name-search";
+    await request(app).post(customerSearch).send({ query: "สม" }).expect(401);
+    expect(claimServices.findCaseIdsByCustomerName).not.toHaveBeenCalled();
+    const matches = await request(app).post(customerSearch).set("Cookie", cookie).send({ query: "สม" })
+      .expect(200, { caseIds: [id] });
+    expect(matches.headers["cache-control"]).toBe("private, no-store");
+    expect(claimServices.findCaseIdsByCustomerName).toHaveBeenCalledWith("สม");
     await request(app).get(claims + "/products?q=fixture").set("Cookie", cookie).expect(200, { products: [] });
     await request(app).get(claims + "/" + id).set("Cookie", cookie).expect(200, caseFixture);
     await request(app).post(claims).set("Cookie", cookie).send(create).expect(201, caseFixture);
