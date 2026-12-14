@@ -24689,6 +24689,158 @@
         },
         "approvalDigest": "ef00642282ca1a1f6459f71c7e52fb6c808a4ff76a8789bbc19ab74265f0a459"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-cemol-owner-10-321824200790",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+      "variant": "ซีมอลเซ็นทรัล 10 แผง",
+      "sourceSku": "630010104",
+      "components": [
+        {
+          "companySku": "630010104",
+          "quantityPerSale": 10,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอลพาราเซตามอล 500 มก. 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978007459"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "0cb4b3fe874dec04144545bc4bb8f45d5a9ea8c5cf03efc731ebfb2a9cd73272",
+        "reviewSourceSha256": "33f3c908f3b64df034a12d10170d10fd10f884942461e29b4ef2c074721525eb",
+        "reviewedAt": "2026-12-14T11:27:54.4563455+07:00",
+        "ownerPackConfirmationSha256": "162411d1ac7e6eade9091177f2519b0f2724142a69a5cadd00800483ddc56ede",
+        "listingId": "44621141331",
+        "variationId": "321824200790",
+        "sellerGtin": "8852978010343",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 767,
+        "sellerCaptureDate": "2026-12-12",
+        "sellerSourceUrl": "https://seller.shopee.co.th/portal/product/44621141331",
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 391,
+        "productInsightsSourceSha256": "bf870189fcf95c8a5df1b94cd85e0c74a40f4d0f9a7affe725350aa3132afc66",
+        "productInsightsSourceRow": 85,
+        "posBaseUnitCode": "012",
+        "reusedCartonBarcode": "8852978010343",
+        "posManufacturerCartonFactor": 50,
+        "sellerUnitsPerOption": 10,
+        "packBasis": "The operator confirmed this exact ten-strip Seller option is split from the manufacturer carton and shipped as ten individual POS base strips. The reused 50-strip carton GTIN is retained as identity evidence; the pack count is independently confirmed. The 50-strip options keep their separate identities."
+      },
+      "bindings": [
+        {
+          "fingerprint": "1e1eb2ffb60906b48c2b5b473044748e20ccdc676e7868118642eed6a1a69482",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 6146
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "630010104"
+        },
+        "approvedLabels": [
+          {
+            "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+            "variant": "ซีมอลแดง 10 แผง",
+            "validFrom": "2026-12-13",
+            "listingId": "44621141331",
+            "variationId": "321824200790",
+            "sellerSku": "630010104",
+            "sellerGtin": "8852978010343",
+            "packBasis": "The operator confirmed this exact ten-strip Seller option is split from the manufacturer carton and shipped as ten individual POS base strips. The reused 50-strip carton GTIN is retained as identity evidence; the pack count is independently confirmed. The 50-strip options keep their separate identities.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 767,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 391,
+            "posReadbackSha256": "0cb4b3fe874dec04144545bc4bb8f45d5a9ea8c5cf03efc731ebfb2a9cd73272",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 138
+          }
+        ],
+        "approvalDigest": "57c74f01a81536c3b78cd8b03d14ffc1c6a44cdc355be025c5fdd07622000f9f"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-cemol-owner-10-321824200791",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+      "variant": "ซีมอล 10 แผง",
+      "sourceSku": "IC-006284",
+      "components": [
+        {
+          "companySku": "IC-006284",
+          "quantityPerSale": 10,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอล เม็ดรีขาว 500 มก 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978010787"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "0cb4b3fe874dec04144545bc4bb8f45d5a9ea8c5cf03efc731ebfb2a9cd73272",
+        "reviewSourceSha256": "33f3c908f3b64df034a12d10170d10fd10f884942461e29b4ef2c074721525eb",
+        "reviewedAt": "2026-12-14T11:27:54.4563455+07:00",
+        "ownerPackConfirmationSha256": "162411d1ac7e6eade9091177f2519b0f2724142a69a5cadd00800483ddc56ede",
+        "listingId": "44621141331",
+        "variationId": "321824200791",
+        "sellerGtin": "8852978010732",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 768,
+        "sellerCaptureDate": "2026-12-13",
+        "sellerSourceUrl": "https://seller.shopee.co.th/portal/product/44621141331",
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 391,
+        "productInsightsSourceSha256": "376735fe248e9c8f8621cc8143ad1c48381a8801a834d6dac169fa66d01be53f",
+        "productInsightsSourceRow": 207,
+        "posBaseUnitCode": "008",
+        "reusedCartonBarcode": "8852978010732",
+        "posManufacturerCartonFactor": 50,
+        "sellerUnitsPerOption": 10,
+        "packBasis": "The operator confirmed this exact ten-strip Seller option is split from the manufacturer carton and shipped as ten individual POS base strips. The reused 50-strip carton GTIN is retained as identity evidence; the pack count is independently confirmed. The 50-strip options keep their separate identities."
+      },
+      "bindings": [
+        {
+          "fingerprint": "654e3d26c50e3a16600571d9324934722532dae3be834c6746eef5e6111f1c44",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 1249
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-12",
+        "sourceIdentity": {
+          "sourceSku": "IC-006284"
+        },
+        "approvedLabels": [
+          {
+            "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+            "variant": "ซีมอลน้ำเงิน 10 แผง",
+            "validFrom": "2026-12-13",
+            "listingId": "44621141331",
+            "variationId": "321824200791",
+            "sellerSku": "IC-006284",
+            "sellerGtin": "8852978010732",
+            "packBasis": "The operator confirmed this exact ten-strip Seller option is split from the manufacturer carton and shipped as ten individual POS base strips. The reused 50-strip carton GTIN is retained as identity evidence; the pack count is independently confirmed. The 50-strip options keep their separate identities.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 768,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 391,
+            "posReadbackSha256": "0cb4b3fe874dec04144545bc4bb8f45d5a9ea8c5cf03efc731ebfb2a9cd73272",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 139
+          }
+        ],
+        "approvalDigest": "655721febbd0cf167b16183b51877ae8c6ed45b2725e59afaecdcc2f8ea981d0"
+      }
     }
   ]
 }
