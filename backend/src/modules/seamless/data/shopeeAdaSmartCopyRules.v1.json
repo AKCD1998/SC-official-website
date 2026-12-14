@@ -22262,7 +22262,26 @@
         "sourceIdentity": {
           "sourceSku": "630010104"
         },
-        "approvalDigest": "feffb113df4a7c54b1b67f6615e7511970e5140a3569eccf7a6bed9ecc56843d"
+        "approvalDigest": "9e998f338ba7f475da6ba6f1e166fa6c7781885c020392651f1c7d70b5a2f31d",
+        "approvedLabels": [
+          {
+            "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+            "variant": "ซีมอลแดง 50แผง",
+            "validFrom": "2026-12-13",
+            "listingId": "44621141331",
+            "variationId": "391695027964",
+            "sellerSku": "630010104",
+            "sellerGtin": "8852978010343",
+            "packBasis": "Exact Seller option and description agree with the POS 004 carton GTIN and factor into base units.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 765,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 391,
+            "posReadbackSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 141
+          }
+        ]
       }
     },
     {
@@ -23619,6 +23638,1002 @@
           "sourceSku": "IC-006156"
         },
         "approvalDigest": "127eb31501657c809ce27815f5f813fa78b1627b27f4d796f09b592c5986f877"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-436822841138",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "น้ำเกลือ 0.9% NSS Klean&Kare GHP SOS Plus ขนาด 100-1000 มล. เลือกยี่ห้อและขนาด",
+      "variant": "GHP 500มล.",
+      "sourceSku": "IC-006269",
+      "components": [
+        {
+          "companySku": "IC-006269",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ น้ำเกลือ จีเอชพี นอร์มอล ซาไลน์ 500 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853644004185"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "40083721832",
+        "variationId": "436822841138",
+        "sellerGtin": "8853644004185",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 879,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 168,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 449,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8853644004185",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "4b9fc7d5173b6a1f4486e9f5ac3f0ad29093e35d89b00f72f34a39213353b361",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 4976
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-006269"
+        },
+        "approvalDigest": "77f531050f3120003384d732e57a87b40bc456020710d071f42799563f1f4eac"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-441780876313",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+      "variant": "ปกติ",
+      "sourceSku": "630010116",
+      "components": [
+        {
+          "companySku": "630010116",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ มะขามป้อมอภัยภูเบศ 120 มล.",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855539010127"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "41737055894",
+        "variationId": "441780876313",
+        "sellerGtin": "8855539010127",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 830,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 448,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 423,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8855539010127",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f10770ed3e694a0b3f95690dd4c3a7e697a20e643b72274a77a34c007afe7158",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5150
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "630010116"
+        },
+        "approvedLabels": [
+          {
+            "productName": "อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+            "variant": "ปกติ น้ำตาล",
+            "validFrom": "2026-12-13",
+            "listingId": "41737055894",
+            "variationId": "441780876313",
+            "sellerSku": "630010116",
+            "sellerGtin": "8855539010127",
+            "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 831,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 423,
+            "posReadbackSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 397
+          }
+        ],
+        "approvalDigest": "04fd91a023847ac101463ca8a5558ef27755163809ee9ff2551df496d8ad3ac5"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-446796005099",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลา โรช-โพเซย์ ซิคาพลาส โบม บี5+ La Roche-Posay Cicaplast Baume B5+ 15/40/100 มล.",
+      "variant": "B5+ 40 มล.",
+      "sourceSku": "IC-006120",
+      "components": [
+        {
+          "companySku": "IC-006120",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ ลา โรช โพเซย์ ซิคาพลาส โบม บี5+ 40 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3337875816809"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "47322481961",
+        "variationId": "446796005099",
+        "sellerGtin": "3337875816809",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 604,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 488,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 308,
+        "posBaseUnitCode": "006",
+        "posOptionUnitCode": "006",
+        "posOptionPackBarcode": "3337875816809",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "828cf9b42b151e3dd67bddb9a3f7f6806918938f46e3734776e11f11f6ee233c",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5303
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-006120"
+        },
+        "approvalDigest": "0eaf5e157fa866145927f5b10ebc97ac22c169b8f1aa76544028e36de0c88a23"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-346499848010",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "1 กระป๋อง ONCE Renal วันซ์ รีนอล กลิ่นนม 400 กรัม อาหารทางการแพทย์",
+      "variant": "2 กระป๋อง",
+      "sourceSku": "IC-002100",
+      "components": [
+        {
+          "companySku": "IC-002100",
+          "quantityPerSale": 2,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ อาหารผู้ป่วยล้างไต วันซ์รีนอล รสนม 400 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852629000174"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "51667674334",
+        "variationId": "346499848010",
+        "sellerGtin": "8852629000174",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 364,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 30,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 193,
+        "posBaseUnitCode": "009",
+        "posOptionUnitCode": "009",
+        "posBaseUnitBarcode": "8852629000174",
+        "sellerUnitsPerOption": 2,
+        "priorVerifiedRuleSha256": "367213936400b62973aff655f50a3f287f8dab53ee9500bda0ccaeed99afeb50",
+        "priorVerifiedRuleVariant": "2 กระป๋อง",
+        "packBasis": "Exact Seller option is two identical 400 g cans. Its GTIN identifies the POS one-can unit; the previous verified two-can option uses two of the same base SKU. Seller description is per individual can."
+      },
+      "bindings": [
+        {
+          "fingerprint": "4b46c9f4153f1df971e97ee35ba043abbd2da91696990ac01d2b1f94adbeff67",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5304
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-002100"
+        },
+        "approvalDigest": "ef66c04998959fb2082c7359f873442eea1d171e3d9beefc4ffcd5d47289df92"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-346781396093",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำผึ้งมะนาว 120มล.",
+      "sourceSku": "IC-004173",
+      "components": [
+        {
+          "companySku": "IC-004173",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอตราเสือดาว รส น้ำผึ้งมะนาว 120 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287003040"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "55772279510",
+        "variationId": "346781396093",
+        "sellerGtin": "8853287003040",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 155,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 579,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 78,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8853287003040",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "20735f571bfe4a7988a6474822cd614fcf5be87d08e11e430147bc99c56a9392",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5300
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-004173"
+        },
+        "approvalDigest": "c324d0f0ef7145e35d618cd8406b040a0c3fd26fa02f41f6a025e2930e0c1f82"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-441780876314",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+      "variant": "ไม่ใส่น้ำตาล",
+      "sourceSku": "IC-005973",
+      "components": [
+        {
+          "companySku": "IC-005973",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอผสมมะขามป้อม ตราอภัยภูเบศร สูตรไม่ใส่น้ำตาล 120 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855050620386"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "41737055894",
+        "variationId": "441780876314",
+        "sellerGtin": "8855050620386",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 831,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 449,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 423,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8855050620386",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "5a9ab21477b4379048e9e37ad758b5f4c6dced281c0eada78650e0eb2e29b1da",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5343
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-005973"
+        },
+        "approvedLabels": [
+          {
+            "productName": "อภัยภูเบศร สูตรปกติและไม่ใส่น้ำตาล 120 มล. Abhaibhubejhr",
+            "variant": "ไม่ใส่น้ำตาล เขียว",
+            "validFrom": "2026-12-13",
+            "listingId": "41737055894",
+            "variationId": "441780876314",
+            "sellerSku": "IC-005973",
+            "sellerGtin": "8855050620386",
+            "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 830,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 423,
+            "posReadbackSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 398
+          }
+        ],
+        "approvalDigest": "3159f003bb86f2bd203a0dd727392656a4fb88d19949df35b335119776a91503"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-421822338412",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาขี้ผึ้งซันก้า 20 กรัม Sunga Balm แสงสว่างตราค้างคาว เลือก 1 หลอด หรือ 1 กล่อง 3 หลอด",
+      "variant": "1 กล่อง 3 หลอด",
+      "sourceSku": "IC-006156",
+      "components": [
+        {
+          "companySku": "IC-006156",
+          "quantityPerSale": 3,
+          "unit": "หลอด",
+          "productName": "สามัญ ยาขี้ผึ้งซันก้า แสงสว่างตราค้างคาว 20 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287000148"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "46372872231",
+        "variationId": "421822338412",
+        "sellerGtin": "8853287000193",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 643,
+        "sellerCaptureDate": "2026-12-11",
+        "productInsightsSourceSha256": "1729451060e2463bc4acecb33e2d049b9821e453c2bcfa0a50e508c254ba8d0c",
+        "productInsightsSourceRow": 386,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 330,
+        "posBaseUnitCode": "006",
+        "posOptionUnitCode": "040",
+        "posOptionPackBarcode": "8853287000193",
+        "posOptionPackFactor": 3,
+        "packBasis": "Exact Seller option and description agree with the POS 004 carton GTIN and factor into base units."
+      },
+      "bindings": [
+        {
+          "fingerprint": "384a654c4fa78bede54e72fb00ab07521839dcf8837148d3a44767eafc9519e2",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5370
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-006156"
+        },
+        "approvalDigest": "d3596436ec4082e0d7125be54154365d31b27d1ac3b01a374277c2e7f0b93845"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-321793048453",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เซราวี คลีนเซอร์ สมูทติ้ง ไฮเดรติ้ง โฟมมิ่ง วิตามินซี ครีมทูโฟม CeraVe Cleanser 88/473 มล.",
+      "variant": "สมูทติ้ง 88 มล.",
+      "sourceSku": "IC-004830",
+      "components": [
+        {
+          "companySku": "IC-004830",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ เซราวี เอสเอ สมูทติ้ง คลีนเซอร์ 88 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "6941594582388"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "55022387660",
+        "variationId": "321793048453",
+        "sellerGtin": "6941594582388",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 216,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 567,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 105,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "6941594582388",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "456797c95ca090508297abce161bd5e672e2a75414c3a582d6cbdba92935bbf2",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5409
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-004830"
+        },
+        "approvalDigest": "837fee094df7ed8dfef58c78128deeadfbfa467bcefdea99f177add1bdb05c42"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-346781396097",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "มะขามป้อม 60มล.",
+      "sourceSku": "IC-005617",
+      "components": [
+        {
+          "companySku": "IC-005617",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอ ตราเสือดาว สูตรมะขามป้อม 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853287000223"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "55772279510",
+        "variationId": "346781396097",
+        "sellerGtin": "8853287000223",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 154,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 581,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 78,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8853287000223",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "4b487515ef260be073b885a52435a6ba9d77fba4e8ef2b809a3b1b66f7a92899",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5859
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-005617"
+        },
+        "approvalDigest": "e5f46db09631295de81a8a0e02cc4f728aedf4b40a0f40ea4b64c97429a87716"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-406558669090",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Durex ดูเร็กซ์ ถุงยางอนามัย 3 ชิ้น/กล่อง",
+      "variant": "เซ็นเซชั่น 1 กล่อง",
+      "sourceSku": "IC-000129",
+      "components": [
+        {
+          "companySku": "IC-000129",
+          "quantityPerSale": 1,
+          "unit": "ชิ้น",
+          "productName": "สามัญ ถุงยางดูเร็กซ์ เซนเซชั่น 3 ชิ้น",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "5038483166970"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "49315394404",
+        "variationId": "406558669090",
+        "sellerGtin": "5038483166970",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 525,
+        "sellerCaptureDate": "2026-12-12",
+        "productInsightsSourceSha256": "bf870189fcf95c8a5df1b94cd85e0c74a40f4d0f9a7affe725350aa3132afc66",
+        "productInsightsSourceRow": 321,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 264,
+        "posBaseUnitCode": "001",
+        "posOptionUnitCode": "001",
+        "posOptionPackBarcode": "5038483166970",
+        "posOptionPackFactor": 1,
+        "priorVerifiedRuleSha256": "8a0fff86fccd25eb8b851638babf544b9fa96f8fd413663a7011b971515789c4",
+        "priorVerifiedRuleVariant": "3 กล่อง",
+        "packBasis": "Seller retail carton contains 3 physical pieces. Its GTIN is one POS base unit, labelled ชิ้น, for the 3-piece boxed SKU. The previously verified same-GTIN rule for three cartons uses three POS base units."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f9d4f56a5e1a933c3e68de96c949c80aa74407e4b5795a90f88bc5897ed6a8d8",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 5887
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-000129"
+        },
+        "approvalDigest": "9177ec76d7d48d06c8018a4084ce1366b4fa79208bbec4727aabcfbd95dfa5b8"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-346781396094",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาตราเสือดาว สูตรมะขามป้อม น้ำผึ้งผสมมะนาว และน้ำดำ แบบขวด/กล่อง 24 ซอง Leopard",
+      "variant": "น้ำดำ 60มล.",
+      "sourceSku": "630010123",
+      "components": [
+        {
+          "companySku": "630010123",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาแก้ไอน้ำดำเสือดาว 60 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8853042000109"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "55772279510",
+        "variationId": "346781396094",
+        "sellerGtin": "8853042000109",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 156,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 580,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 78,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "8853042000109",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "30baa88072d536b27bcdefa5bcd9bffc932a4c8835e42b149b1659a8f93083a4",
+          "sourceSha256": "38f65193761902c401d370b7489df617282b343d417d207ab9501c25eae167b6",
+          "sourceRow": 6024
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "630010123"
+        },
+        "approvalDigest": "c69f2d228ef65c881987f1dd10b95144673f04d9c2b205c966e3580d080b7c32"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-336827548955",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "อควา มาริส เบบี้ สเปรย์พ่นจมูก 50 มล. Aqua Maris Baby Nasal Spray",
+      "variant": "อความาริส",
+      "sourceSku": "IC-003699",
+      "components": [
+        {
+          "companySku": "IC-003699",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ อควา มาริส เบบี้ สเปรย์ 50 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "3856013218201"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "50772893527",
+        "variationId": "336827548955",
+        "sellerGtin": "3856013218201",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 437,
+        "sellerCaptureDate": "2026-12-12",
+        "productInsightsSourceSha256": "bf870189fcf95c8a5df1b94cd85e0c74a40f4d0f9a7affe725350aa3132afc66",
+        "productInsightsSourceRow": 553,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 231,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posOptionPackBarcode": "3856013218201",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "44a15f183bcb29d20be59f8e360f7ad47b7546573e229465ed1fe558a1740df2",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 334
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-003699"
+        },
+        "approvalDigest": "07fcf23b8e68fa124476a6cdfc780dc8a778dd3f7993f4318810caef5268fafe"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-316821926746",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ไวต้า-ซี ไลท์ วิตามินซี พลัส กลิ่นส้ม 100 เม็ด 40 กรัม Vita-C Lite Vitamin C Plus",
+      "variant": "ไลท์ 100 เม็ด",
+      "sourceSku": "IC-005322",
+      "components": [
+        {
+          "companySku": "IC-005322",
+          "quantityPerSale": 1,
+          "unit": "ซอง",
+          "productName": "สามัญ ไวต้าซี ไลท์ วิตามินซี พลัส รสส้ม 100 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8856513015657"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "50072824422",
+        "variationId": "316821926746",
+        "sellerGtin": "8856513015657",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 483,
+        "sellerCaptureDate": "2026-12-12",
+        "productInsightsSourceSha256": "bf870189fcf95c8a5df1b94cd85e0c74a40f4d0f9a7affe725350aa3132afc66",
+        "productInsightsSourceRow": 543,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 247,
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "002",
+        "posOptionPackBarcode": "8856513015657",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "02af7479b2f225442a588063e137a29e2f29c4a4d641921509f0c37f369a1b70",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 963
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-11",
+        "sourceIdentity": {
+          "sourceSku": "IC-005322"
+        },
+        "approvalDigest": "5dd2ee38838a62d1a0fd00f04a4d021317401d6a81c61dfa9fd4df909c1385a5"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-278065346140",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "พาราเซตามอล 500 มก. แบบแผง ไทลินอล ซาร่า บาคามอล พาราแมน ซีมอล เบลล่า พารา พาราแคพ",
+      "variant": "ซีมอลเซ็น แดง",
+      "sourceSku": "630010104",
+      "components": [
+        {
+          "companySku": "630010104",
+          "quantityPerSale": 1,
+          "unit": "แผง",
+          "productName": "สามัญ ซีมอลพาราเซตามอล 500 มก. 10 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8852978007459"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "57567808462",
+        "variationId": "278065346140",
+        "sellerGtin": "8852978007459",
+        "sellerSourceSha256": "a47f485fcf4515ae51c77964eca67985b7761e1e561a5e3841f7c3dfcd05d47c",
+        "sellerSourceRow": 42,
+        "sellerCaptureDate": "2026-12-13",
+        "productInsightsSourceSha256": "376735fe248e9c8f8621cc8143ad1c48381a8801a834d6dac169fa66d01be53f",
+        "productInsightsSourceRow": 278,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 24,
+        "posBaseUnitCode": "012",
+        "posOptionUnitCode": "012",
+        "posOptionPackBarcode": "8852978007459",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "78470a694f632bf13b78b117860450dfae11707edd95c531ad029f120dfc33da",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 1186
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-12",
+        "sourceIdentity": {
+          "sourceSku": "630010104"
+        },
+        "approvedLabels": [
+          {
+            "productName": "พาราเซตามอล 500 มก. แบบแผง ไทลินอล ซาร่า บาคามอล พาราแมน ซีมอล เบลล่า พารา พาราแคพ",
+            "variant": "ซีมอล แดง",
+            "validFrom": "2026-12-13",
+            "listingId": "57567808462",
+            "variationId": "278065346140",
+            "sellerSku": "630010104",
+            "sellerGtin": "8852978007459",
+            "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 47,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 24,
+            "posReadbackSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 218
+          }
+        ],
+        "approvalDigest": "40d5e5c1a7a1418eb3ec7f262808f45aaa263f7b7db09f685bd0a0ce4e44b3cb"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-351684848746",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ลองเมด ชุดตรวจตั้งครรภ์ แบบจุ่ม แบบหยด แบบปากกา",
+      "variant": "ครรภ์ หยด",
+      "sourceSku": "630010204",
+      "components": [
+        {
+          "companySku": "630010204",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ ชุดตรวจตั้งครรภ์ลองเมดหยด 1  ชุด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095900021"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "58120899139",
+        "variationId": "351684848746",
+        "sellerGtin": "8859095900021",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 12,
+        "sellerCaptureDate": "2026-12-13",
+        "productInsightsSourceSha256": "376735fe248e9c8f8621cc8143ad1c48381a8801a834d6dac169fa66d01be53f",
+        "productInsightsSourceRow": 519,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 8,
+        "posBaseUnitCode": "003",
+        "posOptionUnitCode": "003",
+        "posOptionPackBarcode": "8859095900021",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "ffb46a0407766f8dd07d9b1878da81da87cfbb5623ee4c89c6658305c6041f45",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 2032
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-12",
+        "sourceIdentity": {
+          "sourceSku": "630010204"
+        },
+        "approvalDigest": "ccb08422eb4ea78d993d07bd6925aa80714ceabfa22c2984a2cfdd956943767b"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-287890560362",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เดอร์มาติกซ์ เจลดูแลแผลเป็น สูตรเด็ก รอยสิว และสมานแผล (Dermatix Ultra / Kids / Acne Scar / Wound Care)",
+      "variant": "อัลตร้า 15 กรัม",
+      "sourceSku": "IC-000626",
+      "components": [
+        {
+          "companySku": "IC-000626",
+          "quantityPerSale": 1,
+          "unit": "หลอด",
+          "productName": "สามัญ เดอร์มาติกซ์ อัลตร้า ลบรอยแผลเป็น 15 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8886456203859"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "49816353658",
+        "variationId": "287890560362",
+        "sellerGtin": "8886456203859",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 492,
+        "sellerCaptureDate": "2026-12-10",
+        "productInsightsSourceSha256": "ab6a7e9c3bb333675406d8ff597df110c3df26f98cf6c46c69e34ab00f263cb0",
+        "productInsightsSourceRow": 510,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 252,
+        "posBaseUnitCode": "006",
+        "posOptionUnitCode": "006",
+        "posOptionPackBarcode": "8886456203859",
+        "posOptionPackFactor": 1,
+        "packBasis": "Exact Seller option, listed retail packaging and GTIN agree with the POS 004 base selling unit."
+      },
+      "bindings": [
+        {
+          "fingerprint": "aeefe8b691f87620f8dc2732307ed673cb34593852c5a83e2742a74047b6da67",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 2342
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-09",
+        "sourceIdentity": {
+          "sourceSku": "IC-000626"
+        },
+        "approvalDigest": "510ed7c5cebc8fcd38dffa3cb4e99d369461516af4ffa78472322da91ba1a768"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261214-seller-pos-308144753756",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ยาน้ำ ตราไอ-เฮิร์บ โอทีซี I-Herb OTC แพ็ก 6 ขวด เลือกขนาด 60 มล. หรือ 100 มล.",
+      "variant": "100 มล. × 6 ขวด",
+      "sourceSku": "IC-005465",
+      "components": [
+        {
+          "companySku": "IC-005465",
+          "quantityPerSale": 6,
+          "unit": "ขวด",
+          "productName": "สามัญ ยาน้ำแก้ไอ ไอเฮิร์บ โอทีซี 100 มล",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8855459009300"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "9c8398fa7e1769c6a21c52f38c7e9e8087a0a5e7f122396b34dd8629bfd03954",
+        "reviewSourceSha256": "bc7a29d28b6b765dd4037deaad375a032ac292fe32799e553fb4e88f09794ae6",
+        "reviewedAt": "2026-12-14T10:42:29.6536384+07:00",
+        "listingId": "55222831443",
+        "variationId": "308144753756",
+        "sellerGtin": "8855459009300",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 202,
+        "sellerCaptureDate": "2026-12-11",
+        "productInsightsSourceSha256": "1729451060e2463bc4acecb33e2d049b9821e453c2bcfa0a50e508c254ba8d0c",
+        "productInsightsSourceRow": 575,
+        "descriptionSource": "mass_update_basic_info_1763530749_20261209144519.xlsx",
+        "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+        "descriptionSourceRow": 99,
+        "posBaseUnitCode": "004",
+        "posOptionUnitCode": "004",
+        "posBaseUnitBarcode": "8855459009300",
+        "sellerUnitsPerOption": 6,
+        "packBasis": "The exact 100 mL option and Seller description explicitly specify six identical bottles. The Seller GTIN identifies the single 100 mL POS base bottle; the six-pack is a Seller quantity, with no separate POS pack barcode asserted."
+      },
+      "bindings": [
+        {
+          "fingerprint": "509b44df0b9dee0548068792db9ff651c8f03844214017c609de5edaeb1263eb",
+          "sourceSha256": "5bbcef4974626d26faead5e0a98784c9a1b6744caf617020784aa4153595a84e",
+          "sourceRow": 2777
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-10",
+        "sourceIdentity": {
+          "sourceSku": "IC-005465"
+        },
+        "approvalDigest": "aada35d188d0c407ad189b7004b982ffa6120cf8244f903a9c23810d6626cc84"
       }
     }
   ]
