@@ -1,3 +1,4 @@
+const { createHmac } = require("node:crypto");
 const { spawn, spawnSync } = require("node:child_process");
 const net = require("node:net");
 const path = require("node:path");
@@ -81,6 +82,8 @@ function testEnv(extra = {}) {
   return {
     ...process.env,
     NODE_ENV: "test",
+    JOBS005_MODE: "",
+    JOBS005_DISABLE_LEGACY_INTAKE: "false",
     DATABASE_URL: "",
     JWT_SECRET: "test-only-main-secret",
     OTP_SECRET: "test-only-otp-secret",
@@ -430,6 +433,46 @@ describe("scGlamLiff module import baseline", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("ok");
   });
+});
+
+test("Recruitment 005 verifies raw LINE bodies and gates legacy intake on the shared server", async () => {
+  const port = await getFreePort();
+  const secret = "test-only-jobs005-secret";
+  const child = spawn(process.execPath, [serverEntry], {
+    cwd: backendRoot,
+    env: testEnv({
+      PORT: String(port),
+      JOBS005_MODE: "staging",
+      JOBS005_DATABASE_URL: "postgres://fixture@127.0.0.1:1/jobs005",
+      JOBS005_ACCEPTING: "false",
+      JOBS005_WORKER_ENABLED: "false",
+      JOBS005_ORIGINS: "https://staging.example.invalid",
+      JOBS005_LINE_CHANNEL_SECRET: secret,
+      JOBS005_DISABLE_LEGACY_INTAKE: "true",
+    }),
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  try {
+    await waitForServer(child);
+    const api = request(`http://127.0.0.1:${port}`);
+    const prefix = "/api/reactnjob/005";
+    const body = '{ "events" : [] }';
+    const signature = createHmac("sha256", secret).update(body).digest("base64");
+    await api.get("/api/health").expect(200);
+    await api.get("/api/reactnjob/health").expect(200);
+    await api.post("/api/reactnjob/apply/cv").expect(410);
+    await api.options(prefix + "/apply/cv")
+      .set("Origin", "https://staging.example.invalid")
+      .set("Access-Control-Request-Method", "POST")
+      .set("Access-Control-Request-Headers", "idempotency-key")
+      .expect("Access-Control-Allow-Origin", "https://staging.example.invalid").expect(204);
+    await api.post(prefix + "/line/webhook").set("Content-Type", "application/json")
+      .set("X-Line-Signature", signature).send(body).expect(200, { ok: true });
+    await api.post(prefix + "/line/webhook").set("Content-Type", "application/json")
+      .set("X-Line-Signature", signature).send('{"events":[]}').expect(401);
+  } finally {
+    await stopServer(child);
+  }
 });
 
 describe("target backend and Rx1011 namespace", () => {

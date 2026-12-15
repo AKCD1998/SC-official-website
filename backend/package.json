@@ -43,6 +43,8 @@
     "fflate": "^0.8.2",
     "google-auth-library": "^10.5.0",
     "googleapis": "^175.0.0",
+    "jobs005-multer": "npm:multer@2.5.0",
+    "jobs005-nodemailer": "npm:nodemailer@10.6.7",
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.2.10",
     "multer": "^2.1.1",

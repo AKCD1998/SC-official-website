@@ -17,6 +17,7 @@ const seamlessAppRoutes = require("./src/modules/seamless/routes");
 const { r2Configured } = require("./lib/r2Storage");
 const rx1011Routes = require("./src/modules/rx1011/lazyRouter.cjs");
 const reactNJobRoutes = require("./src/modules/reactnjob");
+const { mountJobs005 } = require("./src/modules/jobs005");
 const digitalPjkRoutes = require("./src/modules/digitalpjk/lazyRouter.cjs");
 const scGlamLiffRoutes = require("./src/modules/scglamliff/lazyRouter.cjs");
 const { runMigrations: runSeamlessMigrations } = require("./src/modules/seamless/db/migrate");
@@ -72,6 +73,9 @@ const corsOptions = {
   credentials: true,
 };
 
+// Recruitment 005 owns its CORS and raw LINE webhook parsing.
+mountJobs005(app);
+
 // Explicitly respond to OPTIONS preflight for all /api routes.
 // Express 5 returns 405 for any method not defined on a matched route,
 // so preflight must be caught before it reaches individual routers.
@@ -81,6 +85,15 @@ app.use('/api', cors(corsOptions));
 // globally here is inert for every other route that doesn't use them.
 app.use(cookieParser());
 
+if (process.env.JOBS005_DISABLE_LEGACY_INTAKE === "true") {
+  app.post([
+    '/api/reactnjob/submit-application',
+    '/api/reactnjob/apply/cv',
+    '/api/reactnjob/resume',
+    '/api/reactnjob/notify/line/job-application',
+    '/api/reactnjob/line/notify',
+  ], (_req, res) => res.status(410).json({ ok: false, error: "Legacy recruitment is closed" }));
+}
 app.use('/api/reactnjob', reactNJobRoutes());
 app.use('/api/digitalpjk', digitalPjkRoutes);
 app.use('/api/scglamliff', scGlamLiffRoutes);
