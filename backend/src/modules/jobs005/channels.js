@@ -1,6 +1,6 @@
 const { GoogleAuth } = require("google-auth-library");
 const MailComposer = require("jobs005-nodemailer/lib/mail-composer");
-const { POSITIONS, PHARMACIST } = require("./validation");
+const { BRANCH, POSITIONS, PHARMACIST } = require("./validation");
 
 const SHEET_HEADERS = ["Application ID", "Received at (UTC)", "Branch", "Source", "Position", "Has CV"];
 const sent = (ref) => ({ status: "sent", ref });
@@ -11,16 +11,55 @@ const roleName = (app) => POSITIONS[app.position] || PHARMACIST;
 const bearer = (token) => ({ Authorization: `Bearer ${token}` });
 
 function lineApplicationMessage(config, app) {
-  const prefix = config.mode === "staging" ? "[STAGING] " : "";
+  const staging = config.mode === "staging";
+  const prefix = staging ? "[STAGING] " : "";
   const quickCv = app.source === "quick_cv" ? " (Quick CV)" : "";
-  const text = `${prefix}ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${quickCv}`;
-  if (!config.managerOrigin) return { type: "text", text };
+  const position = (app.position === "sales" ? "พนักงานขายประจำร้านยา" : roleName(app)) + quickCv;
+  const branch = `สาขา ${BRANCH}`;
+  if (!config.managerOrigin) {
+    return { type: "text", text: `${prefix}ใบสมัครงาน ${branch}\nเลขใบสมัคร ${app.id}\n${position}` };
+  }
 
   const auto = config.managerLineChannelId ? "?line=auto" : "";
-  const uri = new URL(`/api/reactnjob/005/manager/${auto}#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
+  const uri = new URL(`/api/reactnjob/${BRANCH}/manager/${auto}#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
+  const reference = app.id.slice(0, 12);
   return {
-    type: "template", altText: text,
-    template: { type: "buttons", text, actions: [{ type: "uri", label: "ดูใบสมัคร", uri }] },
+    type: "flex",
+    altText: `${prefix}ใบสมัครใหม่ · ${branch} · ${position} · ${reference}`,
+    contents: {
+      type: "bubble",
+      size: "mega",
+      header: {
+        type: "box", layout: "horizontal", alignItems: "center", spacing: "md",
+        paddingAll: "16px", backgroundColor: "#111952",
+        contents: [
+          { type: "text", text: "ศิริชัยเภสัช", size: "sm", color: "#FFFFFF", weight: "bold", wrap: true },
+          { type: "text", text: staging ? `ทดสอบ · ${BRANCH}` : branch, size: "xs", color: "#FCFF5A", weight: "bold", flex: 0 },
+        ],
+      },
+      body: {
+        type: "box", layout: "vertical", spacing: "md", paddingAll: "16px", backgroundColor: "#FFFFFF",
+        contents: [
+          { type: "text", text: "ใบสมัครใหม่", size: "xl", color: "#111952", weight: "bold", wrap: true },
+          { type: "text", text: position, size: "md", color: "#354062", wrap: true },
+          {
+            type: "box", layout: "horizontal", alignItems: "center", spacing: "sm",
+            paddingAll: "10px", margin: "lg", cornerRadius: "8px", backgroundColor: "#F1F4FF",
+            contents: [
+              { type: "text", text: "อ้างอิง", size: "xs", color: "#47536E", wrap: true },
+              { type: "text", text: reference, size: "sm", color: "#111952", weight: "bold", align: "end", flex: 2, wrap: true },
+            ],
+          },
+        ],
+      },
+      footer: {
+        type: "box", layout: "vertical", backgroundColor: "#FFFFFF",
+        paddingAll: "16px", paddingTop: "0px",
+        contents: [
+          { type: "button", style: "primary", color: "#1136F6", height: "sm", action: { type: "uri", label: "ดูใบสมัคร", uri } },
+        ],
+      },
+    },
   };
 }
 
