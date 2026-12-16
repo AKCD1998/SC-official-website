@@ -6,6 +6,7 @@ const POSITIONS = {
   "pharm-full": "เภสัชกรฟูลไทม์",
   "pharm-part": "เภสัชกรพาร์ทไทม์",
 };
+const MANAGED_POSITIONS = ["sales", "pharm-full", "pharm-part"];
 const PHARMACIST = "เภสัชกร";
 const PDF_PREFIX = Buffer.from("%PDF-");
 const PDF_END = Buffer.from("%%EOF");
@@ -119,5 +120,5 @@ function parseQuick(body) {
   return { source: "quick_cv", position: "quick_cv", form: {} };
 }
 
-module.exports = { BRANCH, PDF_LIMIT, POSITIONS, PHARMACIST, UUID, EMAIL, LINE_ID, InputError,
+module.exports = { BRANCH, PDF_LIMIT, POSITIONS, MANAGED_POSITIONS, PHARMACIST, UUID, EMAIL, LINE_ID, InputError,
   validateFile, parseForm, parseQuick };

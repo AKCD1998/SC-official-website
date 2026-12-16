@@ -67,4 +67,10 @@ CREATE TABLE IF NOT EXISTS jobs005.manager_login_limits (
   attempts integer NOT NULL CHECK (attempts > 0)
 );
 CREATE INDEX IF NOT EXISTS jobs005_applications_received ON jobs005.applications (received_at DESC, id DESC);
+CREATE TABLE IF NOT EXISTS jobs005.hiring_settings (
+  singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+  positions text[] CHECK (positions <@ ARRAY['sales','pharm-full','pharm-part']::text[] AND array_position(positions, NULL) IS NULL),
+  revision integer NOT NULL DEFAULT 0 CHECK (revision >= 0)
+);
+INSERT INTO jobs005.hiring_settings (singleton) VALUES (true) ON CONFLICT DO NOTHING;
 COMMIT;

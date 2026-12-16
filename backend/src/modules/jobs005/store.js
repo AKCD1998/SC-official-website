@@ -1,6 +1,6 @@
 const { createHash, randomUUID } = require("node:crypto");
 const { Pool } = require("pg");
-const { BRANCH, InputError } = require("./validation");
+const { BRANCH, InputError, MANAGED_POSITIONS } = require("./validation");
 
 function createPool(config) {
   return new Pool({ connectionString: config.dbUrl, max: 5, connectionTimeoutMillis: 5000,
@@ -22,6 +22,18 @@ async function transaction(pool, run) {
   }
 }
 
+async function hiringSettings(db, config, lock = false) {
+  const { rows: [saved] } = await db.query(
+    `SELECT positions, revision FROM jobs005.hiring_settings WHERE singleton${lock ? " FOR SHARE" : ""}`);
+  const positions = saved.positions === null ? config.positions : [
+    ...saved.positions, ...config.positions.filter((key) => !MANAGED_POSITIONS.includes(key)),
+  ];
+  return {
+    positions, revision: saved.revision,
+    quickCv: config.quickCv && positions.some((key) => key.startsWith("pharm-")),
+  };
+}
+
 async function save(pool, config, key, application, file) {
   const digest = createHash("sha256").update(JSON.stringify(application));
   if (file) digest.update(file.bytes);
@@ -34,8 +46,9 @@ async function save(pool, config, key, application, file) {
       if (previous.digest !== fingerprint) throw new InputError("Submission key conflict", 409);
       return { applicationId: previous.id, duplicate: true };
     }
-    if (!config.accepting || (application.source === "quick_cv"
-      ? !config.quickCv : !config.positions.includes(application.position))) {
+    const hiring = config.accepting ? await hiringSettings(db, config, true) : null;
+    if (!hiring || (application.source === "quick_cv"
+      ? !hiring.quickCv : !hiring.positions.includes(application.position))) {
       throw new InputError("Recruitment is closed for this submission", 409);
     }
 
@@ -105,4 +118,4 @@ async function finish(pool, job, result) {
     [job.id, job.lease, status, result.reason ?? null, result.ref ?? null, delay]);
 }
 
-module.exports = { createPool, transaction, save, recordLineEvents, claim, finish };
+module.exports = { createPool, transaction, hiringSettings, save, recordLineEvents, claim, finish };

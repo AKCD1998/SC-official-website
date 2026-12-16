@@ -11,6 +11,8 @@ let viewerTask;
 let pdfDocument;
 let rendering;
 let pageNumber = 1;
+let hiringRevision;
+let hiringRequest;
 
 const node = (tag, text, className) => {
   const item = document.createElement(tag);
@@ -28,6 +30,7 @@ function closeWorkspace(message = "") {
   listRequest?.abort();
   detailRequest?.abort();
   if (el("viewer").open) el("viewer").close();
+  if (el("hiring").open) el("hiring").close();
   el("applications").replaceChildren();
   el("answers").replaceChildren();
   el("paperId").textContent = "";
@@ -44,6 +47,7 @@ function openWorkspace(session) {
   account = session;
   el("signedInAs").textContent = session.name;
   el("mode").hidden = session.mode !== "staging";
+  el("openHiring").hidden = !session.canManageHiring;
   el("accountBar").hidden = el("workspace").hidden = false;
   el("login").hidden = el("startup").hidden = el("paper").hidden = true;
   el("detailMessage").hidden = false;
@@ -87,6 +91,77 @@ el("logout").addEventListener("click", async () => {
     el("listStatus").textContent = "ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง";
   } finally {
     el("logout").disabled = false;
+  }
+});
+
+function showHiring({ positions, revision, acceptanceEnabled }) {
+  hiringRevision = revision;
+  el("hiringGate").textContent = acceptanceEnabled
+    ? "ตำแหน่งที่เลือกจะเปิดรับหลังบันทึก"
+    : "ระบบยังปิดรับสมัคร บันทึกตำแหน่งไว้ล่วงหน้าได้";
+  const choices = positions.map(({ id, name, selected }) => {
+    const label = node("label", undefined, "hiring-choice");
+    const checkbox = node("input");
+    checkbox.type = "checkbox";
+    checkbox.value = id;
+    checkbox.checked = selected;
+    label.append(checkbox, node("span", name));
+    return label;
+  });
+  el("hiringPositions").replaceChildren(...choices);
+  el("hiringGate").hidden = el("hiringOptions").hidden = false;
+  el("saveHiring").disabled = el("hiringOptions").disabled = false;
+}
+
+el("openHiring").addEventListener("click", async () => {
+  hiringRequest?.abort();
+  const controller = new AbortController();
+  hiringRequest = controller;
+  el("hiringGate").hidden = el("hiringOptions").hidden = true;
+  el("saveHiring").disabled = true;
+  el("hiringStatus").textContent = "กำลังโหลดตำแหน่ง…";
+  el("hiring").showModal();
+  try {
+    const response = await request("hiring-settings", { signal: controller.signal });
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (controller.signal.aborted) return;
+    showHiring(data);
+    el("hiringStatus").textContent = "";
+  } catch (error) {
+    if (error.name !== "AbortError") el("hiringStatus").textContent = "โหลดตำแหน่งไม่สำเร็จ กรุณาเปิดหน้าตั้งค่าอีกครั้ง";
+  }
+});
+
+el("closeHiring").addEventListener("click", () => el("hiring").close());
+el("hiring").addEventListener("close", () => hiringRequest?.abort());
+el("hiringForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const controller = new AbortController();
+  hiringRequest = controller;
+  const positions = [...el("hiringPositions").querySelectorAll("input:checked")].map(input => input.value);
+  el("saveHiring").disabled = el("hiringOptions").disabled = true;
+  el("hiringStatus").textContent = "กำลังบันทึก…";
+  try {
+    const response = await request("hiring-settings", {
+      method: "PUT", headers: { "Content-Type": "application/json" }, signal: controller.signal,
+      body: JSON.stringify({ positions, revision: hiringRevision }),
+    });
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (response.status === 409) {
+      el("hiringStatus").textContent = "มีการเปลี่ยนตำแหน่งระหว่างแก้ไข กรุณาปิดแล้วเปิดหน้าตั้งค่าอีกครั้ง";
+      return;
+    }
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (controller.signal.aborted) return;
+    showHiring(data);
+    el("hiringStatus").textContent = "บันทึกตำแหน่งแล้ว";
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    el("saveHiring").disabled = el("hiringOptions").disabled = false;
+    el("hiringStatus").textContent = "บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง";
   }
 });
 

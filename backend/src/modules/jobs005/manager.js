@@ -2,8 +2,8 @@ const express = require("express");
 const path = require("node:path");
 const { createHash, randomBytes, scrypt, timingSafeEqual } = require("node:crypto");
 const { promisify } = require("node:util");
-const { UUID } = require("./validation");
-const { transaction } = require("./store");
+const { UUID, POSITIONS, MANAGED_POSITIONS } = require("./validation");
+const { hiringSettings, transaction } = require("./store");
 const { applicationSheet, positionName } = require("./manager-forms");
 
 const passwordHash = promisify(scrypt);
@@ -55,7 +55,8 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
   }
 
   function accountResult(user, account) {
-    return { user, name: account.name, canViewCv: account.canViewCv, mode: config.mode };
+    return { user, name: account.name, canViewCv: account.canViewCv,
+      canManageHiring: account.canManageHiring === true, mode: config.mode };
   }
 
   function writeAudit(db, user, action, reference) {
@@ -165,6 +166,43 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
     });
     logAdminEvent(req, "manager_logout", 204);
     return res.clearCookie(cookieName, cookieOptions).sendStatus(204);
+  });
+
+  function requireHiringManager(req, res, next) {
+    if (req.jobs005Manager.canManageHiring === true) return next();
+    logAdminEvent(req, "manager_hiring_denied", 403, "005");
+    return res.sendStatus(403);
+  }
+
+  function hiringResult({ positions, revision }) {
+    return { revision, acceptanceEnabled: config.accepting,
+      positions: MANAGED_POSITIONS.map(id => ({ id, name: POSITIONS[id], selected: positions.includes(id) })) };
+  }
+
+  router.get("/api/hiring-settings", requireHiringManager, async (_req, res) => {
+    res.json(hiringResult(await hiringSettings(pool, config)));
+  });
+
+  router.put("/api/hiring-settings", requireHiringManager, sameOriginPost, json, async (req, res) => {
+    const { positions, revision } = req.body || {};
+    if (!Number.isInteger(revision) || revision < 0 || revision >= 2147483647 || !Array.isArray(positions) ||
+        positions.length > MANAGED_POSITIONS.length || new Set(positions).size !== positions.length ||
+        !positions.every(id => MANAGED_POSITIONS.includes(id))) {
+      return res.status(400).json({ error: "invalid_hiring_settings" });
+    }
+    const selected = MANAGED_POSITIONS.filter(id => positions.includes(id));
+    const saved = await transaction(pool, async db => {
+      const { rows: [row] } = await db.query(
+        `UPDATE jobs005.hiring_settings SET positions=$1, revision=revision+1
+         WHERE singleton AND revision=$2 RETURNING positions, revision`, [selected, revision]);
+      if (!row) return null;
+      await db.query(`INSERT INTO jobs005.admin_audit (operator, action, reference, evidence)
+        VALUES ($1,'manager_update_hiring','005',$2)`, [req.jobs005Operator, JSON.stringify(row)]);
+      return row;
+    });
+    if (!saved) return res.status(409).json({ error: "hiring_settings_changed" });
+    logAdminEvent(req, "manager_update_hiring", 200, "005");
+    return res.json(hiringResult(saved));
   });
 
   router.get("/api/applications", async (req, res) => {

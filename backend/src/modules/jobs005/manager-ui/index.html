@@ -14,6 +14,7 @@
       <div id="accountBar" class="account" hidden>
         <span id="mode" class="badge" hidden>Staging</span>
         <span id="signedInAs"></span>
+        <button id="openHiring" class="quiet" type="button" hidden>ตั้งค่ารับสมัคร</button>
         <button id="logout" class="quiet" type="button">ออกจากระบบ</button>
       </div>
     </header>
@@ -76,6 +77,22 @@
         </section>
       </section>
     </main>
+
+    <dialog id="hiring" class="hiring-dialog" aria-labelledby="hiringHeading">
+      <header class="viewer-bar">
+        <h2 id="hiringHeading">ตั้งค่ารับสมัคร สาขา 005</h2>
+        <button id="closeHiring" class="secondary" type="button">ปิด</button>
+      </header>
+      <form id="hiringForm" class="hiring-form">
+        <p id="hiringGate" class="hiring-gate" hidden></p>
+        <fieldset id="hiringOptions" hidden disabled>
+          <legend>ตำแหน่งที่เปิดรับ</legend>
+          <div id="hiringPositions"></div>
+        </fieldset>
+        <p id="hiringStatus" class="subtle" role="status"></p>
+        <button id="saveHiring" class="primary" type="submit" disabled>บันทึกตำแหน่ง</button>
+      </form>
+    </dialog>
 
     <dialog id="viewer" aria-labelledby="viewerHeading">
       <header class="viewer-bar">

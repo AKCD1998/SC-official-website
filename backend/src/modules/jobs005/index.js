@@ -5,7 +5,7 @@ const { createHash, createHmac, randomUUID, timingSafeEqual } = require("node:cr
 const { isIP } = require("node:net");
 const { readConfig } = require("./config");
 const { BRANCH, PDF_LIMIT, UUID, LINE_ID, InputError, validateFile, parseForm, parseQuick } = require("./validation");
-const { createPool, save, recordLineEvents, transaction } = require("./store");
+const { createPool, hiringSettings, save, recordLineEvents, transaction } = require("./store");
 const { makeChannels } = require("./channels");
 const { createWorker } = require("./worker");
 const { createManagerRouter } = require("./manager");
@@ -74,11 +74,11 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
   const hasStagingAccess = (req) => config.mode !== "staging" ||
     (config.stagingAccessKey && timingSafeEqual(sha256(req.get("X-Jobs005-Staging-Key") || ""),
       sha256(config.stagingAccessKey)));
-  router.get("/config", (req, res) => {
-    const visible = hasStagingAccess(req);
+  router.get("/config", async (req, res) => {
+    const hiring = hasStagingAccess(req) && config.accepting ? await hiringSettings(pool, config) : null;
     res.json({
-      branch: BRANCH, mode: config.mode, accepting: config.accepting && Boolean(visible),
-      positions: visible ? config.positions : [], quickCv: config.quickCv && Boolean(visible),
+      branch: BRANCH, mode: config.mode, accepting: Boolean(hiring?.positions.length),
+      positions: hiring?.positions ?? [], quickCv: hiring?.quickCv ?? false,
     });
   });
 

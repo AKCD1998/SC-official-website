@@ -10,9 +10,9 @@ function readConfig(env) {
   if (positions.some((key) => !Object.hasOwn(POSITIONS, key))) throw new Error("Invalid JOBS005_POSITIONS");
   const config = {
     mode,
-    accepting: value("ACCEPTING") === "true" && positions.length > 0,
+    accepting: value("ACCEPTING") === "true",
     positions,
-    quickCv: value("QUICK_CV") === "true" && positions.some((key) => key.startsWith("pharm-")),
+    quickCv: value("QUICK_CV") === "true",
     origins: list("ORIGINS"),
     dbUrl: value("DATABASE_URL"),
     lineSecret: value("LINE_CHANNEL_SECRET"),
@@ -53,7 +53,8 @@ function readConfig(env) {
         /^[a-z0-9][a-z0-9_.@-]{1,95}$/.test(user) && account &&
         typeof account.name === "string" && account.name.trim() && account.name.length <= 96 &&
         typeof account.passwordHash === "string" && /^[0-9a-f]{32}:[0-9a-f]{128}$/.test(account.passwordHash) &&
-        typeof account.canViewCv === "boolean")) {
+        typeof account.canViewCv === "boolean" &&
+        (account.canManageHiring === undefined || typeof account.canManageHiring === "boolean"))) {
     throw new Error("Invalid JOBS005_MANAGER_ACCOUNTS_JSON");
   }
   if (Object.keys(config.managerAccounts).length) {

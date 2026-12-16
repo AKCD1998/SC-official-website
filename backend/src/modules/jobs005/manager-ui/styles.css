@@ -102,6 +102,15 @@ dialog::backdrop { background: #102e27a6; }
 .viewer-status:empty { display: none; }
 .cv-pager { margin: 10px 17px; }
 .canvas-frame { padding: 0 12px 12px; }
+.hiring-dialog { width: min(calc(100% - 26px), 510px); }
+.hiring-form { display: grid; gap: 14px; padding: 18px; }
+.hiring-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hiring-form legend { font-weight: 680; margin-bottom: 8px; }
+.hiring-gate { padding: 9px 12px; border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); }
+.hiring-choice { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.hiring-choice input { accent-color: #316e57; width: 18px; height: 18px; flex: none; }
+.hiring-form > button { justify-self: start; }
+#hiringStatus:empty { display: none; }
 canvas { display: block; width: auto; height: auto; max-width: 100%; margin: auto; background: white; border: 1px solid var(--rule); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip: rect(0, 0, 0, 0); overflow: hidden; }
 @media (max-width: 800px) {
