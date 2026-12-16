@@ -1,4 +1,5 @@
 const { POSITIONS, EMAIL, LINE_ID } = require("./validation");
+const DELIVERY_CHANNELS = ["sheets", "gmail", "line"];
 
 function readConfig(env) {
   const value = (key) => env[`JOBS005_${key}`]?.trim() || "";
@@ -8,10 +9,15 @@ function readConfig(env) {
   if (!["staging", "production"].includes(mode)) throw new Error("Invalid JOBS005_MODE");
   const positions = list("POSITIONS");
   if (positions.some((key) => !Object.hasOwn(POSITIONS, key))) throw new Error("Invalid JOBS005_POSITIONS");
+  const deliveryChannels = value("DELIVERY_CHANNELS") ? list("DELIVERY_CHANNELS") : DELIVERY_CHANNELS;
+  if (!deliveryChannels.length || deliveryChannels.some((channel) => !DELIVERY_CHANNELS.includes(channel))) {
+    throw new Error("Invalid JOBS005_DELIVERY_CHANNELS");
+  }
   const config = {
     mode,
     accepting: value("ACCEPTING") === "true",
     positions,
+    deliveryChannels,
     quickCv: value("QUICK_CV") === "true",
     origins: list("ORIGINS"),
     dbUrl: value("DATABASE_URL"),
@@ -41,10 +47,13 @@ function readConfig(env) {
       (config.gmailFrom && !EMAIL.test(config.gmailFrom)) || (config.gmailTo && !EMAIL.test(config.gmailTo))) {
     throw new Error("Invalid JOBS005 configuration");
   }
+  const channelReady = {
+    sheets: config.sheetId && config.sheetTab && config.sheetServiceAccountFile,
+    gmail: config.gmailFrom && config.gmailTo && config.gmailClientId && config.gmailClientSecret && config.gmailRefreshToken,
+    line: config.lineSecret && config.lineToken && config.lineTargets.length,
+  };
   if ((config.worker || config.accepting) &&
-      !(config.sheetId && config.sheetTab && config.sheetServiceAccountFile && config.lineSecret &&
-        config.lineToken && config.lineTargets.length && config.gmailFrom && config.gmailTo &&
-        config.gmailClientId && config.gmailClientSecret && config.gmailRefreshToken &&
+      !(deliveryChannels.every((channel) => channelReady[channel]) &&
         config.origins.length && Object.keys(config.operators).length)) {
     throw new Error("Missing JOBS005 integration configuration");
   }

@@ -35,7 +35,7 @@ function lineEvent(event) {
 
 function createJobs005({ config, pool = createPool(config), channels = makeChannels(config), lineLoginFetch }) {
   const router = express.Router();
-  const worker = createWorker(pool, channels);
+  const worker = createWorker(pool, channels, config.deliveryChannels);
   pool.on("error", () => console.error("[jobs005] database connection failed"));
 
   router.use((_req, res, next) => {

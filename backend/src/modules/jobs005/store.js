@@ -62,7 +62,7 @@ async function save(pool, config, key, application, file) {
       ["sheets", JSON.stringify([config.sheetId, config.sheetTab])],
       ["gmail", JSON.stringify([config.gmailFrom, config.gmailTo])],
       ...config.lineTargets.map((id) => ["line", id]),
-    ];
+    ].filter(([channel]) => config.deliveryChannels.includes(channel));
     await db.query(
       `INSERT INTO jobs005.deliveries (id, application_id, channel, target)
        SELECT id, $1, channel, target
@@ -89,22 +89,26 @@ async function recordLineEvents(pool, events) {
   });
 }
 
-async function claim(pool) {
-  await pool.query(
-    `UPDATE jobs005.deliveries SET status='needs_review', reason='gmail_lease_expired',
-       lease=NULL, leased_until=NULL
-     WHERE channel='gmail' AND status='sending' AND leased_until < now()`);
+async function claim(pool, deliveryChannels) {
+  if (deliveryChannels.includes("gmail")) {
+    await pool.query(
+      `UPDATE jobs005.deliveries SET status='needs_review', reason='gmail_lease_expired',
+         lease=NULL, leased_until=NULL
+       WHERE channel='gmail' AND status='sending' AND leased_until < now()`);
+  }
   const { rows: [job] } = await pool.query(
     `WITH candidate AS (
        SELECT id, status FROM jobs005.deliveries
-       WHERE (status IN ('pending','retry') AND next_at <= now()) OR
+       WHERE channel = ANY($2::text[]) AND (
+         (status IN ('pending','retry') AND next_at <= now()) OR
          (channel <> 'gmail' AND status='sending' AND leased_until < now())
+       )
        ORDER BY next_at, id LIMIT 1 FOR UPDATE SKIP LOCKED
      )
      UPDATE jobs005.deliveries d
      SET status='sending', attempts=attempts+1, leased_until=now()+interval '120 seconds',
        first_attempt_at=coalesce(first_attempt_at,now()), lease=$1
-     FROM candidate WHERE d.id=candidate.id RETURNING d.*`, [randomUUID()]);
+     FROM candidate WHERE d.id=candidate.id RETURNING d.*`, [randomUUID(), deliveryChannels]);
   return job;
 }
 

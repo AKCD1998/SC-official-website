@@ -1,10 +1,10 @@
 const { claim, finish } = require("./store");
 
-function createWorker(pool, channels) {
+function createWorker(pool, channels, deliveryChannels) {
   let current;
   async function run() {
     for (let count = 0; count < 8; count += 1) {
-      const job = await claim(pool);
+      const job = await claim(pool, deliveryChannels);
       if (!job) return;
       const { rows: [app] } = await pool.query(
         `SELECT id, branch, source, position, form, sheet_row, received_at, cv_name IS NOT NULL AS has_cv

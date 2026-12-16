@@ -10,6 +10,20 @@ const review = (reason) => ({ status: "needs_review", reason });
 const roleName = (app) => POSITIONS[app.position] || PHARMACIST;
 const bearer = (token) => ({ Authorization: `Bearer ${token}` });
 
+function lineApplicationMessage(config, app) {
+  const prefix = config.mode === "staging" ? "[STAGING] " : "";
+  const quickCv = app.source === "quick_cv" ? " (Quick CV)" : "";
+  const text = `${prefix}ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${quickCv}`;
+  if (!config.managerOrigin) return { type: "text", text };
+
+  const auto = config.managerLineChannelId ? "?line=auto" : "";
+  const uri = new URL(`/api/reactnjob/005/manager/${auto}#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
+  return {
+    type: "template", altText: text,
+    template: { type: "buttons", text, actions: [{ type: "uri", label: "ดูใบสมัคร", uri }] },
+  };
+}
+
 function httpResult(response, service) {
   if (response.status === 429 || response.status >= 500) return retry(`${service}_http_${response.status}`);
   return blocked(`${service}_http_${response.status}`);
@@ -39,10 +53,7 @@ function makeChannels(config, fetcher = fetch, getSheetsToken) {
         },
         body: JSON.stringify({
           to: job.target,
-          messages: [{
-            type: "text",
-            text: `${stagingLabel}ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${app.source === "quick_cv" ? " (Quick CV)" : ""}`,
-          }],
+          messages: [lineApplicationMessage(config, app)],
         }),
       });
       const accepted = response.headers.get("x-line-accepted-request-id");
@@ -160,4 +171,4 @@ function makeChannels(config, fetcher = fetch, getSheetsToken) {
   return { line, gmail, sheets };
 }
 
-module.exports = { makeChannels, SHEET_HEADERS, roleName };
+module.exports = { makeChannels, SHEET_HEADERS, roleName, lineApplicationMessage };
