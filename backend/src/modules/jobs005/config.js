@@ -28,6 +28,7 @@ function readConfig(env) {
     sheetServiceAccountFile: value("SHEETS_CREDENTIALS_FILE"),
     operators: JSON.parse(value("ADMIN_KEYS_JSON") || "{}"),
     worker: value("WORKER_ENABLED") === "true",
+    stagingAccessKey: mode === "staging" ? value("STAGING_ACCESS_KEY") : "",
   };
   if (!config.dbUrl || !config.lineTargets.every((id) => LINE_ID.test(id)) ||
       !Object.entries(config.operators).every(([name, key]) => /^[a-zA-Z0-9_-]{2,48}$/.test(name) && typeof key === "string" && key.length >= 32) ||
@@ -40,6 +41,9 @@ function readConfig(env) {
         config.gmailClientId && config.gmailClientSecret && config.gmailRefreshToken &&
         config.origins.length && Object.keys(config.operators).length)) {
     throw new Error("Missing JOBS005 integration configuration");
+  }
+  if (config.mode === "staging" && config.accepting && config.stagingAccessKey.length < 32) {
+    throw new Error("Missing JOBS005_STAGING_ACCESS_KEY");
   }
   return config;
 }

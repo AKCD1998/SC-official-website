@@ -68,13 +68,22 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
     next();
   });
   router.use(cors({ origin: config.origins, methods: ["GET", "POST"], maxAge: 600 }));
-  router.get("/config", (_req, res) => res.json({
-    branch: BRANCH, mode: config.mode, accepting: config.accepting, positions: config.positions,
-    quickCv: config.quickCv,
-  }));
+  const hasStagingAccess = (req) => config.mode !== "staging" ||
+    (config.stagingAccessKey && timingSafeEqual(sha256(req.get("X-Jobs005-Staging-Key") || ""),
+      sha256(config.stagingAccessKey)));
+  router.get("/config", (req, res) => {
+    const visible = hasStagingAccess(req);
+    res.json({
+      branch: BRANCH, mode: config.mode, accepting: config.accepting && Boolean(visible),
+      positions: visible ? config.positions : [], quickCv: config.quickCv && Boolean(visible),
+    });
+  });
 
   let uploadsInFlight = 0;
   function prepareUpload(req, res, next) {
+    if (config.mode === "staging" && config.accepting && !hasStagingAccess(req)) {
+      return res.status(403).json({ ok: false });
+    }
     if (!UUID.test(req.get("Idempotency-Key") || "")) throw new InputError("Missing or invalid submission key");
     if (!req.is("multipart/form-data")) throw new InputError("Expected multipart/form-data", 415);
     if (uploadsInFlight >= 6) return res.status(429).set("Retry-After", "10").json({ ok: false });

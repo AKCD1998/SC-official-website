@@ -16,6 +16,7 @@ function httpResult(response, service) {
 }
 
 function makeChannels(config, fetcher = fetch, getSheetsToken) {
+  const stagingLabel = config.mode === "staging" ? "[STAGING] " : "";
   const call = (url, options) => fetcher(url, {
     ...options, redirect: "error", signal: AbortSignal.timeout(10000),
   });
@@ -40,7 +41,7 @@ function makeChannels(config, fetcher = fetch, getSheetsToken) {
           to: job.target,
           messages: [{
             type: "text",
-            text: `ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${app.source === "quick_cv" ? " (Quick CV)" : ""}`,
+            text: `${stagingLabel}ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${app.source === "quick_cv" ? " (Quick CV)" : ""}`,
           }],
         }),
       });
@@ -82,7 +83,7 @@ function makeChannels(config, fetcher = fetch, getSheetsToken) {
       ].join("\n");
       const mime = await new MailComposer({
         from: config.gmailFrom, to: config.gmailTo,
-        subject: `RxHR | ${roleName(app)} | ${app.id}`,
+        subject: `${stagingLabel}RxHR | ${roleName(app)} | ${app.id}`,
         messageId: `<${job.id}@${config.gmailFrom.split("@")[1]}>`,
         text,
         attachments: file ? [{ filename: file.cv_name, content: file.cv, contentType: "application/pdf" }] : [],
