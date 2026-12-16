@@ -89,4 +89,5 @@ CREATE TABLE IF NOT EXISTS jobs005.manager_line_flows (
   expires_at timestamptz NOT NULL
 );
 CREATE INDEX IF NOT EXISTS jobs005_manager_line_flow_expiry ON jobs005.manager_line_flows (expires_at);
+ALTER TABLE jobs005.manager_line_flows ADD COLUMN IF NOT EXISTS open_hiring boolean NOT NULL DEFAULT false;
 COMMIT;

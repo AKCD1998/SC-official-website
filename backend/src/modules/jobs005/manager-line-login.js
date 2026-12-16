@@ -29,7 +29,10 @@ function managerLineLogin({ config, pool, managerPath, secure, applicationId, is
     if (!enabled) return res.sendStatus(404);
     if (link && !canLink(req.jobs005Operator)) return res.sendStatus(403);
     const id = req.body?.applicationId;
-    if (id != null && !applicationId(id)) return res.sendStatus(400);
+    const openHiring = req.body?.openHiring ?? false;
+    if (typeof openHiring !== "boolean" || (id != null && (!applicationId(id) || openHiring))) {
+      return res.sendStatus(400);
+    }
 
     const state = randomToken();
     const browser = randomToken();
@@ -39,10 +42,10 @@ function managerLineLogin({ config, pool, managerPath, secure, applicationId, is
       await db.query("DELETE FROM jobs005.manager_line_flows WHERE expires_at <= now()");
       await db.query(
         `INSERT INTO jobs005.manager_line_flows
-           (state_digest,browser_digest,nonce,verifier,operator,session_digest,application_id,expires_at)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,now() + interval '5 minutes')`,
+           (state_digest,browser_digest,nonce,verifier,operator,session_digest,application_id,open_hiring,expires_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,now() + interval '5 minutes')`,
         [digest(state), digest(browser), nonce, verifier, link ? req.jobs005Operator : null,
-          link ? req.jobs005Session : null, id ?? null]);
+          link ? req.jobs005Session : null, id ?? null, openHiring]);
     });
     res.cookie(browserCookie, browser, { ...cookieOptions, maxAge: 5 * 60000 });
     const destination = new URL(authorizeUrl);
@@ -83,8 +86,10 @@ function managerLineLogin({ config, pool, managerPath, secure, applicationId, is
 
   async function finish(req, res) {
     if (!enabled) return res.sendStatus(404);
-    const back = (result, id) => res.redirect(303,
-      `${managerPath}/${result ? `?line=${result}` : ""}${id ? `#/application/${id}` : ""}`);
+    const back = (result, flow) => {
+      const hash = flow?.open_hiring ? "#/hiring" : flow?.application_id ? `#/application/${flow.application_id}` : "";
+      return res.redirect(303, `${managerPath}/${result ? `?line=${result}` : ""}${hash}`);
+    };
     const prefix = `${browserCookie}=`;
     const browser = (req.get("Cookie") || "").split(";").map(item => item.trim())
       .find(item => item.startsWith(prefix))?.slice(prefix.length);
@@ -95,17 +100,17 @@ function managerLineLogin({ config, pool, managerPath, secure, applicationId, is
     res.clearCookie(browserCookie, cookieOptions);
     const { rows: [flow] } = await pool.query(
       `DELETE FROM jobs005.manager_line_flows WHERE state_digest=$1 AND browser_digest=$2 AND expires_at > now()
-       RETURNING nonce,verifier,operator,session_digest,application_id`, [digest(state), digest(browser)]);
-    if (!flow || typeof code !== "string" || !code || code.length > 1024) return back("failed", flow?.application_id);
+       RETURNING nonce,verifier,operator,session_digest,application_id,open_hiring`, [digest(state), digest(browser)]);
+    if (!flow || typeof code !== "string" || !code || code.length > 1024) return back("failed", flow);
 
     let subject;
     try {
       subject = await lineSubject(code, flow);
     } catch {
-      return back("failed", flow.application_id);
+      return back("failed", flow);
     }
     if (flow.operator) {
-      if (!canLink(flow.operator)) return back("failed", flow.application_id);
+      if (!canLink(flow.operator)) return back("failed", flow);
       const linked = await transaction(pool, async db => {
         const account = config.managerAccounts[flow.operator];
         const { rowCount } = await db.query(
@@ -118,19 +123,19 @@ function managerLineLogin({ config, pool, managerPath, secure, applicationId, is
         await writeAudit(db, flow.operator, "manager_line_link", "manager");
         return true;
       });
-      if (!linked) return back("link_unavailable", flow.application_id);
+      if (!linked) return back("link_unavailable", flow);
       req.jobs005Operator = flow.operator;
       logAdminEvent(req, "manager_line_link", 200);
-      return back("linked", flow.application_id);
+      return back("linked", flow);
     }
 
     const { rows: [binding] } = await pool.query("SELECT operator FROM jobs005.manager_line_bindings WHERE subject_digest=$1", [subject]);
     if (!binding || !canLink(binding.operator)) {
       logAdminEvent(req, "manager_line_login_denied", 401);
-      return back("unlinked", flow.application_id);
+      return back("unlinked", flow);
     }
     await issueSession(req, res, binding.operator, config.managerAccounts[binding.operator], "manager_line_login");
-    return back(null, flow.application_id);
+    return back(null, flow);
   }
 
   return { options, status, start, finish };

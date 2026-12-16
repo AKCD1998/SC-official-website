@@ -4,6 +4,7 @@ const formatTime = new Intl.DateTimeFormat("th-TH", {
 });
 const applicationLink = /^#\/application\/(005-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
 const linkedApplication = () => window.location.hash.match(applicationLink)?.[1].toLowerCase();
+const linkedHiring = () => window.location.hash === "#/hiring";
 const lineResult = new URLSearchParams(window.location.search).get("line");
 const lineFeedback = {
   failed: "ยืนยันด้วย LINE ไม่สำเร็จ กรุณาลองอีกครั้ง",
@@ -67,6 +68,7 @@ function openWorkspace(session) {
   void refreshLineStatus(session);
   const id = linkedApplication();
   if (id) void showApplication(id);
+  else if (linkedHiring() && session.canManageHiring) void openHiring();
 }
 
 async function refreshLineStatus(session) {
@@ -92,9 +94,12 @@ async function beginLine(link) {
   const button = el(link ? "linkLine" : "lineSignIn");
   button.disabled = true;
   try {
+    const destination = linkedHiring()
+      ? { openHiring: true }
+      : { applicationId: selected || linkedApplication() };
     const response = await request(link ? "line/link" : "line/start", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ applicationId: selected || linkedApplication() }),
+      body: JSON.stringify(destination),
     });
     if (!response.ok) throw new Error();
     const { url } = await response.json();
@@ -110,8 +115,14 @@ el("lineSignIn").addEventListener("click", () => void beginLine(false));
 el("linkLine").addEventListener("click", () => void beginLine(true));
 
 window.addEventListener("hashchange", () => {
+  if (!account) return;
+  if (linkedHiring()) {
+    if (account.canManageHiring) void openHiring();
+    return;
+  }
+  if (el("hiring").open) el("hiring").close();
   const id = linkedApplication();
-  if (account && id && id !== selected) void showApplication(id);
+  if (id && id !== selected) void showApplication(id);
 });
 
 el("loginForm").addEventListener("submit", async (event) => {
@@ -172,7 +183,8 @@ function showHiring({ positions, revision, acceptanceEnabled }) {
   el("saveHiring").disabled = el("hiringOptions").disabled = false;
 }
 
-el("openHiring").addEventListener("click", async () => {
+async function openHiring() {
+  if (el("hiring").open) return;
   hiringRequest?.abort();
   const controller = new AbortController();
   hiringRequest = controller;
@@ -191,10 +203,14 @@ el("openHiring").addEventListener("click", async () => {
   } catch (error) {
     if (error.name !== "AbortError") el("hiringStatus").textContent = "โหลดตำแหน่งไม่สำเร็จ กรุณาเปิดหน้าตั้งค่าอีกครั้ง";
   }
-});
+}
 
+el("openHiring").addEventListener("click", () => void openHiring());
 el("closeHiring").addEventListener("click", () => el("hiring").close());
-el("hiring").addEventListener("close", () => hiringRequest?.abort());
+el("hiring").addEventListener("close", () => {
+  hiringRequest?.abort();
+  if (linkedHiring()) window.history.replaceState(null, "", window.location.pathname);
+});
 el("hiringForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const controller = new AbortController();
@@ -429,7 +445,7 @@ try {
   else {
     const feedback = Object.hasOwn(lineFeedback, lineResult) ? lineFeedback[lineResult] : "";
     closeWorkspace(response.status === 503 ? "ยังไม่เปิดให้ผู้จัดการเข้าสู่ระบบ" : feedback);
-    if (lineEnabled && response.status === 401 && lineResult === "auto" && linkedApplication()) void beginLine(false);
+    if (lineEnabled && response.status === 401 && lineResult === "auto") void beginLine(false);
   }
 } catch {
   closeWorkspace("เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่");
