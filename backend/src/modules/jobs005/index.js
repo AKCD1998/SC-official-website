@@ -33,7 +33,7 @@ function lineEvent(event) {
   return { id, kind, active: type === "follow" || type === "join", date, eventId: event.webhookEventId };
 }
 
-function createJobs005({ config, pool = createPool(config), channels = makeChannels(config) }) {
+function createJobs005({ config, pool = createPool(config), channels = makeChannels(config), lineLoginFetch }) {
   const router = express.Router();
   const worker = createWorker(pool, channels);
   pool.on("error", () => console.error("[jobs005] database connection failed"));
@@ -44,7 +44,7 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
     next();
   });
   router.get("/health", (_req, res) => res.json({ ok: true, branch: BRANCH, mode: config.mode }));
-  router.use("/manager", createManagerRouter({ config, pool, logAdminEvent }));
+  router.use("/manager", createManagerRouter({ config, pool, logAdminEvent, lineLoginFetch }));
   router.post("/line/webhook", raw, async (req, res) => {
     if (!config.lineSecret) return res.status(503).json({ ok: false });
     const signature = req.get("x-line-signature") || "";

@@ -32,6 +32,9 @@ function readConfig(env) {
     renderWebService: env.RENDER === "true" && env.RENDER_SERVICE_TYPE === "web",
     managerAccounts: JSON.parse(value("MANAGER_ACCOUNTS_JSON") || "{}"),
     managerOrigin: value("MANAGER_ORIGIN"),
+    managerLineChannelId: value("MANAGER_LINE_CHANNEL_ID"),
+    managerLineChannelSecret: value("MANAGER_LINE_CHANNEL_SECRET"),
+    managerLineUsers: list("MANAGER_LINE_USERS"),
   };
   if (!config.dbUrl || !config.lineTargets.every((id) => LINE_ID.test(id)) ||
       !Object.entries(config.operators).every(([name, key]) => /^[a-zA-Z0-9_-]{2,48}$/.test(name) && typeof key === "string" && key.length >= 32) ||
@@ -63,6 +66,12 @@ function readConfig(env) {
       ["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol === "http:";
     if (url.origin !== config.managerOrigin || (url.protocol !== "https:" && !local)) {
       throw new Error("Invalid JOBS005_MANAGER_ORIGIN");
+    }
+  }
+  if (config.managerLineChannelId || config.managerLineChannelSecret || config.managerLineUsers.length) {
+    if (!/^\d{8,16}$/.test(config.managerLineChannelId) || !/^[0-9a-f]{32}$/i.test(config.managerLineChannelSecret) ||
+        !config.managerLineUsers.length || !config.managerLineUsers.every(user => Object.hasOwn(config.managerAccounts, user))) {
+      throw new Error("Invalid JOBS005 manager LINE Login configuration");
     }
   }
   return config;

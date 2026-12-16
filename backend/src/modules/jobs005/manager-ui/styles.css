@@ -119,7 +119,7 @@ canvas { display: block; width: auto; height: auto; max-width: 100%; margin: aut
 }
 @media (max-width: 590px) {
   .topbar { flex-wrap: wrap; gap: 8px; padding: 11px 15px; }
-  .account { gap: 9px; }
+  .account { gap: 9px; flex-wrap: wrap; white-space: normal; }
   .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 13px; }
   .applications button { padding: 8px 12px; }
   .empty { min-height: 186px; }

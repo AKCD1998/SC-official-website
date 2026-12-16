@@ -16,7 +16,8 @@ function lineApplicationMessage(config, app) {
   const text = `${prefix}ใบสมัครงาน สาขา 005\nเลขใบสมัคร ${app.id}\n${roleName(app)}${quickCv}`;
   if (!config.managerOrigin) return { type: "text", text };
 
-  const uri = new URL(`/api/reactnjob/005/manager/#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
+  const auto = config.managerLineChannelId ? "?line=auto" : "";
+  const uri = new URL(`/api/reactnjob/005/manager/${auto}#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
   return {
     type: "template", altText: text,
     template: { type: "buttons", text, actions: [{ type: "uri", label: "ดูใบสมัคร", uri }] },

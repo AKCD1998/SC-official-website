@@ -5,6 +5,7 @@ const { promisify } = require("node:util");
 const { UUID, POSITIONS, MANAGED_POSITIONS } = require("./validation");
 const { hiringSettings, transaction } = require("./store");
 const { applicationSheet, positionName } = require("./manager-forms");
+const { managerLineLogin } = require("./manager-line-login");
 
 const passwordHash = promisify(scrypt);
 const scryptOptions = { N: 16384, r: 8, p: 5, maxmem: 32 * 1024 * 1024 };
@@ -40,7 +41,7 @@ async function takeLoginSlot(pool, user) {
   return rows.every((row) => row.attempts <= (row.bucket === "all" ? 60 : 8));
 }
 
-function createManagerRouter({ config, pool, logAdminEvent }) {
+function createManagerRouter({ config, pool, logAdminEvent, lineLoginFetch = fetch }) {
   const router = express.Router();
   const secure = config.renderWebService || config.managerOrigin?.startsWith("https:");
   const cookieName = secure ? "__Secure-jobs005-manager" : "jobs005-manager-local";
@@ -68,6 +69,26 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
     await writeAudit(pool, req.jobs005Operator, action, reference);
     logAdminEvent(req, action, 200, reference);
   }
+
+  async function issueSession(req, res, user, account, action) {
+    const token = randomBytes(32).toString("base64url");
+    const previous = getToken(req);
+    await transaction(pool, async (db) => {
+      await db.query("DELETE FROM jobs005.manager_sessions WHERE expires_at <= now() OR token_digest=$1",
+        [previous ? digest(previous) : null]);
+      await db.query(
+        `INSERT INTO jobs005.manager_sessions (token_digest,operator,credential_version,expires_at)
+         VALUES ($1,$2,$3,now() + make_interval(hours => $4::integer))`,
+        [digest(token), user, digest(account.passwordHash), sessionHours]);
+      await writeAudit(db, user, action, "manager");
+    });
+    req.jobs005Operator = user;
+    logAdminEvent(req, action, 200);
+    res.cookie(cookieName, token, { ...cookieOptions, maxAge: sessionHours * 3600000 });
+  }
+
+  const line = managerLineLogin({ config, pool, managerPath: cookiePath, secure, applicationId,
+    issueSession, writeAudit, logAdminEvent, fetcher: lineLoginFetch });
 
   async function requireManager(req, res, next) {
     const token = getToken(req);
@@ -109,6 +130,7 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
     if (!req.originalUrl.split("?")[0].endsWith("/")) return res.redirect(308, cookiePath + "/");
     return res.sendFile("index.html", { root: assets });
   });
+  router.get("/line/callback", line.finish);
   router.get(["/styles.css", "/dashboard.js"], (req, res) => res.sendFile(path.basename(req.path), { root: assets }));
   router.get(["/pdf/pdf.mjs", "/pdf/pdf.worker.mjs"], (req, res) => res.sendFile(path.basename(req.path), { root: pdfBuild }));
   router.use("/pdf/cmaps", express.static(path.join(pdfPackage, "cmaps"), { index: false, redirect: false }));
@@ -120,6 +142,13 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
       return res.status(403).json({ error: "origin_rejected" });
     }
     return next();
+  });
+
+  router.get("/api/line/options", line.options);
+  router.post("/api/line/start", sameOriginPost, json, async (req, res) => {
+    if (!config.managerLineChannelId) return res.sendStatus(404);
+    if (!await takeLoginSlot(pool, null)) return res.status(429).set("Retry-After", "600").json({ error: "try_later" });
+    return line.start(req, res, false);
   });
 
   router.post("/api/login", sameOriginPost, json, async (req, res) => {
@@ -140,25 +169,17 @@ function createManagerRouter({ config, pool, logAdminEvent }) {
       return res.status(401).json({ error: "invalid_credentials" });
     }
 
-    const token = randomBytes(32).toString("base64url");
-    const previous = getToken(req);
-    await transaction(pool, async (db) => {
-      await db.query("DELETE FROM jobs005.manager_sessions WHERE expires_at <= now() OR token_digest=$1",
-        [previous ? digest(previous) : null]);
-      await db.query(
-        `INSERT INTO jobs005.manager_sessions (token_digest,operator,credential_version,expires_at)
-         VALUES ($1,$2,$3,now() + make_interval(hours => $4::integer))`,
-        [digest(token), user, digest(account.passwordHash), sessionHours]);
-      await writeAudit(db, user, "manager_login", "manager");
-    });
-    req.jobs005Operator = user;
-    logAdminEvent(req, "manager_login", 200);
-    res.cookie(cookieName, token, { ...cookieOptions, maxAge: sessionHours * 3600000 });
+    await issueSession(req, res, user, account, "manager_login");
     return res.json(accountResult(user, account));
   });
 
   router.use("/api", requireManager);
   router.get("/api/session", (req, res) => res.json(accountResult(req.jobs005Operator, req.jobs005Manager)));
+  router.get("/api/line/status", line.status);
+  router.post("/api/line/link", sameOriginPost, json, async (req, res) => {
+    if (!config.managerLineChannelId) return res.sendStatus(404);
+    return line.start(req, res, true);
+  });
   router.post("/api/logout", sameOriginPost, async (req, res) => {
     await transaction(pool, async (db) => {
       await db.query("DELETE FROM jobs005.manager_sessions WHERE token_digest=$1", [req.jobs005Session]);

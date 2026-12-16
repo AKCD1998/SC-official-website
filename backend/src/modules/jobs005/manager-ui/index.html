@@ -14,6 +14,7 @@
       <div id="accountBar" class="account" hidden>
         <span id="mode" class="badge" hidden>Staging</span>
         <span id="signedInAs"></span>
+        <button id="linkLine" class="quiet" type="button" hidden>ผูกบัญชี LINE</button>
         <button id="openHiring" class="quiet" type="button" hidden>ตั้งค่ารับสมัคร</button>
         <button id="logout" class="quiet" type="button">ออกจากระบบ</button>
       </div>
@@ -29,6 +30,7 @@
           <label for="password">รหัสผ่าน</label>
           <input id="password" type="password" autocomplete="current-password" required maxlength="128">
           <button id="signIn" class="primary" type="submit">เข้าสู่ระบบ</button>
+          <button id="lineSignIn" class="secondary" type="button" hidden>เข้าสู่ระบบด้วย LINE</button>
           <p id="loginStatus" class="error" role="alert"></p>
         </form>
       </section>
@@ -44,6 +46,7 @@
             </form>
           </div>
           <p id="listStatus" class="inbox-status subtle" role="status"></p>
+          <p id="lineLinkStatus" class="inbox-status subtle" role="status" hidden></p>
           <ul id="applications" class="applications"></ul>
           <button id="nextPage" class="secondary more" type="button" hidden>แสดงเพิ่ม</button>
         </aside>

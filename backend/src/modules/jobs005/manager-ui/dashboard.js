@@ -4,6 +4,14 @@ const formatTime = new Intl.DateTimeFormat("th-TH", {
 });
 const applicationLink = /^#\/application\/(005-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
 const linkedApplication = () => window.location.hash.match(applicationLink)?.[1].toLowerCase();
+const lineResult = new URLSearchParams(window.location.search).get("line");
+const lineFeedback = {
+  failed: "ยืนยันด้วย LINE ไม่สำเร็จ กรุณาลองอีกครั้ง",
+  unlinked: "บัญชี LINE นี้ยังไม่ได้ผูกกับแดชบอร์ด กรุณาเข้าสู่ระบบด้วยบัญชีผู้จัดการแล้วเลือกผูกบัญชี LINE",
+  linked: "ผูกบัญชี LINE แล้ว",
+  link_unavailable: "ผูกบัญชี LINE ไม่สำเร็จ กรุณาตรวจบัญชี LINE ที่ใช้งาน",
+};
+if (lineResult) window.history.replaceState(null, "", window.location.pathname + window.location.hash);
 let account;
 let selected;
 let cursor;
@@ -40,6 +48,7 @@ function closeWorkspace(message = "") {
   el("paperRole").textContent = "";
   el("query").value = "";
   el("password").value = "";
+  el("linkLine").hidden = el("lineLinkStatus").hidden = true;
   el("workspace").hidden = el("accountBar").hidden = el("startup").hidden = true;
   el("login").hidden = false;
   el("loginStatus").textContent = message;
@@ -55,9 +64,50 @@ function openWorkspace(session) {
   el("detailMessage").hidden = false;
   el("detailMessage").querySelector("p").textContent = "เลือกใบสมัครเพื่อเปิดเอกสาร";
   void loadApplications();
+  void refreshLineStatus(session);
   const id = linkedApplication();
   if (id) void showApplication(id);
 }
+
+async function refreshLineStatus(session) {
+  el("linkLine").hidden = el("lineLinkStatus").hidden = true;
+  if (Object.hasOwn(lineFeedback, lineResult)) showLineLinkStatus(lineFeedback[lineResult]);
+  try {
+    const response = await request("line/status");
+    if (!response.ok) return;
+    const result = await response.json();
+    if (account !== session) return;
+    el("linkLine").hidden = !result.canLink || result.linked;
+  } catch {
+    // Password access and the application list remain available when LINE status is unavailable.
+  }
+}
+
+function showLineLinkStatus(message) {
+  el("lineLinkStatus").textContent = message;
+  el("lineLinkStatus").hidden = false;
+}
+
+async function beginLine(link) {
+  const button = el(link ? "linkLine" : "lineSignIn");
+  button.disabled = true;
+  try {
+    const response = await request(link ? "line/link" : "line/start", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ applicationId: selected || linkedApplication() }),
+    });
+    if (!response.ok) throw new Error();
+    const { url } = await response.json();
+    window.location.assign(url);
+  } catch {
+    if (link) showLineLinkStatus(lineFeedback.failed);
+    else el("loginStatus").textContent = lineFeedback.failed;
+    button.disabled = false;
+  }
+}
+
+el("lineSignIn").addEventListener("click", () => void beginLine(false));
+el("linkLine").addEventListener("click", () => void beginLine(true));
 
 window.addEventListener("hashchange", () => {
   const id = linkedApplication();
@@ -372,9 +422,15 @@ el("downloadCv").addEventListener("click", async () => {
 });
 
 try {
-  const response = await request("session");
+  const [response, options] = await Promise.all([request("session"), request("line/options").catch(() => null)]);
+  const lineEnabled = options?.ok && (await options.json()).enabled === true;
+  el("lineSignIn").hidden = !lineEnabled;
   if (response.ok) openWorkspace(await response.json());
-  else closeWorkspace(response.status === 503 ? "ยังไม่เปิดให้ผู้จัดการเข้าสู่ระบบ" : "");
+  else {
+    const feedback = Object.hasOwn(lineFeedback, lineResult) ? lineFeedback[lineResult] : "";
+    closeWorkspace(response.status === 503 ? "ยังไม่เปิดให้ผู้จัดการเข้าสู่ระบบ" : feedback);
+    if (lineEnabled && response.status === 401 && lineResult === "auto" && linkedApplication()) void beginLine(false);
+  }
 } catch {
   closeWorkspace("เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่");
 }

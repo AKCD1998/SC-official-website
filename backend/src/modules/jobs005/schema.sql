@@ -73,4 +73,20 @@ CREATE TABLE IF NOT EXISTS jobs005.hiring_settings (
   revision integer NOT NULL DEFAULT 0 CHECK (revision >= 0)
 );
 INSERT INTO jobs005.hiring_settings (singleton) VALUES (true) ON CONFLICT DO NOTHING;
+CREATE TABLE IF NOT EXISTS jobs005.manager_line_bindings (
+  operator text PRIMARY KEY,
+  subject_digest text NOT NULL UNIQUE,
+  linked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS jobs005.manager_line_flows (
+  state_digest text PRIMARY KEY,
+  browser_digest text NOT NULL,
+  nonce text NOT NULL,
+  verifier text NOT NULL,
+  operator text,
+  session_digest text,
+  application_id text,
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jobs005_manager_line_flow_expiry ON jobs005.manager_line_flows (expires_at);
 COMMIT;
