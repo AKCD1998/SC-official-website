@@ -29,6 +29,7 @@ function readConfig(env) {
     operators: JSON.parse(value("ADMIN_KEYS_JSON") || "{}"),
     worker: value("WORKER_ENABLED") === "true",
     stagingAccessKey: mode === "staging" ? value("STAGING_ACCESS_KEY") : "",
+    renderWebService: env.RENDER === "true" && env.RENDER_SERVICE_TYPE === "web",
   };
   if (!config.dbUrl || !config.lineTargets.every((id) => LINE_ID.test(id)) ||
       !Object.entries(config.operators).every(([name, key]) => /^[a-zA-Z0-9_-]{2,48}$/.test(name) && typeof key === "string" && key.length >= 32) ||

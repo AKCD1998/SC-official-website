@@ -1,7 +1,8 @@
 const express = require("express");
 const multer = require("jobs005-multer");
 const cors = require("cors");
-const { createHash, createHmac, timingSafeEqual } = require("node:crypto");
+const { createHash, createHmac, randomUUID, timingSafeEqual } = require("node:crypto");
+const { isIP } = require("node:net");
 const { readConfig } = require("./config");
 const { BRANCH, PDF_LIMIT, UUID, LINE_ID, InputError, validateFile, parseForm, parseQuick } = require("./validation");
 const { createPool, save, recordLineEvents, transaction } = require("./store");
@@ -103,24 +104,49 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
   router.post("/submit-application", prepareUpload, upload.single("resume"), submit(parseForm, false));
   router.post("/apply/cv", prepareUpload, upload.single("cv"), submit(parseQuick, true));
 
+  function logAdminEvent(req, action, status, reference = null) {
+    const peer = req.socket.remoteAddress;
+    const edge = config.renderWebService && /^[0-9a-f]+-[a-z0-9]+$/i.test(req.get("CF-Ray") || "")
+      ? req.get("CF-Connecting-IP")
+      : null;
+    const renderRequest = config.renderWebService ? req.get("Rndr-Id") : null;
+    const event = {
+      audit: "jobs005_admin",
+      time: new Date().toISOString(),
+      requestId: randomUUID(),
+      operator: req.jobs005Operator || null,
+      action,
+      status,
+      reference,
+      peerIp: peer && isIP(peer) ? peer : null,
+      edgeReportedIp: edge && isIP(edge) ? edge : null,
+      renderRequestId: renderRequest && /^[a-z0-9_-]{8,80}$/i.test(renderRequest) ? renderRequest : null,
+    };
+    if (status >= 400) console.warn(JSON.stringify(event));
+    else console.info(JSON.stringify(event));
+  }
+
   router.use("/admin", (req, res, next) => {
     const match = /^Bearer ([A-Za-z0-9_-]+)\.([^\s]+)$/.exec(req.get("Authorization") || "");
     if (!match || !Object.hasOwn(config.operators, match[1]) ||
         !timingSafeEqual(sha256(config.operators[match[1]]), sha256(match[2]))) {
+      logAdminEvent(req, "authorization_denied", 401);
       return res.status(401).json({ ok: false });
     }
     req.jobs005Operator = match[1];
     next();
   });
 
-  router.get("/admin/line-targets", async (_req, res) => {
+  router.get("/admin/line-targets", async (req, res) => {
     const { rows } = await pool.query("SELECT id, kind, active, event_at FROM jobs005.line_contacts ORDER BY event_at DESC LIMIT 100");
+    logAdminEvent(req, "list_line_targets", 200);
     res.json(rows.map((row) => ({ ...row, approved: config.lineTargets.includes(row.id) })));
   });
-  router.get("/admin/deliveries", async (_req, res) => {
+  router.get("/admin/deliveries", async (req, res) => {
     const { rows } = await pool.query(
       `SELECT id, application_id, channel, status, attempts, next_at, reason
        FROM jobs005.deliveries WHERE status <> 'sent' ORDER BY next_at LIMIT 100`);
+    logAdminEvent(req, "list_open_deliveries", 200);
     res.json(rows);
   });
   router.get("/admin/applications/:id", async (req, res) => {
@@ -134,6 +160,7 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
        FROM jobs005.deliveries WHERE application_id=$1 ORDER BY channel, id`, [id]);
     await pool.query("INSERT INTO jobs005.admin_audit (operator, action, reference) VALUES ($1,'read',$2)",
       [req.jobs005Operator, id]);
+    logAdminEvent(req, "read_application", 200, id);
     res.json({ ...app, deliveries });
   });
   router.get("/admin/applications/:id/cv", async (req, res) => {
@@ -143,6 +170,7 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
     if (!app?.cv) return res.sendStatus(404);
     await pool.query("INSERT INTO jobs005.admin_audit (operator, action, reference) VALUES ($1,'download',$2)",
       [req.jobs005Operator, id]);
+    logAdminEvent(req, "download_cv", 200, id);
     res.set("Content-Security-Policy", "sandbox").attachment(app.cv_name).send(app.cv);
   });
 
@@ -166,6 +194,7 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
       await db.query("INSERT INTO jobs005.admin_audit (operator, action, reference, evidence) VALUES ($1,$2,$3,$4)",
         [req.jobs005Operator, decision, id, evidence.trim()]);
     });
+    logAdminEvent(req, decision, 200, id);
     res.json({ ok: true });
   });
 
