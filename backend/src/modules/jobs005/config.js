@@ -30,6 +30,8 @@ function readConfig(env) {
     worker: value("WORKER_ENABLED") === "true",
     stagingAccessKey: mode === "staging" ? value("STAGING_ACCESS_KEY") : "",
     renderWebService: env.RENDER === "true" && env.RENDER_SERVICE_TYPE === "web",
+    managerAccounts: JSON.parse(value("MANAGER_ACCOUNTS_JSON") || "{}"),
+    managerOrigin: value("MANAGER_ORIGIN"),
   };
   if (!config.dbUrl || !config.lineTargets.every((id) => LINE_ID.test(id)) ||
       !Object.entries(config.operators).every(([name, key]) => /^[a-zA-Z0-9_-]{2,48}$/.test(name) && typeof key === "string" && key.length >= 32) ||
@@ -45,6 +47,22 @@ function readConfig(env) {
   }
   if (config.mode === "staging" && config.accepting && config.stagingAccessKey.length < 32) {
     throw new Error("Missing JOBS005_STAGING_ACCESS_KEY");
+  }
+  if (!config.managerAccounts || Array.isArray(config.managerAccounts) || typeof config.managerAccounts !== "object" ||
+      !Object.entries(config.managerAccounts).every(([user, account]) =>
+        /^[a-z0-9][a-z0-9_.@-]{1,95}$/.test(user) && account &&
+        typeof account.name === "string" && account.name.trim() && account.name.length <= 96 &&
+        typeof account.passwordHash === "string" && /^[0-9a-f]{32}:[0-9a-f]{128}$/.test(account.passwordHash) &&
+        typeof account.canViewCv === "boolean")) {
+    throw new Error("Invalid JOBS005_MANAGER_ACCOUNTS_JSON");
+  }
+  if (Object.keys(config.managerAccounts).length) {
+    const url = new URL(config.managerOrigin);
+    const local = config.mode === "staging" && !config.renderWebService &&
+      ["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol === "http:";
+    if (url.origin !== config.managerOrigin || (url.protocol !== "https:" && !local)) {
+      throw new Error("Invalid JOBS005_MANAGER_ORIGIN");
+    }
   }
   return config;
 }

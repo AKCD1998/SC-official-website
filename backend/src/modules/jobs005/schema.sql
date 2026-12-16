@@ -54,4 +54,17 @@ CREATE TABLE IF NOT EXISTS jobs005.admin_audit (
   evidence text,
   occurred_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS jobs005.manager_sessions (
+  token_digest text PRIMARY KEY,
+  operator text NOT NULL,
+  credential_version text NOT NULL,
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS jobs005_manager_session_expiry ON jobs005.manager_sessions (expires_at);
+CREATE TABLE IF NOT EXISTS jobs005.manager_login_limits (
+  bucket text PRIMARY KEY,
+  window_end timestamptz NOT NULL,
+  attempts integer NOT NULL CHECK (attempts > 0)
+);
+CREATE INDEX IF NOT EXISTS jobs005_applications_received ON jobs005.applications (received_at DESC, id DESC);
 COMMIT;

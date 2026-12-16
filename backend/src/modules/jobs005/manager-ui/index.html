@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>ใบสมัครงาน 005 · ศิริชัยเภสัช</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./dashboard.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><strong>ศิริชัยเภสัช</strong><span>งานรับสมัคร · สาขา 005</span></div>
+      <div id="accountBar" class="account" hidden>
+        <span id="mode" class="badge" hidden>Staging</span>
+        <span id="signedInAs"></span>
+        <button id="logout" class="quiet" type="button">ออกจากระบบ</button>
+      </div>
+    </header>
+    <main>
+      <p id="startup" class="startup" role="status">กำลังตรวจสถานะการเข้าสู่ระบบ…</p>
+      <section id="login" class="login-panel" aria-labelledby="loginHeading" hidden>
+        <h1 id="loginHeading">เข้าสู่ระบบผู้จัดการ</h1>
+        <p class="subtle">ใบสมัครงานศิริชัยเภสัช สาขา 005</p>
+        <form id="loginForm">
+          <label for="user">บัญชีผู้ใช้</label>
+          <input id="user" autocomplete="username" autocapitalize="none" required maxlength="96">
+          <label for="password">รหัสผ่าน</label>
+          <input id="password" type="password" autocomplete="current-password" required maxlength="128">
+          <button id="signIn" class="primary" type="submit">เข้าสู่ระบบ</button>
+          <p id="loginStatus" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="workspace" class="workspace" aria-label="หน้าจัดการใบสมัคร" hidden>
+        <aside class="inbox" aria-labelledby="inboxHeading">
+          <div class="inbox-title">
+            <h1 id="inboxHeading">ใบสมัคร</h1>
+            <form id="searchForm" class="search" role="search">
+              <label class="sr-only" for="query">ค้นชื่อหรือเลขใบสมัคร</label>
+              <input id="query" type="search" placeholder="ชื่อหรือเลขใบสมัคร" maxlength="80">
+              <button class="secondary" type="submit">ค้นหา</button>
+            </form>
+          </div>
+          <p id="listStatus" class="inbox-status subtle" role="status"></p>
+          <ul id="applications" class="applications"></ul>
+          <button id="nextPage" class="secondary more" type="button" hidden>แสดงเพิ่ม</button>
+        </aside>
+
+        <section id="readingPane" class="reading-pane" aria-label="เอกสารใบสมัคร">
+          <div id="detailMessage" class="empty" role="status">
+            <div class="paper-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p>เลือกใบสมัครเพื่อเปิดเอกสาร</p>
+          </div>
+          <article id="paper" class="paper" hidden>
+            <div class="paper-header">
+              <div>
+                <p class="paper-kicker">ศิริชัยเภสัช · สาขา 005</p>
+                <h2>ใบสมัครงาน</h2>
+                <p id="paperRole" class="paper-role"></p>
+              </div>
+              <dl class="paper-meta">
+                <dt>เลขใบสมัคร</dt><dd id="paperId"></dd>
+                <dt>วันที่ได้รับ</dt><dd id="paperDate"></dd>
+              </dl>
+            </div>
+            <div id="answers"></div>
+            <div class="cv-row">
+              <div><h3>ไฟล์แนบ CV</h3><p id="cvStatus" class="subtle"></p></div>
+              <div id="cvActions" class="cv-actions" hidden>
+                <button id="openCv" class="secondary" type="button">เปิด CV</button>
+                <button id="downloadCv" class="secondary" type="button">ดาวน์โหลด PDF</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="viewer" aria-labelledby="viewerHeading">
+      <header class="viewer-bar">
+        <h2 id="viewerHeading">ตัวอย่าง CV</h2>
+        <button id="closeCv" class="secondary" type="button">ปิด</button>
+      </header>
+      <p id="viewerStatus" class="viewer-status" role="status"></p>
+      <div id="cvPager" class="cv-pager" hidden>
+        <button id="previousCvPage" class="secondary" type="button">ก่อนหน้า</button>
+        <span id="cvPageCount"></span>
+        <button id="nextCvPage" class="secondary" type="button">ถัดไป</button>
+      </div>
+      <div class="canvas-frame"><canvas id="cvCanvas" aria-label="ภาพหน้า CV" hidden></canvas></div>
+    </dialog>
+  </body>
+</html>

@@ -45,6 +45,7 @@
     "googleapis": "^175.0.0",
     "jobs005-multer": "npm:multer@2.5.0",
     "jobs005-nodemailer": "npm:nodemailer@10.6.7",
+    "jobs005-pdfjs": "npm:pdfjs-dist@6.5.438",
     "jsonwebtoken": "^9.0.3",
     "knex": "^3.2.10",
     "multer": "^2.1.1",

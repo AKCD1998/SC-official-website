@@ -8,6 +8,7 @@ const { BRANCH, PDF_LIMIT, UUID, LINE_ID, InputError, validateFile, parseForm, p
 const { createPool, save, recordLineEvents, transaction } = require("./store");
 const { makeChannels } = require("./channels");
 const { createWorker } = require("./worker");
+const { createManagerRouter } = require("./manager");
 
 const json = express.json({ limit: "8kb" });
 const raw = express.raw({ limit: "256kb", type: () => true, inflate: false });
@@ -43,6 +44,7 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
     next();
   });
   router.get("/health", (_req, res) => res.json({ ok: true, branch: BRANCH, mode: config.mode }));
+  router.use("/manager", createManagerRouter({ config, pool, logAdminEvent }));
   router.post("/line/webhook", raw, async (req, res) => {
     if (!config.lineSecret) return res.status(503).json({ ok: false });
     const signature = req.get("x-line-signature") || "";

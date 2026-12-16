@@ -1,0 +1,290 @@
+const el = (id) => document.getElementById(id);
+const formatTime = new Intl.DateTimeFormat("th-TH", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok",
+});
+let account;
+let selected;
+let cursor;
+let listRequest;
+let detailRequest;
+let viewerTask;
+let pdfDocument;
+let rendering;
+let pageNumber = 1;
+
+const node = (tag, text, className) => {
+  const item = document.createElement(tag);
+  if (text !== undefined) item.textContent = text;
+  if (className) item.className = className;
+  return item;
+};
+
+async function request(route, options) {
+  return fetch(`./api/${route}`, { cache: "no-store", ...options });
+}
+
+function closeWorkspace(message = "") {
+  account = selected = cursor = null;
+  listRequest?.abort();
+  detailRequest?.abort();
+  if (el("viewer").open) el("viewer").close();
+  el("applications").replaceChildren();
+  el("answers").replaceChildren();
+  el("paperId").textContent = "";
+  el("paperDate").textContent = "";
+  el("paperRole").textContent = "";
+  el("query").value = "";
+  el("password").value = "";
+  el("workspace").hidden = el("accountBar").hidden = el("startup").hidden = true;
+  el("login").hidden = false;
+  el("loginStatus").textContent = message;
+}
+
+function openWorkspace(session) {
+  account = session;
+  el("signedInAs").textContent = session.name;
+  el("mode").hidden = session.mode !== "staging";
+  el("accountBar").hidden = el("workspace").hidden = false;
+  el("login").hidden = el("startup").hidden = el("paper").hidden = true;
+  el("detailMessage").hidden = false;
+  el("detailMessage").querySelector("p").textContent = "เลือกใบสมัครเพื่อเปิดเอกสาร";
+  void loadApplications();
+}
+
+el("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = el("password").value;
+  el("signIn").disabled = true;
+  el("loginStatus").textContent = "";
+  try {
+    const response = await request("login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user: el("user").value, password }),
+    });
+    if (response.ok) openWorkspace(await response.json());
+    else {
+      el("loginStatus").textContent = response.status === 429 ? "ลองเข้าสู่ระบบอีกครั้งในอีก 10 นาที"
+        : response.status === 503 ? "ยังไม่เปิดให้ผู้จัดการเข้าสู่ระบบ"
+        : response.status === 401 ? "บัญชีผู้ใช้หรือรหัสผ่านไม่ถูกต้อง" : "เข้าสู่ระบบไม่สำเร็จ";
+    }
+  } catch {
+    el("loginStatus").textContent = "เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่";
+  } finally {
+    el("password").value = "";
+    el("signIn").disabled = false;
+  }
+});
+
+el("logout").addEventListener("click", async () => {
+  el("logout").disabled = true;
+  try {
+    const response = await request("logout", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}",
+    });
+    if (!response.ok && response.status !== 401) throw new Error();
+    closeWorkspace();
+  } catch {
+    el("listStatus").textContent = "ออกจากระบบไม่สำเร็จ กรุณาลองอีกครั้ง";
+  } finally {
+    el("logout").disabled = false;
+  }
+});
+
+async function loadApplications(extend = false) {
+  listRequest?.abort();
+  const controller = new AbortController();
+  listRequest = controller;
+  if (!extend) el("applications").replaceChildren();
+  el("nextPage").hidden = true;
+  el("listStatus").textContent = "กำลังโหลดรายการ…";
+  const search = new URLSearchParams({ q: el("query").value });
+  if (extend && cursor) search.set("before", cursor);
+  try {
+    const response = await request(`applications?${search}`, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    if (controller.signal.aborted) return;
+    for (const row of data.records) {
+      const item = node("li");
+      const button = node("button");
+      button.type = "button";
+      button.setAttribute("aria-current", row.id === selected ? "true" : "false");
+      button.addEventListener("click", () => void showApplication(row.id, button));
+      button.append(node("strong", row.name || "ใบสมัครผ่าน Quick CV"),
+        node("span", row.position, "row-role"), node("span", formatTime.format(new Date(row.receivedAt)), "row-date"));
+      if (row.hasCv) button.append(node("span", "มี CV", "row-date"));
+      item.append(button);
+      el("applications").append(item);
+    }
+    cursor = data.next;
+    el("nextPage").hidden = !cursor;
+    el("listStatus").textContent = el("applications").children.length ? "" : "ไม่พบใบสมัคร";
+  } catch (error) {
+    if (error.name !== "AbortError") el("listStatus").textContent = "โหลดรายการไม่สำเร็จ กรุณาค้นหาอีกครั้ง";
+  }
+}
+
+el("searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  void loadApplications();
+});
+el("nextPage").addEventListener("click", () => void loadApplications(true));
+
+async function showApplication(id, button) {
+  detailRequest?.abort();
+  const controller = new AbortController();
+  detailRequest = controller;
+  selected = id;
+  for (const entry of el("applications").querySelectorAll("button")) {
+    entry.setAttribute("aria-current", String(entry === button));
+  }
+  el("paper").hidden = true;
+  el("answers").replaceChildren();
+  el("detailMessage").hidden = false;
+  el("detailMessage").querySelector("p").textContent = "กำลังเปิดใบสมัคร…";
+  try {
+    const response = await request(`applications/${id}`, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (!response.ok) throw new Error();
+    const sheet = await response.json();
+    if (controller.signal.aborted) return;
+    el("paperId").textContent = sheet.id;
+    el("paperRole").textContent = sheet.position;
+    el("paperDate").textContent = formatTime.format(new Date(sheet.receivedAt));
+    for (const section of sheet.sections) {
+      const panel = node("section", undefined, "paper-section");
+      const rows = node("dl", undefined, "questions");
+      for (const row of section.rows) {
+        const pair = node("div", undefined, "question");
+        pair.append(node("dt", row.question), node("dd", row.answer || "—"));
+        rows.append(pair);
+      }
+      panel.append(node("h3", section.title), rows);
+      el("answers").append(panel);
+    }
+    if (sheet.source === "quick_cv") {
+      const panel = node("section", undefined, "paper-section");
+      panel.append(node("h3", "Quick CV"), node("p", "ผู้สมัครส่ง CV ผ่านช่องทางแนบไฟล์โดยตรง"));
+      el("answers").append(panel);
+    }
+    el("cvActions").hidden = !sheet.hasCv || !account.canViewCv;
+    el("cvStatus").textContent = sheet.hasCv ? (account.canViewCv ? "PDF" : "บัญชีนี้ยังไม่มีสิทธิ์เปิดไฟล์") : "ไม่มีไฟล์แนบ";
+    el("detailMessage").hidden = true;
+    el("paper").hidden = false;
+    if (window.matchMedia("(max-width: 590px)").matches) el("paper").scrollIntoView({ block: "start" });
+  } catch (error) {
+    if (error.name !== "AbortError") el("detailMessage").querySelector("p").textContent = "เปิดใบสมัครไม่สำเร็จ กรุณาลองใหม่";
+  }
+}
+
+async function drawCvPage() {
+  const document = pdfDocument;
+  if (!document || rendering) return;
+  const abort = viewerTask;
+  const canvas = el("cvCanvas");
+  el("cvPageCount").textContent = `${pageNumber} / ${document.numPages}`;
+  el("previousCvPage").disabled = el("nextCvPage").disabled = true;
+  try {
+    const page = await document.getPage(pageNumber);
+    if (abort.signal.aborted) return;
+    const raw = page.getViewport({ scale: 1 });
+    const desiredWidth = Math.min(1250, Math.max(300, el("viewer").clientWidth * 1.5));
+    const scale = Math.min(desiredWidth / raw.width, 2200 / raw.height);
+    const viewport = page.getViewport({ scale });
+    canvas.width = Math.ceil(viewport.width);
+    canvas.height = Math.ceil(viewport.height);
+    rendering = page.render({ canvas, viewport, annotationMode: 0 });
+    await rendering.promise;
+    if (abort.signal.aborted) return;
+    canvas.hidden = false;
+    el("viewerStatus").textContent = "";
+  } catch {
+    if (!abort.signal.aborted) el("viewerStatus").textContent = "แสดงหน้านี้ไม่สำเร็จ กรุณาดาวน์โหลด PDF";
+  } finally {
+    if (viewerTask === abort) {
+      rendering = null;
+      el("previousCvPage").disabled = pageNumber <= 1;
+      el("nextCvPage").disabled = pageNumber >= document.numPages;
+    }
+  }
+}
+
+el("openCv").addEventListener("click", async () => {
+  const id = selected;
+  const controller = new AbortController();
+  viewerTask = controller;
+  el("viewerStatus").textContent = "กำลังเปิด CV…";
+  el("cvCanvas").hidden = el("cvPager").hidden = true;
+  el("viewer").showModal();
+  try {
+    const response = await request(`applications/${id}/cv/open`, { signal: controller.signal });
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (!response.ok) throw new Error();
+    const data = await response.arrayBuffer();
+    const pdf = await import("./pdf/pdf.mjs");
+    if (controller.signal.aborted) return;
+    pdf.GlobalWorkerOptions.workerSrc = new URL("./pdf/pdf.worker.mjs", location.href).href;
+    controller.loading = pdf.getDocument({
+      data, enableXfa: false, useWasm: false, disableWorkerRendering: true, disableFontFace: true,
+      cMapUrl: new URL("./pdf/cmaps/", location.href).href,
+      standardFontDataUrl: new URL("./pdf/fonts/", location.href).href,
+      maxImageSize: 12000000,
+    });
+    const document = await controller.loading.promise;
+    if (controller.signal.aborted) return;
+    pdfDocument = document;
+    pageNumber = 1;
+    el("cvPager").hidden = document.numPages <= 1;
+    await drawCvPage();
+  } catch {
+    if (!controller.signal.aborted) el("viewerStatus").textContent = "เปิดตัวอย่างไม่สำเร็จ กรุณาดาวน์โหลด PDF";
+  }
+});
+
+el("previousCvPage").addEventListener("click", () => {
+  pageNumber -= 1;
+  void drawCvPage();
+});
+el("nextCvPage").addEventListener("click", () => {
+  pageNumber += 1;
+  void drawCvPage();
+});
+el("closeCv").addEventListener("click", () => el("viewer").close());
+el("viewer").addEventListener("close", () => {
+  viewerTask?.abort();
+  rendering?.cancel();
+  void viewerTask?.loading?.destroy().catch(() => {});
+  viewerTask = pdfDocument = rendering = null;
+  el("cvCanvas").width = 0;
+});
+
+el("downloadCv").addEventListener("click", async () => {
+  const id = selected;
+  el("downloadCv").disabled = true;
+  try {
+    const response = await request(`applications/${id}/cv/download`);
+    if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (!response.ok) throw new Error();
+    const url = URL.createObjectURL(await response.blob());
+    const link = node("a");
+    link.href = url;
+    link.download = `CV-${id}.pdf`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  } catch {
+    el("cvStatus").textContent = "ดาวน์โหลดไม่สำเร็จ กรุณาลองอีกครั้ง";
+  } finally {
+    el("downloadCv").disabled = false;
+  }
+});
+
+try {
+  const response = await request("session");
+  if (response.ok) openWorkspace(await response.json());
+  else closeWorkspace(response.status === 503 ? "ยังไม่เปิดให้ผู้จัดการเข้าสู่ระบบ" : "");
+} catch {
+  closeWorkspace("เชื่อมต่อระบบไม่สำเร็จ กรุณาลองใหม่");
+}
