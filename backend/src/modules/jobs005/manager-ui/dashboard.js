@@ -2,6 +2,8 @@ const el = (id) => document.getElementById(id);
 const formatTime = new Intl.DateTimeFormat("th-TH", {
   dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok",
 });
+const applicationLink = /^#\/application\/(005-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/i;
+const linkedApplication = () => window.location.hash.match(applicationLink)?.[1].toLowerCase();
 let account;
 let selected;
 let cursor;
@@ -53,7 +55,14 @@ function openWorkspace(session) {
   el("detailMessage").hidden = false;
   el("detailMessage").querySelector("p").textContent = "เลือกใบสมัครเพื่อเปิดเอกสาร";
   void loadApplications();
+  const id = linkedApplication();
+  if (id) void showApplication(id);
 }
+
+window.addEventListener("hashchange", () => {
+  const id = linkedApplication();
+  if (account && id && id !== selected) void showApplication(id);
+});
 
 el("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -185,8 +194,9 @@ async function loadApplications(extend = false) {
       const item = node("li");
       const button = node("button");
       button.type = "button";
+      button.dataset.applicationId = row.id;
       button.setAttribute("aria-current", row.id === selected ? "true" : "false");
-      button.addEventListener("click", () => void showApplication(row.id, button));
+      button.addEventListener("click", () => void showApplication(row.id));
       button.append(node("strong", row.name || "ใบสมัครผ่าน Quick CV"),
         node("span", row.position, "row-role"), node("span", formatTime.format(new Date(row.receivedAt)), "row-date"));
       if (row.hasCv) button.append(node("span", "มี CV", "row-date"));
@@ -207,13 +217,14 @@ el("searchForm").addEventListener("submit", (event) => {
 });
 el("nextPage").addEventListener("click", () => void loadApplications(true));
 
-async function showApplication(id, button) {
+async function showApplication(id) {
   detailRequest?.abort();
   const controller = new AbortController();
   detailRequest = controller;
   selected = id;
+  window.history.replaceState(null, "", `#/application/${id}`);
   for (const entry of el("applications").querySelectorAll("button")) {
-    entry.setAttribute("aria-current", String(entry === button));
+    entry.setAttribute("aria-current", String(entry.dataset.applicationId === id));
   }
   el("paper").hidden = true;
   el("answers").replaceChildren();
@@ -223,6 +234,10 @@ async function showApplication(id, button) {
     const response = await request(`applications/${id}`, { signal: controller.signal });
     if (controller.signal.aborted) return;
     if (response.status === 401) return closeWorkspace("กรุณาเข้าสู่ระบบอีกครั้ง");
+    if (response.status === 404) {
+      el("detailMessage").querySelector("p").textContent = "ไม่พบใบสมัครนี้";
+      return;
+    }
     if (!response.ok) throw new Error();
     const sheet = await response.json();
     if (controller.signal.aborted) return;

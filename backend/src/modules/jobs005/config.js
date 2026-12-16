@@ -57,7 +57,7 @@ function readConfig(env) {
         (account.canManageHiring === undefined || typeof account.canManageHiring === "boolean"))) {
     throw new Error("Invalid JOBS005_MANAGER_ACCOUNTS_JSON");
   }
-  if (Object.keys(config.managerAccounts).length) {
+  if (config.managerOrigin || Object.keys(config.managerAccounts).length) {
     const url = new URL(config.managerOrigin);
     const local = config.mode === "staging" && !config.renderWebService &&
       ["127.0.0.1", "localhost"].includes(url.hostname) && url.protocol === "http:";
