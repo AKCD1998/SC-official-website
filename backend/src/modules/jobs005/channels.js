@@ -22,10 +22,9 @@ function lineApplicationMessage(config, app) {
 
   const auto = config.managerLineChannelId ? "?line=auto" : "";
   const uri = new URL(`/api/reactnjob/${BRANCH}/manager/${auto}#/application/${encodeURIComponent(app.id)}`, config.managerOrigin).href;
-  const reference = app.id.slice(0, 12);
   return {
     type: "flex",
-    altText: `${prefix}ใบสมัครใหม่ · ${branch} · ${position} · ${reference}`,
+    altText: `${prefix}ใบสมัครใหม่ · ${branch} · ${position}`,
     contents: {
       type: "bubble",
       size: "mega",
@@ -42,14 +41,6 @@ function lineApplicationMessage(config, app) {
         contents: [
           { type: "text", text: "ใบสมัครใหม่", size: "xl", color: "#111952", weight: "bold", wrap: true },
           { type: "text", text: position, size: "md", color: "#354062", wrap: true },
-          {
-            type: "box", layout: "horizontal", alignItems: "center", spacing: "sm",
-            paddingAll: "10px", margin: "lg", cornerRadius: "8px", backgroundColor: "#F1F4FF",
-            contents: [
-              { type: "text", text: "อ้างอิง", size: "xs", color: "#47536E", wrap: true },
-              { type: "text", text: reference, size: "sm", color: "#111952", weight: "bold", align: "end", flex: 2, wrap: true },
-            ],
-          },
         ],
       },
       footer: {
