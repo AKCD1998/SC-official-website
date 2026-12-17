@@ -1,5 +1,7 @@
 const { HEADERS, parseSalesSourceRows } = require('../src/modules/seamless/services/shopeeSalesSourceService');
 const { packingLines, replayPackingScans } = require('../src/modules/seamless/services/shopeePackingScan');
+const { readPackingSnapshot } = require('../src/modules/seamless/services/shopeePackingIntraday');
+const XLSX = require('xlsx');
 
 const rowValues = {
   orderNumber: '261217PACKING1', status: 'ที่ต้องจัดส่ง', orderedAt: '2026-12-17 10:00',
@@ -47,4 +49,18 @@ test('pack replay accepts exactly the scans for a verified physical unit', () =>
   expect(packingLines([item], () => null)).toBeNull();
   item.stockProductMatch.components[0].quantityPerSale = 6;
   expect(packingLines([item], () => barcode)).toBeNull();
+});
+
+test('an intraday file needs a same-day observation and preserves the exact tracking string', async () => {
+  const book = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([headers, row('00FLASH007')]), 'orders');
+  const file = { originalname: 'Order.all.20261217_20261217.xlsx', buffer: XLSX.write(book, { type: 'buffer' }) };
+  const now = new Date('2026-12-17T08:00:00Z');
+  const source = await readPackingSnapshot({ file, observedAt: '2026-12-17T14:05+07:00', now });
+  expect(source.observedAt).toBe('2026-12-17T07:05:00.000Z');
+  expect(source.facts[0].packingTracking).toBe('00FLASH007');
+  await expect(readPackingSnapshot({ file, observedAt: '2026-12-18T10:00+07:00',
+    now: new Date('2026-12-18T08:00:00Z') })).rejects.toThrow('วันสุดท้าย');
+  await expect(readPackingSnapshot({ file, observedAt: '2026-12-17T15:30+07:00', now }))
+    .rejects.toThrow('ระบุวันและเวลา');
 });
