@@ -12,7 +12,7 @@ const cases = `${schema}.shopee_claims`;
 const events = `${schema}.shopee_claim_events`;
 const caseFields = `id, to_char(claim_date, 'YYYY-MM-DD') AS date, kind, product,
   order_ref AS "orderRef", summary, status, next_task AS task`;
-const itemFields = 'ordered_item AS "orderedItem", sent_item AS "sentItem"';
+const itemFields = 'ordered_item AS "orderedItem", sent_item AS "sentItem", additional_items AS "additionalItems"';
 const costTotal = `(SELECT SUM(e.handling_cost_cents) FROM ${events} e WHERE e.claim_id = c.id)
   AS "handlingCostCents"`;
 
@@ -60,11 +60,12 @@ function formatCaseId(id) {
   return `CS-${String(id).padStart(3, "0")}`;
 }
 
-function toCase(row) {
+function toCase({ additionalItems = [], ...row }) {
   return {
     ...row,
     id: formatCaseId(row.id),
     handlingCostCents: row.handlingCostCents == null ? null : Number(row.handlingCostCents),
+    claimItems: [{ orderedItem: row.orderedItem || { name: row.product }, sentItem: row.sentItem || null }, ...additionalItems],
   };
 }
 
@@ -76,6 +77,16 @@ function claimItem(value) {
   const barcode = text(value.barcode, "บาร์โค้ด", 64);
   const packaging = text(value.packaging, "แพ็กหรือหน่วยสินค้า", 120);
   return { name, companyCode, barcode, packaging };
+}
+
+function readClaimItems(value) {
+  if (!Array.isArray(value) || value.length === 0) throw badRequest("กรุณาเพิ่มสินค้าที่เคลมอย่างน้อย 1 รายการ");
+  return value.map((item) => {
+    if (!item?.orderedItem || typeof item !== "object" || Array.isArray(item)) {
+      throw badRequest("กรุณาระบุสินค้าที่ลูกค้าสั่งทุกรายการ");
+    }
+    return { orderedItem: claimItem(item.orderedItem), sentItem: claimItem(item.sentItem) };
+  });
 }
 
 async function transaction(run) {
@@ -181,8 +192,9 @@ async function createCase(input = {}, actor = "") {
   if (!kinds.includes(kind) || !statuses.includes(status)) throw badRequest("กรุณาเลือกประเภทปัญหาและสถานะ");
   const day = date(input.date);
   const handlingCostCents = handlingCost(input.costBaht);
-  const orderedItem = claimItem(input.orderedItem);
-  const sentItem = claimItem(input.sentItem);
+  const [{ orderedItem, sentItem }, ...additionalItems] = Object.hasOwn(input, "claimItems")
+    ? readClaimItems(input.claimItems)
+    : [{ orderedItem: claimItem(input.orderedItem), sentItem: claimItem(input.sentItem) }];
   const product = orderedItem?.name || text(input.product, "สินค้า", 240, true);
   const customerName = text(input.customerName, "ชื่อลูกค้า", 160);
   const orderRef = text(input.orderRef, "เลขออเดอร์", 80);
@@ -190,9 +202,9 @@ async function createCase(input = {}, actor = "") {
   const task = text(input.task, "งานถัดไป", 500, true);
   return transaction(async (client) => {
     const { rows: [row] } = await client.query(`INSERT INTO ${cases}
-      (claim_date, kind, product, order_ref, summary, status, next_task, customer_name, ordered_item, sent_item)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING ${caseFields}, ${itemFields}`,
-    [day, kind, product, orderRef, summary, status, task, customerName, orderedItem, sentItem]);
+      (claim_date, kind, product, order_ref, summary, status, next_task, customer_name, ordered_item, sent_item, additional_items)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::jsonb) RETURNING ${caseFields}, ${itemFields}`,
+    [day, kind, product, orderRef, summary, status, task, customerName, orderedItem, sentItem, JSON.stringify(additionalItems)]);
     await recordEvent(client, row.id, { day, title: "เปิดเคส", result: summary, status, task, actor, handlingCostCents });
     return toCase({ ...row, handlingCostCents });
   });
@@ -203,18 +215,23 @@ async function updateCaseDetails(code, input) {
   const hasCustomer = Object.hasOwn(input, "customerName");
   const hasOrdered = Object.hasOwn(input, "orderedItem");
   const hasSent = Object.hasOwn(input, "sentItem");
-  if (!hasCustomer && !hasOrdered && !hasSent) throw badRequest("กรุณาระบุข้อมูลที่ต้องการแก้ไข");
+  const hasItems = Object.hasOwn(input, "claimItems");
+  if (!hasCustomer && !hasOrdered && !hasSent && !hasItems) throw badRequest("กรุณาระบุข้อมูลที่ต้องการแก้ไข");
+  if (hasItems && (hasOrdered || hasSent)) throw badRequest("กรุณาส่งรายการสินค้าที่เคลมในรูปแบบเดียว");
 
   const customerName = hasCustomer ? text(input.customerName, "ชื่อลูกค้า", 160) : null;
-  const orderedItem = hasOrdered ? claimItem(input.orderedItem) : null;
-  const sentItem = hasSent ? claimItem(input.sentItem) : null;
+  const [{ orderedItem, sentItem }, ...additionalItems] = hasItems
+    ? readClaimItems(input.claimItems)
+    : [{ orderedItem: hasOrdered ? claimItem(input.orderedItem) : null, sentItem: hasSent ? claimItem(input.sentItem) : null }];
   const { rows: [row] } = await pool.query(`UPDATE ${cases} c
     SET customer_name = COALESCE($2, customer_name),
         ordered_item = CASE WHEN $3::boolean THEN $4::jsonb ELSE ordered_item END,
         sent_item = CASE WHEN $5::boolean THEN $6::jsonb ELSE sent_item END,
+        additional_items = COALESCE($7::jsonb, additional_items),
         updated_at = now()
     WHERE id = $1 RETURNING ${caseFields}, ${itemFields}, ${costTotal}`,
-  [id, customerName, hasOrdered, orderedItem, hasSent, sentItem]);
+  [id, customerName, hasOrdered || hasItems, orderedItem, hasSent || hasItems, sentItem,
+    hasItems ? JSON.stringify(additionalItems) : null]);
   if (!row) throw notFound("ไม่พบเคสนี้");
   return toCase(row);
 }
