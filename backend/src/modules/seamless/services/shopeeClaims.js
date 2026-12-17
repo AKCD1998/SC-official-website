@@ -4,6 +4,7 @@ const { quoteIdentifier } = require("../tables");
 const { badRequest, conflict, notFound } = require("../errors");
 const { findSourceOrderForCopy } = require("../db/shopeeAdaSmartCopyRepository");
 const { SHOP, readOrderNumber, orderEvidence, buildClaimReview } = require("./shopeeClaimManagement");
+const { SHOPEE_SHOP_PROFILES } = require("./shopeeShops");
 
 const statuses = ["เปิดเคส", "เช็กก่อนคีย์", "รอตรวจการคีย์", "รอลูกค้าตอบ", "รอรับคืน", "กำลังดำเนินการ", "ปิดแล้ว"];
 const kinds = ["ส่งผิดขนาด", "ส่งผิดสินค้า", "ส่งผิดรุ่น", "ส่งเกิน", "ส่งขาด", "รับคืน", "ตรวจสอบ SKU / จำนวน", "อื่น ๆ"];
@@ -69,10 +70,10 @@ function toCase({ additionalItems = [], ...row }) {
   };
 }
 
-function claimItem(value) {
+function claimItem(value, nameLimit = 240) {
   if (value == null) return null;
   if (typeof value !== "object" || Array.isArray(value)) throw badRequest("กรุณาตรวจข้อมูลสินค้า");
-  const name = text(value.name, "ชื่อสินค้า", 240, true);
+  const name = text(value.name, "ชื่อสินค้า", nameLimit, true);
   const companyCode = text(value.companyCode, "รหัส IC", 64);
   const barcode = text(value.barcode, "บาร์โค้ด", 64);
   const packaging = text(value.packaging, "แพ็กหรือหน่วยสินค้า", 120);
@@ -85,7 +86,10 @@ function readClaimItems(value) {
     if (!item?.orderedItem || typeof item !== "object" || Array.isArray(item)) {
       throw badRequest("กรุณาระบุสินค้าที่ลูกค้าสั่งทุกรายการ");
     }
-    return { orderedItem: claimItem(item.orderedItem), sentItem: claimItem(item.sentItem) };
+    const { orderLine } = item.orderedItem;
+    const orderedItem = claimItem(item.orderedItem, orderLine == null ? 240 : 500);
+    if (orderLine != null) orderedItem.orderLine = orderLine;
+    return { orderedItem, sentItem: claimItem(item.sentItem) };
   });
 }
 
@@ -165,6 +169,40 @@ async function getCaseOrderEvidence(code, orderRef) {
   return orderEvidence(await claimSourceOrder(await findCaseForReview(code), orderRef));
 }
 
+async function getClaimOrderProducts(orderRef) {
+  const orderNumber = readOrderNumber(orderRef);
+  const matches = (await Promise.all(Object.keys(SHOPEE_SHOP_PROFILES).map((shopCode) =>
+    findSourceOrderForCopy({ shopCode, orderNumber }),
+  ))).filter(Boolean);
+  if (matches.length > 1) throw conflict("พบเลขออเดอร์นี้มากกว่าหนึ่งร้าน กรุณาตรวจสอบก่อนเลือกสินค้า");
+  const order = orderEvidence(matches[0]);
+  if (!order) return { orderNumber, shopName: null, products: [] };
+  return {
+    orderNumber,
+    shopName: SHOPEE_SHOP_PROFILES[order.shopCode].displayName,
+    products: order.lines.map(({ name, row, option, quantity, skuReference }, index) => ({
+      name,
+      orderLine: { shopCode: order.shopCode, orderNumber, sourceHash: order.sourceHash, index, row, option, quantity, skuReference },
+    })),
+  };
+}
+
+function bindClaimOrderLines(items, sourceProducts) {
+  const selected = new Set();
+  for (const { orderedItem } of items) {
+    const ref = orderedItem?.orderLine;
+    if (ref == null) continue;
+    const source = sourceProducts.find(({ orderLine }) => orderLine
+      && orderLine.shopCode === ref.shopCode && orderLine.orderNumber === ref.orderNumber
+      && orderLine.sourceHash === ref.sourceHash && orderLine.index === ref.index);
+    if (!source) throw conflict("ข้อมูลสินค้าในออเดอร์เปลี่ยนหรือไม่ตรงกับเคส กรุณาค้นหาและเลือกสินค้าใหม่");
+    if (selected.has(source)) throw badRequest("เลือกสินค้าบรรทัดเดิมในออเดอร์ซ้ำ");
+    selected.add(source);
+    orderedItem.name = source.name;
+    orderedItem.orderLine = source.orderLine;
+  }
+}
+
 async function prepareEventReview(claim, review, client) {
   if (!review || typeof review !== "object" || Array.isArray(review)) {
     throw badRequest("กรุณาตรวจข้อมูลหลักฐานเคลม");
@@ -192,14 +230,20 @@ async function createCase(input = {}, actor = "") {
   if (!kinds.includes(kind) || !statuses.includes(status)) throw badRequest("กรุณาเลือกประเภทปัญหาและสถานะ");
   const day = date(input.date);
   const handlingCostCents = handlingCost(input.costBaht);
-  const [{ orderedItem, sentItem }, ...additionalItems] = Object.hasOwn(input, "claimItems")
+  const items = Object.hasOwn(input, "claimItems")
     ? readClaimItems(input.claimItems)
     : [{ orderedItem: claimItem(input.orderedItem), sentItem: claimItem(input.sentItem) }];
-  const product = orderedItem?.name || text(input.product, "สินค้า", 240, true);
   const customerName = text(input.customerName, "ชื่อลูกค้า", 160);
-  const orderRef = text(input.orderRef, "เลขออเดอร์", 80);
+  let orderRef = text(input.orderRef, "เลขออเดอร์", 80);
   const summary = text(input.summary, "สิ่งที่เกิดขึ้น", 3000, true);
   const task = text(input.task, "งานถัดไป", 500, true);
+  if (items.some(({ orderedItem }) => orderedItem?.orderLine != null)) {
+    const order = await getClaimOrderProducts(orderRef);
+    bindClaimOrderLines(items, order.products);
+    orderRef = order.orderNumber;
+  }
+  const [{ orderedItem, sentItem }, ...additionalItems] = items;
+  const product = orderedItem?.name || text(input.product, "สินค้า", 240, true);
   return transaction(async (client) => {
     const { rows: [row] } = await client.query(`INSERT INTO ${cases}
       (claim_date, kind, product, order_ref, summary, status, next_task, customer_name, ordered_item, sent_item, additional_items)
@@ -220,20 +264,31 @@ async function updateCaseDetails(code, input) {
   if (hasItems && (hasOrdered || hasSent)) throw badRequest("กรุณาส่งรายการสินค้าที่เคลมในรูปแบบเดียว");
 
   const customerName = hasCustomer ? text(input.customerName, "ชื่อลูกค้า", 160) : null;
-  const [{ orderedItem, sentItem }, ...additionalItems] = hasItems
+  const items = hasItems
     ? readClaimItems(input.claimItems)
     : [{ orderedItem: hasOrdered ? claimItem(input.orderedItem) : null, sentItem: hasSent ? claimItem(input.sentItem) : null }];
-  const { rows: [row] } = await pool.query(`UPDATE ${cases} c
-    SET customer_name = COALESCE($2, customer_name),
-        ordered_item = CASE WHEN $3::boolean THEN $4::jsonb ELSE ordered_item END,
-        sent_item = CASE WHEN $5::boolean THEN $6::jsonb ELSE sent_item END,
-        additional_items = COALESCE($7::jsonb, additional_items),
-        updated_at = now()
-    WHERE id = $1 RETURNING ${caseFields}, ${itemFields}, ${costTotal}`,
-  [id, customerName, hasOrdered || hasItems, orderedItem, hasSent || hasItems, sentItem,
-    hasItems ? JSON.stringify(additionalItems) : null]);
-  if (!row) throw notFound("ไม่พบเคสนี้");
-  return toCase(row);
+  async function update(client) {
+    const [{ orderedItem, sentItem }, ...additionalItems] = items;
+    const { rows: [row] } = await client.query(`UPDATE ${cases} c
+      SET customer_name = COALESCE($2, customer_name),
+          ordered_item = CASE WHEN $3::boolean THEN $4::jsonb ELSE ordered_item END,
+          sent_item = CASE WHEN $5::boolean THEN $6::jsonb ELSE sent_item END,
+          additional_items = COALESCE($7::jsonb, additional_items),
+          updated_at = now()
+      WHERE id = $1 RETURNING ${caseFields}, ${itemFields}, ${costTotal}`,
+    [id, customerName, hasOrdered || hasItems, orderedItem, hasSent || hasItems, sentItem,
+      hasItems ? JSON.stringify(additionalItems) : null]);
+    if (!row) throw notFound("ไม่พบเคสนี้");
+    return toCase(row);
+  }
+  if (!items.some(({ orderedItem }) => orderedItem?.orderLine != null)) return update(pool);
+  return transaction(async (client) => {
+    const { rows: [current] } = await client.query(`SELECT ${itemFields} FROM ${cases} WHERE id = $1 FOR UPDATE`, [id]);
+    if (!current) throw notFound("ไม่พบเคสนี้");
+    const savedProducts = [current.orderedItem, ...current.additionalItems.map(({ orderedItem }) => orderedItem)].filter(Boolean);
+    bindClaimOrderLines(items, savedProducts);
+    return update(client);
+  });
 }
 
 async function appendEvent(code, input = {}, actor = "") {
@@ -264,4 +319,4 @@ async function appendEvent(code, input = {}, actor = "") {
 }
 
 module.exports = { listCases, findCaseIdsByCustomerName, detail, createCase, updateCaseDetails, appendEvent,
-  getCaseOrderEvidence, previewCaseReview, getEventReview };
+  getClaimOrderProducts, getCaseOrderEvidence, previewCaseReview, getEventReview };
