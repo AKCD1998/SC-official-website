@@ -22,7 +22,18 @@ function positionName(position) {
   return POSITIONS[position] || (position === "quick_cv" ? "เภสัชกร · Quick CV" : position);
 }
 
-function applicationSheet(app) {
+function calculateBmi(form) {
+  const height = Number(form.heightCm);
+  const weight = Number(form.weightKg);
+  if (!Number.isFinite(height) || !Number.isFinite(weight) || height <= 0 || weight <= 0) return null;
+  const value = (weight / (height / 100) ** 2).toFixed(2);
+  const adult = Number(form.age) >= 20;
+  const elevated = adult && Number(value) >= 23;
+  const category = elevated ? (Number(value) >= 25 ? "ช่วงอ้วนตามเกณฑ์ BMI" : "ช่วงน้ำหนักเกินตามเกณฑ์ BMI") : "";
+  return { value, category, elevated };
+}
+
+function applicationSheet(app, canViewPrivate) {
   const position = positionName(app.position);
   const form = { ...app.form };
   const sections = [];
@@ -44,9 +55,19 @@ function applicationSheet(app) {
         ]),
       ] },
     );
+    if (form.workExperience) {
+      sections.splice(2, 0, { title: "ประสบการณ์ทำงาน", rows: rows([["ช่วงปีและสถานที่ทำงาน", "workExperience"]]) });
+    }
+    if (canViewPrivate && (form.heightCm || form.weightKg)) {
+      sections.push({ title: "ส่วนสูงและน้ำหนัก", rows: [
+        { question: "ส่วนสูง", answer: form.heightCm ? `${form.heightCm} ซม.` : null },
+        { question: "น้ำหนัก", answer: form.weightKg ? `${form.weightKg} กก.` : null },
+      ] });
+    }
   }
   return { id: app.id, branch: app.branch, source: app.source, position, name: form.fullName || null,
-    receivedAt: app.received_at, hasCv: app.has_cv, sections };
+    receivedAt: app.received_at, hasCv: app.has_cv, hasPhoto: Boolean(canViewPrivate && app.has_photo),
+    bmi: canViewPrivate ? calculateBmi(form) : null, sections };
 }
 
 module.exports = { applicationSheet, positionName };

@@ -1,5 +1,6 @@
 const BRANCH = "005";
 const PDF_LIMIT = 10 * 1024 * 1024;
+const PHOTO_LIMIT = 5 * 1024 * 1024;
 const POSITIONS = {
   sales: "พนักงานขายหน้าร้าน",
   marketing: "พนักงานการตลาดออนไลน์ (Online Marketing Officer)",
@@ -73,6 +74,11 @@ function parseForm(body) {
     throw new InputError("Invalid field: phone");
   }
   field("lineId", { required: false });
+  field("workExperience", { required: false, limit: 1200 });
+  for (const name of ["heightCm", "weightKg"]) {
+    const value = field(name, { required: false, pattern: /^\d{1,3}(?:\.\d{1,2})?$/, limit: 6 });
+    if (value && Number(value) <= 0) throw new InputError(`Invalid field: ${name}`);
+  }
   field("educationLevel", { allowed: ["อนุบาล", "ประถม 1-6", "มัธยมต้น (ม.1-3)",
     "มัธยมปลาย (ม.4-6)", "ปวช. (เทียบเท่า ม.ปลาย)", "ปวส. (เทียบเท่า อนุปริญญา)",
     "ปริญญาตรี", "ปริญญาโท", "ปริญญาเอก", "การศึกษานอกระบบ (กศน.)",
@@ -120,5 +126,5 @@ function parseQuick(body) {
   return { source: "quick_cv", position: "quick_cv", form: {} };
 }
 
-module.exports = { BRANCH, PDF_LIMIT, POSITIONS, MANAGED_POSITIONS, PHARMACIST, UUID, EMAIL, LINE_ID, InputError,
+module.exports = { BRANCH, PDF_LIMIT, PHOTO_LIMIT, POSITIONS, MANAGED_POSITIONS, PHARMACIST, UUID, EMAIL, LINE_ID, InputError,
   validateFile, parseForm, parseQuick };
