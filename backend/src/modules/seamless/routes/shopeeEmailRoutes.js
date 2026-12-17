@@ -1,4 +1,5 @@
 const express = require("express");
+const multer = require("multer");
 const {
   getAccountingCycleStatus,
 } = require("../controllers/shopeeAccountingCycleController");
@@ -34,7 +35,9 @@ const { appAuth, shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { asyncHandler } = require("../utils/asyncHandler");
 const {
   listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences, listPackingChecks,
+  uploadPackingSnapshot, requirePackingAdmin,
 } = require("../controllers/shopeePackingController");
+const { PACKING_REPORT_MAX_BYTES } = require("../services/shopeePackingIntraday");
 
 const router = express.Router();
 
@@ -44,7 +47,10 @@ router.get("/document-sync-status/jobs/:jobId/file", shopeeDocumentsAuth, asyncH
 router.use(appAuth);
 router.get("/packing/orders", asyncHandler(listPackingOrders));
 router.get("/packing/checks", asyncHandler(listPackingChecks));
-router.post("/packing/refresh", asyncHandler(refreshPackingReferences));
+router.post("/packing/refresh", requirePackingAdmin, asyncHandler(refreshPackingReferences));
+router.post("/packing/intraday", requirePackingAdmin, multer({
+  limits: { fileSize: PACKING_REPORT_MAX_BYTES, files: 1, fields: 1, parts: 3, fieldSize: 50 },
+}).single("file"), asyncHandler(uploadPackingSnapshot));
 router.get("/packing/orders/:orderNumber", asyncHandler(getPackingOrder));
 router.post("/packing/orders/:orderNumber/label", asyncHandler(verifyPackingLabel));
 router.post("/packing/orders/:orderNumber/check", asyncHandler(savePackingCheck));
