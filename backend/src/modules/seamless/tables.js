@@ -53,6 +53,8 @@ function getTables() {
     shopeeOrderObservationEvents: qualifyTable("shopee_order_observation_events"),
     shopeeSalesSources: qualifyTable("shopee_sales_sources"),
     shopeeSalesOrderFacts: qualifyTable("shopee_sales_order_facts"),
+    shopeePackingReferences: qualifyTable("shopee_packing_references"),
+    shopeePackingChecks: qualifyTable("shopee_packing_checks"),
     shopeeCopyBusinessDates: qualifyTable("shopee_copy_business_dates"),
     shopeeCopyLineEvidence: qualifyTable("shopee_copy_line_evidence"),
     shopeeCopyAllocationPolicies: qualifyTable("shopee_copy_allocation_policies"),
