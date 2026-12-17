@@ -86,9 +86,15 @@ function readClaimItems(value) {
     if (!item?.orderedItem || typeof item !== "object" || Array.isArray(item)) {
       throw badRequest("กรุณาระบุสินค้าที่ลูกค้าสั่งทุกรายการ");
     }
-    const { orderLine } = item.orderedItem;
+    const { orderLine, affectedQuantity } = item.orderedItem;
     const orderedItem = claimItem(item.orderedItem, orderLine == null ? 240 : 500);
     if (orderLine != null) orderedItem.orderLine = orderLine;
+    if (affectedQuantity != null) {
+      if (orderLine == null || !Number.isSafeInteger(affectedQuantity) || affectedQuantity < 1) {
+        throw badRequest("จำนวนที่เคลมของสินค้าในออเดอร์ต้องเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป");
+      }
+      orderedItem.affectedQuantity = affectedQuantity;
+    }
     return { orderedItem, sentItem: claimItem(item.sentItem) };
   });
 }
@@ -200,6 +206,9 @@ function bindClaimOrderLines(items, sourceProducts) {
     selected.add(source);
     orderedItem.name = source.name;
     orderedItem.orderLine = source.orderLine;
+    if (orderedItem.affectedQuantity == null && source.affectedQuantity != null) {
+      orderedItem.affectedQuantity = source.affectedQuantity;
+    }
   }
 }
 
