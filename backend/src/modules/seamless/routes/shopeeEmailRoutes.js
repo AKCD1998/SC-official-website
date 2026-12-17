@@ -32,6 +32,9 @@ const {
 } = require("../controllers/shopeeOrderController");
 const { appAuth, shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { asyncHandler } = require("../utils/asyncHandler");
+const {
+  listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences,
+} = require("../controllers/shopeePackingController");
 
 const router = express.Router();
 
@@ -39,6 +42,11 @@ router.get("/document-sync-status", shopeeDocumentsAuth, asyncHandler(getDocumen
 router.get("/document-sync-status/jobs/:jobId", shopeeDocumentsAuth, asyncHandler(getDocumentJob));
 router.get("/document-sync-status/jobs/:jobId/file", shopeeDocumentsAuth, asyncHandler(getDocumentFile));
 router.use(appAuth);
+router.get("/packing/orders", asyncHandler(listPackingOrders));
+router.post("/packing/refresh", asyncHandler(refreshPackingReferences));
+router.get("/packing/orders/:orderNumber", asyncHandler(getPackingOrder));
+router.post("/packing/orders/:orderNumber/label", asyncHandler(verifyPackingLabel));
+router.post("/packing/orders/:orderNumber/check", asyncHandler(savePackingCheck));
 router.get("/accounting-cycle", asyncHandler(getAccountingCycleStatus));
 router.post("/adasmart/validation-preview", asyncHandler(createValidationPreview));
 router.post("/adasmart/confirm", asyncHandler(confirmDryRunQueue));

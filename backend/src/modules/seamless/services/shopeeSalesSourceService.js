@@ -14,6 +14,14 @@ const HEADERS = Object.freeze({
   voucherCodes: 'โค้ดส่วนลด',
   completedAt: 'เวลาที่ทำการสั่งซื้อสำเร็จ',
 });
+const PACKING_TRACKING_HEADER = '*หมายเลขติดตามพัสดุ';
+const TRACKING_CODE = /^[A-Z0-9][A-Z0-9-]{5,63}$/u;
+
+function readPackingTrackingCell(value) {
+  if (typeof value !== 'string') return null;
+  const code = value.trim().toUpperCase();
+  return TRACKING_CODE.test(code) ? code : null;
+}
 
 const COPY_IDENTITY_HEADERS = {
   sourceSku: ['เลขอ้างอิง SKU (SKU Reference No.)', 'SKU Reference No.', 'เลขอ้างอิง SKU'],
@@ -130,6 +138,9 @@ function parseSalesSourceRows(rows, { shopCode, sourceFilename, sourceSha256, ob
     return [key, indices[0]];
   }));
   const identityColumns = shopCode === 'sc-drug-store' ? copyIdentityColumns(headers) : null;
+  const hasPackingColumns = shopCode === 'sc-drug-store' && columns.orderNumber === 0
+    && headers[14] === PACKING_TRACKING_HEADER
+    && headers.filter(value => value === PACKING_TRACKING_HEADER).length === 1;
   const orders = new Map();
   rows.slice(1).forEach((row, index) => {
     if (row.every((value) => value === null || value === undefined || value === '')) return;
@@ -161,12 +172,17 @@ function parseSalesSourceRows(rows, { shopCode, sourceFilename, sourceSha256, ob
     if (!order) {
       order = { shopCode, orderNumber: id, orderedAt, paidAt, completedAt, ...status,
         subtotalCents: 0, sellerVoucherCents, discountCents: 0, voucherCodes, items: [], lineFinancials: [], sourceRows: [] };
+      if (hasPackingColumns) order.packingTracking = readPackingTrackingCell(row[14]);
       orders.set(id, order);
     } else if (order.status !== status.status || order.orderedAt !== orderedAt
       || order.paidAt !== paidAt || order.completedAt !== completedAt
       || order.sellerVoucherCents !== sellerVoucherCents
       || JSON.stringify(order.voucherCodes) !== JSON.stringify(voucherCodes)) {
       throw new Error(`Inconsistent order-level date/status/voucher: ${id}`);
+    }
+    if (hasPackingColumns && order.packingTracking !== readPackingTrackingCell(row[14])) {
+      // Multiple parcel references do not establish one label for the whole order.
+      order.packingTracking = null;
     }
     const lineNetCents = readCents(get('itemSubtotal'), 'net sale');
     const lineDiscountCents = readCents(get('shopeeProductDiscount'), 'Shopee product discount');
@@ -322,6 +338,7 @@ async function readSalesSource(filePath, { shopCode, observedAt }) {
 
 module.exports = {
   HEADERS,
+  readPackingTrackingCell,
   classifyStatus,
   parseBangkokDate,
   parseOptionalBangkokDate,
