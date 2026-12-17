@@ -5,6 +5,7 @@ const { createHash, createHmac, randomUUID, timingSafeEqual } = require("node:cr
 const { isIP } = require("node:net");
 const { readConfig } = require("./config");
 const { BRANCH, PDF_LIMIT, UUID, LINE_ID, InputError, validateFile, parseForm, parseQuick } = require("./validation");
+const { validatePhoto } = require("./photo");
 const { createPool, hiringSettings, save, recordLineEvents, transaction } = require("./store");
 const { makeChannels } = require("./channels");
 const { createWorker } = require("./worker");
@@ -13,7 +14,7 @@ const { createManagerRouter } = require("./manager");
 const json = express.json({ limit: "8kb" });
 const raw = express.raw({ limit: "256kb", type: () => true, inflate: false });
 const upload = multer({ storage: multer.memoryStorage(), limits: {
-  fileSize: PDF_LIMIT + 1, files: 1, fields: 1, fieldSize: 16384, parts: 3,
+  fileSize: PDF_LIMIT + 1, files: 2, fields: 1, fieldSize: 16384, parts: 4,
 } });
 const sha256 = (value) => createHash("sha256").update(value).digest();
 const validApplicationId = (id) => id.startsWith("005-") && UUID.test(id.slice(4));
@@ -95,16 +96,23 @@ function createJobs005({ config, pool = createPool(config), channels = makeChann
     next();
   }
 
-  const submit = (parse, required) => async (req, res) => {
-    const application = parse(req.body);
-    const file = validateFile(req.file, required);
+  async function submit(req, res, application, file, photo) {
     const receiptKey = req.get("Idempotency-Key").toLowerCase();
-    const receipt = await save(pool, config, receiptKey, application, file);
+    const receipt = await save(pool, config, receiptKey, application, file, photo);
     res.status(receipt.duplicate ? 200 : 201).json({ ok: true, ...receipt });
-  };
+  }
 
-  router.post("/submit-application", prepareUpload, upload.single("resume"), submit(parseForm, false));
-  router.post("/apply/cv", prepareUpload, upload.single("cv"), submit(parseQuick, true));
+  router.post("/submit-application", prepareUpload, upload.fields([
+    { name: "resume", maxCount: 1 }, { name: "photo", maxCount: 1 },
+  ]), async (req, res) => {
+    const application = parseForm(req.body);
+    const file = validateFile(req.files.resume?.[0], false);
+    const photo = await validatePhoto(req.files.photo?.[0]);
+    await submit(req, res, application, file, photo);
+  });
+  router.post("/apply/cv", prepareUpload, upload.single("cv"), async (req, res) => {
+    await submit(req, res, parseQuick(req.body), validateFile(req.file, true));
+  });
 
   function logAdminEvent(req, action, status, reference = null) {
     const peer = req.socket.remoteAddress;

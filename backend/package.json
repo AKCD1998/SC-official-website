@@ -53,6 +53,7 @@
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "4.10.38",
     "pg": "^8.16.3",
+    "sharp": "0.35.6",
     "xlsx": "npm:@e965/xlsx@^0.20.3"
   },
   "devDependencies": {

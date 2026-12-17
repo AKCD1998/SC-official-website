@@ -34,9 +34,12 @@ async function hiringSettings(db, config, lock = false) {
   };
 }
 
-async function save(pool, config, key, application, file) {
-  const digest = createHash("sha256").update(JSON.stringify(application));
+async function save(pool, config, key, application, file, photo) {
+  const digest = createHash("sha256");
+  if (photo) digest.update("jobs005:photo:v1\0");
+  digest.update(JSON.stringify(application));
   if (file) digest.update(file.bytes);
+  if (photo) digest.update(photo.fingerprint);
   const fingerprint = digest.digest("hex");
   return transaction(pool, async (db) => {
     await db.query("SELECT pg_advisory_xact_lock(hashtextextended($1::text, 005))", [key]);
@@ -54,10 +57,10 @@ async function save(pool, config, key, application, file) {
 
     const id = `005-${randomUUID()}`;
     await db.query(
-      `INSERT INTO jobs005.applications (id, receipt_key, digest, branch, source, position, form, cv_name, cv)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      `INSERT INTO jobs005.applications (id, receipt_key, digest, branch, source, position, form, cv_name, cv, photo)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
       [id, key, fingerprint, BRANCH, application.source, application.position, application.form,
-        file?.name ?? null, file?.bytes ?? null]);
+        file?.name ?? null, file?.bytes ?? null, photo?.bytes ?? null]);
     const deliveries = [
       ["sheets", JSON.stringify([config.sheetId, config.sheetTab])],
       ["gmail", JSON.stringify([config.gmailFrom, config.gmailTo])],

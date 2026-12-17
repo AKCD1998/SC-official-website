@@ -36,6 +36,20 @@ async function request(route, options) {
   return fetch(`./api/${route}`, { cache: "no-store", ...options });
 }
 
+function clearApplicantDetails() {
+  el("answers").replaceChildren();
+  el("bmiSummary").hidden = el("applicantPhoto").hidden = el("photoUnavailable").hidden = true;
+  el("bmiSummary").textContent = "";
+  el("photoImage").removeAttribute("src");
+  el("photoImage").hidden = false;
+}
+
+el("photoImage").addEventListener("error", () => {
+  if (el("applicantPhoto").hidden) return;
+  el("photoImage").hidden = true;
+  el("photoUnavailable").hidden = false;
+});
+
 function closeWorkspace(message = "") {
   account = selected = cursor = null;
   listRequest?.abort();
@@ -43,7 +57,7 @@ function closeWorkspace(message = "") {
   if (el("viewer").open) el("viewer").close();
   if (el("hiring").open) el("hiring").close();
   el("applications").replaceChildren();
-  el("answers").replaceChildren();
+  clearApplicantDetails();
   el("paperId").textContent = "";
   el("paperDate").textContent = "";
   el("paperRole").textContent = "";
@@ -293,7 +307,7 @@ async function showApplication(id) {
     entry.setAttribute("aria-current", String(entry.dataset.applicationId === id));
   }
   el("paper").hidden = true;
-  el("answers").replaceChildren();
+  clearApplicantDetails();
   el("detailMessage").hidden = false;
   el("detailMessage").querySelector("p").textContent = "กำลังเปิดใบสมัคร…";
   try {
@@ -310,6 +324,18 @@ async function showApplication(id) {
     el("paperId").textContent = sheet.id;
     el("paperRole").textContent = sheet.position;
     el("paperDate").textContent = formatTime.format(new Date(sheet.receivedAt));
+    if (sheet.bmi) {
+      const { value, category, elevated } = sheet.bmi;
+      const summary = el("bmiSummary");
+      summary.classList.toggle("is-elevated", elevated);
+      summary.replaceChildren(node("strong", `BMI ${value}`));
+      if (category) summary.append(node("span", category));
+      summary.hidden = false;
+    }
+    if (sheet.hasPhoto) {
+      el("applicantPhoto").hidden = false;
+      el("photoImage").src = `./api/applications/${id}/photo`;
+    }
     for (const section of sheet.sections) {
       const panel = node("section", undefined, "paper-section");
       const rows = node("dl", undefined, "questions");

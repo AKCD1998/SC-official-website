@@ -247,11 +247,26 @@ function createManagerRouter({ config, pool, logAdminEvent, lineLoginFetch = fet
   router.get("/api/applications/:id", async (req, res) => {
     if (!applicationId(req.params.id)) return res.sendStatus(404);
     const { rows: [application] } = await pool.query(
-      `SELECT id, branch, source, position, form, received_at, cv_name IS NOT NULL AS has_cv
+      `SELECT id, branch, source, position, form, received_at, cv_name IS NOT NULL AS has_cv,
+              photo IS NOT NULL AS has_photo
        FROM jobs005.applications WHERE id=$1 AND branch='005'`, [req.params.id]);
     if (!application) return res.sendStatus(404);
     await audit(req, "manager_read_application", application.id);
-    return res.json(applicationSheet(application));
+    return res.json(applicationSheet(application, req.jobs005Manager.canViewCv));
+  });
+
+  router.get("/api/applications/:id/photo", async (req, res) => {
+    const { id } = req.params;
+    if (!applicationId(id)) return res.sendStatus(404);
+    if (!req.jobs005Manager.canViewCv) {
+      logAdminEvent(req, "manager_photo_denied", 403, id);
+      return res.sendStatus(403);
+    }
+    const { rows: [application] } = await pool.query(
+      "SELECT photo FROM jobs005.applications WHERE id=$1 AND branch='005'", [id]);
+    if (!application?.photo) return res.sendStatus(404);
+    await audit(req, "manager_open_photo", id);
+    return res.type("image/jpeg").send(application.photo);
   });
 
   router.get("/api/applications/:id/cv/:action", async (req, res) => {

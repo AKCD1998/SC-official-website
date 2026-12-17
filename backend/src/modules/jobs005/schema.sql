@@ -18,6 +18,9 @@ CREATE TABLE IF NOT EXISTS jobs005.applications (
   CHECK ((cv_name IS NULL) = (cv IS NULL))
 );
 
+ALTER TABLE jobs005.applications ADD COLUMN IF NOT EXISTS photo bytea
+  CHECK (octet_length(photo) <= 5242880);
+
 CREATE TABLE IF NOT EXISTS jobs005.deliveries (
   id uuid PRIMARY KEY,
   application_id text NOT NULL REFERENCES jobs005.applications ON DELETE CASCADE,
