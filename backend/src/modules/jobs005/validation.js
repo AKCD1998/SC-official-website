@@ -76,8 +76,8 @@ function parseForm(body) {
   field("lineId", { required: false });
   field("workExperience", { required: false, limit: 1200 });
   for (const name of ["heightCm", "weightKg"]) {
-    const value = field(name, { required: false, pattern: /^\d{1,3}(?:\.\d{1,2})?$/, limit: 6 });
-    if (value && Number(value) <= 0) throw new InputError(`Invalid field: ${name}`);
+    const value = field(name, { pattern: /^\d{1,3}(?:\.\d{1,2})?$/, limit: 6 });
+    if (Number(value) <= 0) throw new InputError(`Invalid field: ${name}`);
   }
   field("educationLevel", { allowed: ["อนุบาล", "ประถม 1-6", "มัธยมต้น (ม.1-3)",
     "มัธยมปลาย (ม.4-6)", "ปวช. (เทียบเท่า ม.ปลาย)", "ปวส. (เทียบเท่า อนุปริญญา)",
