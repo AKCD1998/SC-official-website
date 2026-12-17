@@ -33,7 +33,7 @@ const {
 const { appAuth, shopeeDocumentsAuth } = require("../middleware/appAuth");
 const { asyncHandler } = require("../utils/asyncHandler");
 const {
-  listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences,
+  listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences, listPackingChecks,
 } = require("../controllers/shopeePackingController");
 
 const router = express.Router();
@@ -43,6 +43,7 @@ router.get("/document-sync-status/jobs/:jobId", shopeeDocumentsAuth, asyncHandle
 router.get("/document-sync-status/jobs/:jobId/file", shopeeDocumentsAuth, asyncHandler(getDocumentFile));
 router.use(appAuth);
 router.get("/packing/orders", asyncHandler(listPackingOrders));
+router.get("/packing/checks", asyncHandler(listPackingChecks));
 router.post("/packing/refresh", asyncHandler(refreshPackingReferences));
 router.get("/packing/orders/:orderNumber", asyncHandler(getPackingOrder));
 router.post("/packing/orders/:orderNumber/label", asyncHandler(verifyPackingLabel));
