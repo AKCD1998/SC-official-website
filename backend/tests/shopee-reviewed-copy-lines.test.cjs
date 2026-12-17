@@ -630,3 +630,26 @@ test.each([
   expect(resolve(SC,{ ...fifty, copySourceIdentity:ten.copySourceIdentity },order,0))
     .toMatchObject({ matchingReview:{ status:'review' } });
 });
+
+test.each([
+  ['321824200792', 'ซีมอลน้ำเงิน 50 แผง', 'IC-006284', 'แผง', 50, '2026-12-14', '321824200791'],
+  ['446826921670', 'วานิลลา', 'IC-001104', 'กระป๋อง', 1, '2026-12-15', '446826921671'],
+  ['446826921671', 'ธัญพืช', 'IC-000988', 'กระป๋อง', 1, '2026-12-15', '446826921670'],
+  ['356827278725', 'L - 10 ห่อ', '630010215', 'ซอง', 10, '2026-12-16', '356827278724'],
+])('SC option %s reuses the verified POS quantity without borrowing a nearby option',
+  (variationId, variant, sku, unit, factor, date, otherVariationId) => {
+    const registry = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+    const contract = registry.reviewedCopySourceContracts.find(row => row.evidence.variationId === variationId);
+    const approval = contract.productReuse.approvedLabels?.find(row => row.variant === variant);
+    const { item, order } = fixture({ number:`SYNTHETIC-DEC17-${variationId}` });
+    Object.assign(item, { name:approval?.productName || contract.productName, variant,
+      copySourceIdentity:{ sourceSku:sku } });
+    Object.assign(order, { orderedAt:`${date}T03:00:00Z`, paidAt:`${date}T03:05:00Z` });
+    const resolve = buildReviewedCopyLineResolver(registry);
+
+    expect(resolve(SC,item,order,0)).toMatchObject({ sku, unit, factor });
+    for (const conflict of [{ sourceSku:'WRONG' }, { sourceSku:sku, variationId:otherVariationId }]) {
+      expect(resolve(SC,{...item,copySourceIdentity:conflict },order,0))
+        .toMatchObject({ matchingReview:{ status:'review' } });
+    }
+  });

@@ -22338,7 +22338,26 @@
         "sourceIdentity": {
           "sourceSku": "IC-006284"
         },
-        "approvalDigest": "e5554d2e9be4dbbbf8659079e40eccd3c279c337fc17af301a028e17e4213916"
+        "approvalDigest": "0c6221750473380492e88723e2a78b186d716424238301b963def8535d67dbb1",
+        "approvedLabels": [
+          {
+            "productName": "ซีมอล และ ซีมอล เซ็นทรัล 500 มก. ยาเม็ด 100/500 เม็ดต่อกล่อง Cemol",
+            "variant": "ซีมอลน้ำเงิน 50 แผง",
+            "validFrom": "2026-12-13",
+            "listingId": "44621141331",
+            "variationId": "321824200792",
+            "sellerSku": "IC-006284",
+            "sellerGtin": "8852978010732",
+            "packBasis": "The renamed blue carton remains the same Seller option. The exact Seller option, listing description, and current POS 004 carton unit agree on 50 base strips. The separate 10-strip option has a different variation ID with the same carton GTIN.",
+            "sellerSourceSha256": "5186d8ede0fafe404886dafb478756fef2fab190490d8ae3b14d9cb51dfb0fc3",
+            "sellerSourceRow": 766,
+            "descriptionSourceSha256": "a6cce27467dc8c0b54b55145f4b1b41cf20ab50e292a79f566dea5273b39a5cc",
+            "descriptionSourceRow": 391,
+            "posReadbackSha256": "14d5529d278f043527709bd6bf4223634ac83d2a17cea012ad15416662bd6d23",
+            "productInsightsSourceSha256": "910d54dedbc759d031a88baf2513ce630f7e4e0df6364519b64d4ede04d671c4",
+            "productInsightsSourceRow": 140
+          }
+        ]
       }
     },
     {
@@ -24840,6 +24859,157 @@
           }
         ],
         "approvalDigest": "655721febbd0cf167b16183b51877ae8c6ed45b2725e59afaecdcc2f8ea981d0"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261217-ensure-single-can-446826921670",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เอนชัวร์ โกลด์ แอดวานซ์โปร 380 กรัม วานิลลา / ธัญพืช 1 กระป๋อง Ensure Gold AdvancePro",
+      "variant": "วานิลลา",
+      "sourceSku": "IC-001104",
+      "components": [
+        {
+          "companySku": "IC-001104",
+          "quantityPerSale": 1,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ เอนชัวร์กลิ่นวานิลลา 380 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8710428021137"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "00a417db2ed29723143dbff51e314a0625bab34a4126ac6dd774dc5dd540dad0",
+        "reviewSourceSha256": "2fba597158c63449a5264a1dc40013e0f66ac1ba666ac01203c15c0cc27d92ac",
+        "reviewedAt": "2026-12-17T08:22:07.1200078+07:00",
+        "listingId": "48467740519",
+        "variationId": "446826921670",
+        "sellerGtin": "8710428021137",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 553,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "productInsightsSourceSha256": "bac4190c952ef3257054f11c32098d775be9823a09084c29afcc2907e8885a1b",
+        "productInsightsSourceRow": 110,
+        "posBaseUnitCode": "009",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact combined Seller listing specifies one 380 g can. The selected flavour, SKU and GTIN match the distinct one-can POS 004 unit and the previously verified one-can listing."
+      },
+      "bindings": [
+        {
+          "fingerprint": "4bae80361c5511a12ed7131263b67b73c87dd7e60b00c2c4a437218a8e2e0f42",
+          "sourceSha256": "ce1de9f9f0203e301d541f42cde0d8e3af2508f1c0570e043b9badf835b20550",
+          "sourceRow": 2678
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-15",
+        "sourceIdentity": {
+          "sourceSku": "IC-001104"
+        },
+        "approvalDigest": "3b0f31b6d42d2927c6f7a3a94ee5c1072e67fb57d1df74be2814afc4cfef3d8b"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261217-ensure-single-can-446826921671",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เอนชัวร์ โกลด์ แอดวานซ์โปร 380 กรัม วานิลลา / ธัญพืช 1 กระป๋อง Ensure Gold AdvancePro",
+      "variant": "ธัญพืช",
+      "sourceSku": "IC-000988",
+      "components": [
+        {
+          "companySku": "IC-000988",
+          "quantityPerSale": 1,
+          "unit": "กระป๋อง",
+          "productName": "สามัญ เอนชัวร์กลิ่นธัญพืช 380 กรัม",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8886451000576"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "00a417db2ed29723143dbff51e314a0625bab34a4126ac6dd774dc5dd540dad0",
+        "reviewSourceSha256": "2fba597158c63449a5264a1dc40013e0f66ac1ba666ac01203c15c0cc27d92ac",
+        "reviewedAt": "2026-12-17T08:22:07.1200078+07:00",
+        "listingId": "48467740519",
+        "variationId": "446826921671",
+        "sellerGtin": "8886451000576",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 554,
+        "sellerCaptureDate": "2026-12-10",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261210192459.xlsx",
+        "productInsightsSourceSha256": "bac4190c952ef3257054f11c32098d775be9823a09084c29afcc2907e8885a1b",
+        "productInsightsSourceRow": 111,
+        "posBaseUnitCode": "009",
+        "posOptionPackFactor": 1,
+        "packBasis": "The exact combined Seller listing specifies one 380 g can. The selected flavour, SKU and GTIN match the distinct one-can POS 004 unit and the previously verified one-can listing."
+      },
+      "bindings": [
+        {
+          "fingerprint": "8b5978ebe92be0bdef37bd8b6f611c63c601ea8cc3375085a2c640b4f1c1ac85",
+          "sourceSha256": "ce1de9f9f0203e301d541f42cde0d8e3af2508f1c0570e043b9badf835b20550",
+          "sourceRow": 2679
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-15",
+        "sourceIdentity": {
+          "sourceSku": "IC-000988"
+        },
+        "approvalDigest": "8f0782f649cd2a0f059c16830e457d22a61745482f2d1dd8f99f7dbc35ec853a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261217-longmed-l-10-356827278725",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "Longmed Softip สำลีพันก้าน 15 ซม. 100 ก้านต่อห่อ แพ็ก 10 ห่อ ไซส์ S M L",
+      "variant": "L - 10 ห่อ",
+      "sourceSku": "630010215",
+      "components": [
+        {
+          "companySku": "630010215",
+          "quantityPerSale": 10,
+          "unit": "ซอง",
+          "productName": "สามัญ ไม้พันสำลีลองเมด ไซส์ L 100 ก้าน",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859095901042"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "030d8310a5acd8efd5895e6a6851200666ac70806f721b2dc0d6f4115cfe0197",
+        "reviewSourceSha256": "c45855a82f2b9c39b8c49cdab5562b643cf05c73e1ef89478dab9ecbdb0f730a",
+        "reviewedAt": "2026-12-17T08:34:34.96Z",
+        "listingId": "56572854929",
+        "variationId": "356827278725",
+        "sellerGtin": "8859095901042",
+        "sellerSourceSha256": "6dbc41232f585eecbd20f97ec7fc59513b01906e85917b00d821475fd9940e9e",
+        "sellerSourceRow": 101,
+        "sellerCaptureDate": "2026-12-10",
+        "posBaseUnitCode": "002",
+        "posOptionUnitCode": "043",
+        "posOptionPackFactor": 10,
+        "packBasis": "The Seller option sells ten 100-swab pouches of size L. Its exact Seller SKU and GTIN match the POS 004 single pouch. The POS medium unit is 10 pieces and has factor 10."
+      },
+      "bindings": [
+        {
+          "fingerprint": "f7496e5dc43523962467401d3261d016c3fa8bf0933b0c37b1cfd0e833854cab",
+          "sourceSha256": "223f595e6fc7c45d3c62b112f3881c3a0ad26dfa99706e33154dce238b899679",
+          "sourceRow": 2444
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-16",
+        "sourceIdentity": {
+          "sourceSku": "630010215"
+        },
+        "approvalDigest": "c4c1f07a1a5fe40e0129efe9f6a1112afb7f94029338fb71174ab8f561791339"
       }
     }
   ]
