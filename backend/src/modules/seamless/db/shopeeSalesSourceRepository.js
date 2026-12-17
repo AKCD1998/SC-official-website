@@ -1,5 +1,21 @@
 const { getTables } = require('../tables');
 
+async function savePackingReferences(client, tables, source) {
+  if (source.shopCode !== 'sc-drug-store') return 0;
+  const facts = source.facts.filter(fact => Object.hasOwn(fact, 'packingTracking')
+    && /^ที่ต้องจัดส่ง(?:$|\s)/u.test(fact.status) && !fact.excluded);
+  if (!facts.length) return 0;
+  const result = await client.query(`
+    INSERT INTO ${tables.shopeePackingReferences}
+      (shop_code, source_sha256, order_number, tracking_number)
+    SELECT $1, $2, fact.order_number, fact.tracking_number
+    FROM jsonb_to_recordset($3::jsonb) AS fact(order_number text, tracking_number text)
+    ON CONFLICT (shop_code, source_sha256, order_number) DO NOTHING
+  `, [source.shopCode, source.sourceSha256,
+    JSON.stringify(facts.map(fact => ({ order_number: fact.orderNumber, tracking_number: fact.packingTracking })))]);
+  return result.rowCount;
+}
+
 // An explicit client is mandatory. This module must never initialize or select
 // a production connection on its own. The caller owns connection lifecycle.
 async function importSalesSources(sources, { client, actor, manageTransaction = true }) {
@@ -99,6 +115,7 @@ async function importSalesSources(sources, { client, actor, manageTransaction = 
                 OR (f.source_line_components IS NULL AND item.source_line_components IS NOT NULL))
           `, [JSON.stringify(lineageRows)]);
         }
+        await savePackingReferences(client, tables, source);
         unchanged += 1;
         continue;
       }
@@ -165,6 +182,7 @@ async function importSalesSources(sources, { client, actor, manageTransaction = 
           )
         `, [JSON.stringify(factRows)]);
       }
+      await savePackingReferences(client, tables, source);
       imported += 1;
     }
     if (manageTransaction) await client.query('COMMIT');
@@ -175,4 +193,4 @@ async function importSalesSources(sources, { client, actor, manageTransaction = 
   }
 }
 
-module.exports = { importSalesSources };
+module.exports = { importSalesSources, savePackingReferences };
