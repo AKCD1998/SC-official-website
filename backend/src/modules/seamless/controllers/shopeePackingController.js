@@ -59,20 +59,40 @@ function parseOrderNumber(value) {
   return number;
 }
 
-async function listPackingOrders(req, res) {
-  const search = String(req.query?.orderNumber || '').trim().toUpperCase();
-  const page = Number(req.query?.page || 1);
+function packingSearch(query) {
+  const search = String(query?.orderNumber || '').trim().toUpperCase();
+  const page = Number(query?.page || 1);
   if (!/^[A-Z0-9]{0,40}$/u.test(search) || !Number.isInteger(page) || page < 1 || page > 1000) {
     throw badRequest('ตัวกรองคิวแพ็กไม่ถูกต้อง');
   }
+  return { search, page, offset: (page - 1) * PAGE_SIZE };
+}
+
+async function listPackingOrders(req, res) {
+  const { search, page, offset } = packingSearch(req.query);
   const tables = getTables();
   const { rows } = await pool.query(
     latestQueue(tables, "AND f.order_number LIKE $2 || '%'") +
       ' SELECT * FROM queue ORDER BY checked_at IS NOT NULL, ordered_at, order_number LIMIT $3 OFFSET $4',
-    [shop, search, PAGE_SIZE + 1, (page - 1) * PAGE_SIZE],
+    [shop, search, PAGE_SIZE + 1, offset],
   );
   res.set('Cache-Control', 'no-store').json({ orders: rows.slice(0, PAGE_SIZE).map(publicOrder),
     page, hasMore: rows.length > PAGE_SIZE });
+}
+
+async function listPackingChecks(req, res) {
+  const { search, page, offset } = packingSearch(req.query);
+  const { shopeePackingChecks } = getTables();
+  const { rows } = await pool.query(`
+    SELECT order_number AS "orderNumber", kind, lines,
+           checked_at AS "checkedAt", checked_by AS "checkedBy"
+    FROM ${shopeePackingChecks}
+    WHERE shop_code=$1 AND order_number LIKE $2 || '%'
+    ORDER BY checked_at DESC, order_number, kind LIMIT $3 OFFSET $4
+  `, [shop, search, PAGE_SIZE + 1, offset]);
+  res.set('Cache-Control', 'no-store').json({
+    checks: rows.slice(0, PAGE_SIZE), page, hasMore: rows.length > PAGE_SIZE,
+  });
 }
 
 async function readOrder(client, tables, number) {
@@ -201,4 +221,6 @@ async function savePackingCheck(req, res) {
   }
 }
 
-module.exports = { listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences };
+module.exports = {
+  listPackingOrders, getPackingOrder, verifyPackingLabel, savePackingCheck, refreshPackingReferences, listPackingChecks,
+};
