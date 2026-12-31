@@ -5,12 +5,16 @@ const { selectCopyCohort } = require('./shopeeCopyBusinessDate');
 const { applyCopyLineEvidence } = require('./shopeeCopyLineEvidence');
 const { allocateCents, sellerAllocationPolicy, bundleAllocation, policyReference } = require('./shopeeCopyAllocation');
 const { resolveCopySellerVoucher } = require('./shopeeCopySellerVoucher');
-const { VERIFIED_COPY_MATCH_VERSION, resolveVerifiedCopyMatch, sourceIdentifierConflict } = require('./shopeeVerifiedCopyMatcher');
+const { VERIFIED_COPY_MATCH_VERSION, getVerifiedCopyMatcherDigest, resolveVerifiedCopyMatch, sourceIdentifierConflict } = require('./shopeeVerifiedCopyMatcher');
 const { datesInRange, summarizeConfirmedSales } = require('./shopeeConfirmedSalesService');
 const {copyIdentityKey,readCopyIdentityEvidence,resolveCopyIdentityEvidence,resolveSupplementalCopyIdentity,copyIdentityHold}=require('./shopeeCopyIdentityEvidence');
 const { resolveLiveCopyVariationProduct } = require('./shopeeCopyVariationMatcher');
 const { resolveReviewedCopyLine } = require('./shopeeReviewedCopyLines');
-const { buildCopyProductInsightsResolver, readCopyProductInsights } = require('./shopeeCopyProductInsights');
+const { PRODUCT_INSIGHTS_MATCH_VERSION, buildCopyProductInsightsResolver, readCopyProductInsights } = require('./shopeeCopyProductInsights');
+
+// A matcher version alone cannot detect a reviewed registry left in a checkout.
+// Reuse the existing evidence digest once per process, not once per order/day.
+const verifiedCopyMatcherDigest = getVerifiedCopyMatcherDigest();
 
 const masters = new Map(rules.masters.map(row => [row.companySku, row]));
 const UNIT_LABELS = { bar: 'ก้อน', blister: 'แผง', box: 'กล่อง', can: 'กระป๋อง', jar: 'กระปุก',
@@ -268,7 +272,7 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
       const previous = resolveReviewedCopyLine(shopCode, item, order, index)
         || context.copyVariationResolver?.(shopCode, item, order, index)
         || resolveCopyProduct(shopCode, item,copyIdentities.get(copyIdentityKey(shopCode,item)));
-      const product = resolveFromProductInsights(shopCode, item, order, previous) || previous;
+      const product = resolveFromProductInsights(shopCode, item, order, previous, index) || previous;
       if (product.matchingProvenance?.productInsights) productInsightsAssistedLineCount++;
       const bundle = product.components && bundleAllocation(allocationPolicies, shopCode, item, product.components,
         money.amounts[index], product.bundleApproval);
@@ -359,7 +363,8 @@ function buildAdaSmartCopyPlan(orders, confirmedSales, filters, businessDateCorr
     throw new Error('Copy-plan totals exceed supported precision.');
   }
   const ready = issues.length === 0 && financialComplete && targetCents === readyTotalCents;
-  return { ...filters, matchingAlgorithmVersion: VERIFIED_COPY_MATCH_VERSION,
+  return { ...filters, matchingAlgorithmVersion: VERIFIED_COPY_MATCH_VERSION, verifiedCopyMatcherDigest,
+    productInsightsMatchVersion: PRODUCT_INSIGHTS_MATCH_VERSION,
     productInsightsReadStatus: context.productInsights?.status || 'not_requested',
     productInsightsAssistedLineCount,
     copyIdentityVersion:`canonical-copy-identity-v1+${rules.supplementalCopyIdentityVersion || 'none'}`,

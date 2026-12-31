@@ -653,3 +653,264 @@ test.each([
         .toMatchObject({ matchingReview:{ status:'review' } });
     }
   });
+test.each([
+  ['179204051610', 'ไลท์ 1 กล่อง 10 ซอง', 'IC-005322', 'ซอง', 10, '2026-12-17'],
+  ['436848289273', 'สูตรเย็น Cool 4 แผ่น', 'IC-004165', 'ซอง', 1, '2026-12-17'],
+  ['436848289274', 'สูตรร้อน Warm 4 แผ่น', 'IC-004164', 'ซอง', 1, '2026-12-17'],
+  ['331765609612', 'กันแดด 50 มล.', 'IC-006035', 'หลอด', 1, '2026-12-17'],
+  ['308143126585', 'ซีมอล แดง 1 แผง', '630010104', 'แผง', 1, '2026-12-17'],
+  ['283157982569', 'สูตร 1 เขียว 12 หลอด', 'IC-003920', 'หลอด', 12, '2026-12-17'],
+  ['441634395238', 'OTC มินต์ 20×8', 'IC-002092', 'ซอง', 20, '2026-12-17'],
+  ['326849476428', 'ใหญ่ Glycinate', 'IC-006170', 'กระปุก', 1, '2026-12-17'],
+  ['441634395239', 'OTC มะนาว 20×8', 'IC-004509', 'ซอง', 20, '2026-12-17'],
+  ['356676062439', 'เหลือง,3 ซอง', 'IC-001849', 'ซอง', 3, '2026-12-17'],
+  ['356676062440', 'ขาว ชิววี่,3 ซอง', 'IC-002786', 'ซอง', 3, '2026-12-17'],
+  ['421848622310', 'สูตรร้อน Warm 10 ซอง', 'IC-004164', 'ซอง', 10, '2026-12-18'],
+  ['431618932445', 'ซอฟท์เมด 3x3 นิ้ว', 'IC-004390', 'ห่อ', 1, '2026-12-18'],
+  ['431618932447', 'ซอฟท์เมด 4x4 นิ้ว', 'IC-006119', 'ห่อ', 1, '2026-12-18'],
+  ['431618932446', 'ซอฟท์เมด 3x4 นิ้ว', 'IC-006118', 'ห่อ', 1, '2026-12-18'],
+  ['283157982570', 'ผสมพิมเสนฟ้า 12 หลอด', 'IC-006276', 'หลอด', 12, '2026-12-18'],
+  ['431618932444', 'ซอฟท์เมด 2x2 นิ้ว', 'IC-004443', 'ห่อ', 1, '2026-12-18'],
+  ['386349549384', 'ออริด้า กล่อง 10 ซอง', 'IC-004371', 'ซอง', 10, '2026-12-18'],
+  ['346860475387', 'คลีนเมด 2x2 นิ้ว', 'IC-006278', 'ห่อ', 1, '2026-12-18'],
+  ['278038308969', '1 กล่อง 10 ซอง', 'IC-001692', 'กล่อง', 1, '2026-12-18'],
+  ['308143126584', 'ซีมอล น้ำเงิน 1 แผง', 'IC-006284', 'แผง', 1, '2026-12-18'],
+])('SC 17–18 December option %s resolves a fresh order with the correct pack',
+  (variationId, variant, sku, unit, factor, date) => {
+    const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+    const contract = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === variationId);
+    const alias = contract.productReuse.approvedLabels?.find(row => row.variant === variant);
+    const { item, order } = fixture({ number: 'SYNTHETIC-DEC20-' + variationId });
+    Object.assign(order, { orderedAt: date + 'T03:00:00Z', paidAt: date + 'T03:05:00Z' });
+    Object.assign(item, { name: alias?.productName || contract.productName, variant, quantity: 7,
+      unitPrice: 123.45, copySourceIdentity: { sourceSku: sku } });
+    const resolve = buildReviewedCopyLineResolver(data);
+    expect(resolve(SC, item, order, 0)).toMatchObject({ sku, unit, factor });
+    const identity = { sourceSku: sku, listingId: contract.evidence.listingId, variationId };
+    expect(resolve(SC, { ...item, copySourceIdentity: identity }, order, 0)).toMatchObject({ sku, unit, factor });
+    expect(resolve(SC, { ...item, copySourceIdentity: { ...identity, sourceSku: 'WRONG' } }, order, 0))
+      .toMatchObject({ matchingReview: { status: 'review' } });
+    expect(resolve(SC, { ...item, copySourceIdentity: { ...identity, variationId: '999999999999' } }, order, 0))
+      .toMatchObject({ matchingReview: { status: 'review' } });
+    expect(resolve(SC, { ...item, variant: variant + ' x 99', copySourceIdentity: identity }, order, 0))
+      .toMatchObject({ matchingReview: { status: 'review' } });
+  });
+
+test('Counterpain Warm 4 plasters and 10 packets share a GTIN but preserve distinct quantities', () => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const single = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === '436848289274');
+  const carton = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === '421848622310');
+  expect(single.evidence.sellerGtin).toBe(carton.evidence.sellerGtin);
+  const { item, order } = fixture({ number: 'SYNTHETIC-DEC20-WARM' });
+  Object.assign(order, { orderedAt: '2026-12-18T03:00:00Z', paidAt: '2026-12-18T03:05:00Z' });
+  const resolve = buildReviewedCopyLineResolver(data);
+  const toItem = c => ({ ...item, name: c.productName, variant: c.variant,
+    sourceBarcode: c.evidence.sellerGtin, copySourceIdentity: { sourceSku: c.sourceSku, variationId: c.evidence.variationId } });
+  expect(resolve(SC, toItem(single), order, 0)).toMatchObject({ sku: 'IC-004164', factor: 1, unit: 'ซอง' });
+  expect(resolve(SC, toItem(carton), order, 0)).toMatchObject({ sku: 'IC-004164', factor: 10, unit: 'ซอง' });
+  expect(resolve(SC, { ...toItem(carton), copySourceIdentity: toItem(single).copySourceIdentity }, order, 0))
+    .toMatchObject({ matchingReview: { status: 'review' } });
+});
+
+
+test.each([
+  ['303164728956', 'กล่อง มินเนี่ยน', 'IC-004730', 'กล่อง', 1],
+  ['366862010619', 'ออริด้า กล่อง 50 ซอง', 'IC-005564', 'ซอง', 50],
+  ['331715743875', 'Blue Dot B-HA01', 'IC-001062', 'ชุด', 1],
+  ['263030676997', 'น้ำผึ้งมะนาว 10', 'IC-004647', 'ซอง', 1],
+  ['401764042389', '14 Fr กล่อง 10 เส้น', 'IC-004871', 'ชิ้น', 10],
+  ['391861021787', 'สูตร1 กระปุก 8 ซีซี', 'IC-005663', 'กระปุก', 1],
+  ['391861021788', 'พิมเสนน้ำ 8 ซีซี', 'IC-003582', 'ขวด', 1],
+  ['391861021789', 'เหลือง 5 กรัม', 'IC-003581', 'ขวด', 1],
+])('SC December 19 verified option %s is reusable without changing its pack',
+  (variationId, variant, sku, unit, factor) => {
+    const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+    const contract = data.reviewedCopySourceContracts.find(row => row.evidence?.variationId === variationId);
+    const { item, order } = fixture({ number: 'SYNTHETIC-DEC21-' + variationId });
+    Object.assign(order, { orderedAt:'2026-12-19T03:00:00Z', paidAt:'2026-12-19T03:05:00Z' });
+    Object.assign(item, { name:contract.productName, variant, quantity:7, unitPrice:123.45,
+      copySourceIdentity:{ sourceSku:sku } });
+    const resolve = buildReviewedCopyLineResolver(data);
+    const identity = { sourceSku:sku, listingId:contract.evidence.listingId, variationId };
+    expect(resolve(SC,item,order,0)).toMatchObject({ sku, unit, factor });
+    expect(resolve(SC,{...item,copySourceIdentity:identity},order,0)).toMatchObject({ sku, unit, factor });
+    expect(resolve(SC,{...item,copySourceIdentity:{...identity,sourceSku:'WRONG'}},order,0))
+      .toMatchObject({ matchingReview:{status:'review'} });
+    expect(resolve(SC,{...item,copySourceIdentity:{...identity,variationId:'999999999999'}},order,0))
+      .toMatchObject({ matchingReview:{status:'review'} });
+    expect(resolve(SC,{...item,variant:variant+' x 99',copySourceIdentity:identity},order,0))
+      .toMatchObject({ matchingReview:{status:'review'} });
+  });
+
+test('Honey-lemon expiry label is accepted only in its verified date interval', () => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract = data.reviewedCopySourceContracts.find(row=>row.evidence?.variationId==='263030676997');
+  const { item, order } = fixture({ number:'SYNTHETIC-DEC21-MYBACIN' });
+  Object.assign(order, { orderedAt:'2026-12-19T12:00:00Z', paidAt:'2026-12-19T12:05:00Z' });
+  const renamed = { ...item, name:contract.productName, variant:'น้ำผึ้ง exp.02/27',
+    copySourceIdentity:{sourceSku:'IC-004647',variationId:'263030676997'} };
+  const resolve = buildReviewedCopyLineResolver(data);
+  expect(resolve(SC,renamed,order,0)).toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,renamed,{...order,orderedAt:'2026-12-20T03:00:00Z',paidAt:'2026-12-20T03:05:00Z'},0))
+    .toMatchObject({sku:'IC-004647',factor:1,unit:'ซอง'});
+});
+
+test('Oreda orange box of ten and X-L box of fifty remain distinct POS products and quantities', () => {
+  const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const small = data.reviewedCopySourceContracts.find(row=>row.evidence?.variationId==='386349549384');
+  const large = data.reviewedCopySourceContracts.find(row=>row.evidence?.variationId==='366862010619');
+  const { item,order } = fixture({number:'SYNTHETIC-DEC21-OREDA'});
+  Object.assign(order,{orderedAt:'2026-12-19T03:00:00Z',paidAt:'2026-12-19T03:05:00Z'});
+  const resolve = buildReviewedCopyLineResolver(data);
+  const toItem = c=>({...item,name:c.productName,variant:c.variant,
+    copySourceIdentity:{sourceSku:c.sourceSku,variationId:c.evidence.variationId}});
+  expect(resolve(SC,toItem(small),order,0)).toMatchObject({sku:'IC-004371',factor:10,unit:'ซอง'});
+  expect(resolve(SC,toItem(large),order,0)).toMatchObject({sku:'IC-005564',factor:50,unit:'ซอง'});
+  expect(resolve(SC,{...toItem(large),copySourceIdentity:toItem(small).copySourceIdentity},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+});
+
+
+test.each([
+  ['391861021785', 'สูตร1 หลอด 3 มล.', 'IC-003920', 'หลอด', 1, '2026-12-20'],
+  ['391861021786', 'ผสมพิมเสน 3 มล.', 'IC-006276', 'หลอด', 1, '2026-12-20'],
+  ['326849476427', 'เล็ก Magnesium', 'IC-005340', 'กระปุก', 1, '2026-12-20'],
+  ['441634395240', 'OTC ส้ม 20×8', 'IC-004646', 'ซอง', 20, '2026-12-20'],
+  ['346860475387', 'เมดคลีน 2x2 นิ้ว', 'IC-006278', 'ห่อ', 1, '2026-12-20'],
+  ['351684848743', 'ครรภ์ ปากกา', 'IC-000339', 'กล่อง', 1, '2026-12-21'],
+  ['366690524617', 'FastClix 24 เข็ม', 'IC-000411', 'กล่อง', 1, '2026-12-21'],
+])('SC December 20–21 option %s preserves its evidenced POS quantity',
+  (variationId, variant, sku, unit, factor, date) => {
+    const data = require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+    const contract = data.reviewedCopySourceContracts.find(row=>row.contractId==='sc-copy-review-20261222-'+variationId);
+    const {item, order}=fixture({number:'SYNTHETIC-DEC22-'+variationId});
+    Object.assign(order,{orderedAt:date+'T03:00:00Z',paidAt:date+'T03:05:00Z'});
+    Object.assign(item,{name:contract.productName,variant,quantity:9,unitPrice:76.54,copySourceIdentity:{sourceSku:sku}});
+    const resolve=buildReviewedCopyLineResolver(data);
+    const identity={sourceSku:sku,listingId:contract.evidence.listingId,variationId};
+    expect(resolve(SC,item,order,0)).toMatchObject({sku,unit,factor});
+    expect(resolve(SC,{...item,copySourceIdentity:identity},order,0)).toMatchObject({sku,unit,factor});
+    expect(resolve(SC,{...item,copySourceIdentity:{...identity,sourceSku:'WRONG'}},order,0))
+      .toMatchObject({matchingReview:{status:'review'}});
+    expect(resolve(SC,{...item,copySourceIdentity:{...identity,variationId:'999999999999'}},order,0))
+      .toMatchObject({matchingReview:{status:'review'}});
+    expect(resolve(SC,{...item,variant:variant+' x 99',copySourceIdentity:identity},order,0))
+      .toMatchObject({matchingReview:{status:'review'}});
+  });
+
+test('MedKlean 2x2 label versions preserve the reviewed pack without overlapping approval windows',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const versions=data.reviewedCopySourceContracts.filter(r=>r.evidence?.variationId==='346860475387');
+  expect(versions).toHaveLength(2);
+  const [old,current]=versions;
+  expect(old.productReuse.validThrough).toBe('2026-12-18');
+  expect(current.productReuse.validFrom).toBe('2026-12-19');
+  const {item,order}=fixture({number:'SYNTHETIC-DEC22-MEDKLEAN'});
+  const resolve=buildReviewedCopyLineResolver(data);
+  const makeItem=c=>({...item,name:c.productName,variant:c.variant,
+    copySourceIdentity:{sourceSku:c.sourceSku,variationId:c.evidence.variationId}});
+  const makeOrder=date=>({...order,orderedAt:date+'T03:00:00Z',paidAt:date+'T03:05:00Z'});
+  expect(resolve(SC,makeItem(old),makeOrder('2026-12-18'),0)).toMatchObject({sku:'IC-006278',unit:'ห่อ',factor:1});
+  expect(resolve(SC,makeItem(current),makeOrder('2026-12-20'),0)).toMatchObject({sku:'IC-006278',unit:'ห่อ',factor:1});
+  expect(resolve(SC,makeItem(old),makeOrder('2026-12-20'),0)).toMatchObject({matchingReview:{status:'review'}});
+});
+
+
+test('MedKlean 3x3 normalizes the catalog whitespace while preserving its distinct 100-piece 004 unit',()=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract=data.reviewedCopySourceContracts.find(r=>r.evidence?.variationId==='346860475384');
+  const {item,order}=fixture({number:'SYNTHETIC-DEC23-MEDKLEAN'});
+  Object.assign(order,{orderedAt:'2026-12-20T03:00:00Z',paidAt:'2026-12-20T03:05:00Z'});
+  Object.assign(item,{name:contract.productName,variant:'เมดคลีน 3x3 นิ้ว',quantity:9,unitPrice:76.54,
+    copySourceIdentity:{sourceSku:'IC-006279'}});
+  const resolve=buildReviewedCopyLineResolver(data);
+  const identity={sourceSku:'IC-006279',listingId:'54773304541',variationId:'346860475384'};
+  expect(resolve(SC,item,order,0)).toMatchObject({sku:'IC-006279',unit:'ห่อ',factor:1});
+  expect(resolve(SC,{...item,variant:'เมดคลีน  3x3 นิ้ว',copySourceIdentity:identity},order,0))
+    .toMatchObject({sku:'IC-006279',unit:'ห่อ',factor:1});
+  for(const conflict of [
+    {...item,copySourceIdentity:{...identity,sourceSku:'IC-006278'}},
+    {...item,copySourceIdentity:{...identity,variationId:'346860475387'}},
+    {...item,variant:'เมดคลีน 3x3 นิ้ว 2 ห่อ',copySourceIdentity:identity},
+  ]) expect(resolve(SC,conflict,order,0)).toMatchObject({matchingReview:{status:'review'}});
+});
+
+
+test.each([
+  ['391861021785','สูตร1 หลอด 3 มล.','IC-003920','หลอด'],
+  ['391861021786','ผสมพิมเสน 3 มล.','IC-006276','หลอด'],
+  ['391861021787','สูตร1 กระปุก 8 ซีซี','IC-005663','กระปุก'],
+  ['391861021788','พิมเสนน้ำ 8 ซีซี','IC-003582','ขวด'],
+  ['391861021789','เหลือง 5 กรัม','IC-003581','ขวด'],
+])('Hong Thai parent-title rename keeps prior SKU and pack for option %s',
+ (variationId,variant,sku,unit)=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract=data.reviewedCopySourceContracts.find(r=>r.evidence?.variationId===variationId);
+  const alias=contract.productReuse.approvedLabels.find(r=>r.productName.endsWith(' รุ่นหัวพลอย'));
+  const {item,order}=fixture({number:'SYNTHETIC-DEC24-'+variationId});
+  Object.assign(order,{orderedAt:'2026-12-22T03:00:00Z',paidAt:'2026-12-22T03:05:00Z'});
+  Object.assign(item,{name:alias.productName,variant,quantity:11,unitPrice:47.25,
+   copySourceIdentity:{sourceSku:sku,listingId:'47723314657',variationId}});
+  const resolve=buildReviewedCopyLineResolver(data);
+  expect(resolve(SC,item,order,0)).toMatchObject({sku,unit,factor:1});
+  expect(resolve(SC,{...item,copySourceIdentity:{sourceSku:sku}},order,0)).toMatchObject({sku,unit,factor:1});
+  const before={...order,orderedAt:'2026-12-20T03:00:00Z',paidAt:'2026-12-20T03:05:00Z'};
+  expect(resolve(SC,item,before,0)).toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,name:contract.productName},before,0)).toMatchObject({sku,unit,factor:1});
+  expect(resolve(SC,{...item,copySourceIdentity:{...item.copySourceIdentity,sourceSku:'IC-999999'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,copySourceIdentity:{...item.copySourceIdentity,variationId:'436870160080'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,variant:variant+' x 12'},order,0)).toMatchObject({matchingReview:{status:'review'}});
+});
+
+
+test.each([
+  ['263030676994','ส้ม 10 เม็ด','630010042','ซอง',1],
+  ['346860475386','เมดคลีน  4x4 นิ้ว','IC-006281','ห่อ',1],
+  ['446796005100','B5+ 100 มล.','IC-005608','หลอด',1],
+  ['346781396095','มะขามป้อม 24ซอง','IC-006157','ซอง',24],
+])('SC December 23 verified option %s retains its exact pack on later orders',
+ (variationId,variant,sku,unit,factor)=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract=data.reviewedCopySourceContracts.find(r=>r.evidence?.variationId===variationId);
+  const {item,order}=fixture({number:'SYNTHETIC-DEC25-'+variationId});
+  Object.assign(order,{orderedAt:'2026-12-24T03:00:00Z',paidAt:'2026-12-24T03:05:00Z'});
+  Object.assign(item,{name:contract.productName,variant,quantity:8,unitPrice:83.51,copySourceIdentity:{sourceSku:sku}});
+  const resolve=buildReviewedCopyLineResolver(data);
+  const identity={sourceSku:sku,listingId:contract.evidence.listingId,variationId};
+  expect(resolve(SC,item,order,0)).toMatchObject({sku,unit,factor});
+  expect(resolve(SC,{...item,copySourceIdentity:identity},order,0)).toMatchObject({sku,unit,factor});
+  expect(resolve(SC,{...item,copySourceIdentity:{...identity,sourceSku:'IC-999999'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,copySourceIdentity:{...identity,variationId:'999999999999'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,variant:variant+' x 99',copySourceIdentity:identity},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+});
+
+
+test.each([
+  ['263030676991','เชอร์รี่ 10 เม็ด','IC-005365','ซอง'],
+  ['401875185390','ยาอมมะขามป้อม','IC-006158','ซอง'],
+  ['401875185391','ลูกอมน้ำผึ้งมะนาว','IC-005666','ซอง'],
+  ['431071039897','800 กรัม 1 กระป๋อง','IC-005014','กระป๋อง'],
+  ['426871248105','กลิ่นมินต์ (เขียว)','IC-000164','กล่อง'],
+])('SC December 24 option %s resolves exactly one POS retail unit on a new order',
+ (variationId,variant,sku,unit)=>{
+  const data=require('../src/modules/seamless/data/shopeeAdaSmartCopyRules.v1.json');
+  const contract=data.reviewedCopySourceContracts.find(r=>r.evidence?.variationId===variationId);
+  const {item,order}=fixture({number:'SYNTHETIC-DEC26-'+variationId});
+  Object.assign(order,{orderedAt:'2026-12-25T03:00:00Z',paidAt:'2026-12-25T03:05:00Z'});
+  Object.assign(item,{name:contract.productName,variant,quantity:12,unitPrice:61.32,copySourceIdentity:{sourceSku:sku}});
+  const resolve=buildReviewedCopyLineResolver(data);
+  const identity={sourceSku:sku,listingId:contract.evidence.listingId,variationId};
+  expect(resolve(SC,item,order,0)).toMatchObject({sku,unit,factor:1});
+  expect(resolve(SC,{...item,copySourceIdentity:identity},order,0)).toMatchObject({sku,unit,factor:1});
+  expect(resolve(SC,{...item,copySourceIdentity:{...identity,sourceSku:'IC-999999'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,copySourceIdentity:{...identity,variationId:'999999999999'}},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+  expect(resolve(SC,{...item,variant:variant+' x 99',copySourceIdentity:identity},order,0))
+    .toMatchObject({matchingReview:{status:'review'}});
+});
