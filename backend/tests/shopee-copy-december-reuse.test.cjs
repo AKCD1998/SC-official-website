@@ -19,6 +19,8 @@ const options = [
   ['431071039897', 'IC-005014', 'กระป๋อง', 1],
   ['431071039898', 'IC-005014', 'กระป๋อง', 2],
   ['431071039899', 'IC-005014', 'กระป๋อง', 3],
+  ['371847914670', 'IC-005141', 'กล่อง', 1],
+  ['441871408948', 'IC-006211', 'ขวด', 1],
 ];
 const denied = { reason:'unresolved', matchingReview:{ reasonCode:'automatic_family_not_supported' } };
 
@@ -58,6 +60,83 @@ test.each(options)('new order and promotional title for %s preserve only the ver
       sourceRow:5,catalog:{gtin:offer.catalog.gtin,sourceRow:22} } } });
   expect(JSON.stringify(order)).toBe(original);
   expect(plan([offer]).rows).toEqual(p.rows);
+});
+
+describe.each([
+  ['371847914670', 'IC-005141', '8859243307689', '003', 'กล่อง', '2026-12-17', 'seller_pack_confirmed'],
+  ['441871408948', 'IC-006211', '8850138021734', '004', 'ขวด', '2026-12-27', 'seller_identity_for_accounting_only'],
+])('SC accounting decision for %s', (id, sku, gtin, unitCode, unit, validFrom, ownerDecision) => {
+  function exact() {
+    const f = fixture(id);
+    f.item.name = f.offer.title;
+    return f;
+  }
+
+  test('a new order uses one POS retail unit, not the number of pieces in the container', () => {
+    const f = exact();
+    expect(f.c.evidence).toMatchObject({ requireDailyOptionProof:true, sellerGtin:gtin, ownerDecision,
+      ownerDecisionSha256:expect.stringMatching(/^[a-f0-9]{64}$/), posBaseUnitCode:unitCode });
+    expect(f.c.productReuse.validFrom).toBe(validFrom);
+    const p = f.plan([f.offer]);
+    expect(p).toMatchObject({status:'ready', totalQuantity:7, totalCents:78645, varianceCents:0, issues:[]});
+    expect(p.rows).toHaveLength(1);
+    expect(p.rows[0]).toMatchObject({ sku, unit, quantity:7, amountCents:78645 });
+    expect(p.rows[0].sources[0].matchingProvenance).toMatchObject({
+      variationId:id, productInsights:{ reportDate, catalog:{gtin} } });
+    expect(f.plan([f.offer]).columns).toEqual(p.columns);
+  });
+
+  test.each([
+    ['no report', () => []],
+    ['duplicate', o => [o, {...o, sourceRow:42}]],
+    ['same variation with a conflicting pack', o => [o, {...o,sourceRow:44,variationName:o.variationName+' × 2'}]],
+    ['missing barcode', o => [{...o,catalog:{...o.catalog, gtin:null}}]],
+    ['another barcode', o => [{...o,catalog:{...o.catalog, gtin:'8850138021543'}}]],
+    ['another listing', o => [{...o, listingId:'999999'}]],
+    ['another option', o => [{...o, variationId:'441871408949'}]],
+    ['another SKU', o => [{...o,sellerSku:'IC-006210'}]],
+    ['old capture', o => [{...o,catalog:{...o.catalog,captureDate:o.reportDate}}]],
+    ['missing catalog', o => [{...o,catalog:null}]],
+    ['changed pack', o => [{...o,catalog:{...o.catalog,variationName:o.variationName+' แพ็ก 2'}}]],
+    ['another shop', o => [{...o,shopCode:'dr-morepen'}]],
+  ])('exact order title and SKU remain blocked with %s', (_reason, change) => {
+    const f = exact();
+    const p = f.plan(change(f.offer));
+    expect(p.status).toBe('review_required');
+    expect(p.rows).toHaveLength(0);
+    expect(p.columns).toBeFalsy();
+  });
+
+  test('even a native option ID needs consistent daily evidence for a renamed order', () => {
+    const f = fixture(id);
+    Object.assign(f.item.copySourceIdentity, {listingId:f.offer.listingId, variationId:id});
+    expect(f.plan([f.offer]).rows[0]).toMatchObject({sku,unit,quantity:7});
+    const conflict = {...f.offer,sourceRow:43,variationName:f.offer.variationName+' 2 กล่อง'};
+    expect(f.plan([f.offer,conflict]).columns).toBeFalsy();
+    expect(f.plan([]).columns).toBeFalsy();
+    const label = f.item.name;
+    f.item.name = label + ' 2 กล่อง';
+    expect(f.plan([f.offer]).columns).toBeFalsy();
+    f.item.name = label;
+    f.item.copySourceIdentity.sourceSku = 'IC-006210';
+    expect(f.plan([f.offer]).columns).toBeFalsy();
+  });
+
+  test('a conflicting pack cannot be ignored on the promotional label fallback', () => {
+    const f = fixture(id);
+    const conflict = {...f.offer,sourceRow:46,variationName:f.offer.variationName+' × 2'};
+    expect(f.plan([conflict,f.offer]).columns).toBeFalsy();
+    expect(f.plan([f.offer,{...conflict,shopCode:'dr-morepen'}]).status).toBe('ready');
+  });
+});
+
+test('the Plus option retains its own box and does not inherit the standard bottle decision', () => {
+  const f = fixture('441871408949');
+  f.item.name = f.offer.title;
+  expect(f.plan([f.offer]).rows[0]).toMatchObject({sku:'IC-006210',unit:'กล่อง',quantity:7});
+  const plain = fixture('441871408948');
+  plain.item.name = plain.offer.title;
+  expect(plain.plan([f.offer]).columns).toBeFalsy();
 });
 
 test('same Entrasol SKU and GTIN do not authorize a different option or pack', () => {
