@@ -29452,6 +29452,184 @@
         },
         "approvalDigest": "916bf46d86ee809363ff0ad3595cdee09b91d467e4d9e2a55416ae5d5b96f270"
       }
+    },
+    {
+      "contractId": "sc-copy-review-20261231-371847914670",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "เอส โอ เอส พลัส น้ำเกลือแบบหลอด 0.9% ขนาด 5 มล. ต่อหลอด SOS Plus Normal Saline Solution",
+      "variant": "น้ำเกลือแบบหลอด",
+      "sourceSku": "IC-005141",
+      "components": [
+        {
+          "companySku": "IC-005141",
+          "quantityPerSale": 1,
+          "unit": "กล่อง",
+          "productName": "สามัญ เอสโอเอสพลัส น้ำเกลือแบบหลอด 5 มล 10 หลอด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8859243307689"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "2367c5f7cfd84070230d39410781b99a975d4d83c39f4dcc572a3d04d29e02ad",
+        "reviewSourceSha256": "9836fad112d536024af36cec4a51c75f9f004b1f4cdcb4f0941a954605ae94e0",
+        "reviewedAt": "2026-12-31T18:51:00+07:00",
+        "listingId": "46873210900",
+        "variationId": "371847914670",
+        "sellerGtin": "8859243307689",
+        "sellerSourceSha256": "d1ab9b916b91a2e35223179bc03c09e5eb2e2b9c83f858628d311ae3b35bacb5",
+        "sellerSourceRow": 620,
+        "sellerCaptureDate": "2026-12-15",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261215135458.xlsx",
+        "productInsightsSourceSha256": "743e8aab43c360e759cc08509e299fb0fb9c026d82f7156c8585e3da5b68f191",
+        "productInsightsSourceRow": 230,
+        "posBaseUnitCode": "003",
+        "sellerUnitsPerOption": 1,
+        "packBasis": "Owner confirmed one full 10-tube POS box per sale of the 5 ml SOS Plus variation, despite the 5-tube image. One box is one unit. Recheck listing, variation, SKU and GTIN in the dated report and catalog.",
+        "ownerDecision": "seller_pack_confirmed",
+        "ownerDecisionSha256": "e41c6fc00e58e6a909807544e6773da2bebd7e6abf99f200c2db9d3b326cbcd6",
+        "requireDailyOptionProof": true
+      },
+      "bindings": [
+        {
+          "fingerprint": "27b930e9918761b3ef14b8247db190546869ceb76e6b531f9379251dab261e54",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 129
+        },
+        {
+          "fingerprint": "8200fd87fb8b1b5e8ebf8b8731aab36a837111511affc9a2b0f8b9c4b9a6a3fd",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 137
+        },
+        {
+          "fingerprint": "1d453c701951a0f16642d47eb5ac525099322d24e2985b85c7c0743677b76ea4",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 176
+        },
+        {
+          "fingerprint": "bf7dbf0dbede9e8d7fa8dd0ac5c924d18b92e9194b6f2b78492fd4fdbd86991d",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 292
+        },
+        {
+          "fingerprint": "fc7e5803c6aa21a323475fc74648bc3213752c042298d6bb704c413e0ff26b2e",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 1975
+        },
+        {
+          "fingerprint": "e8bd0f82963130ad4d5c75d30f4448cc7649e17dae795127f1f0db917ad629ce",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 2095
+        },
+        {
+          "fingerprint": "970242e90a295a124605f585578fc762e7b945a5e4fc797efdb30bceb83603df",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 1803
+        },
+        {
+          "fingerprint": "7c3b6a378fa09f9bd760491ddb3350b17003cffbfc7abadc4e70c8a03312afa2",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 3063
+        },
+        {
+          "fingerprint": "2a45e454e62051e9d20406e5066c283ba0147e0e286a4de9cf3f49172ca85557",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 5494
+        },
+        {
+          "fingerprint": "fd789e963e7f2c35b702463fb315b961367a63aea8e0f99862ea8d789b707e3d",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 5488
+        },
+        {
+          "fingerprint": "fdc53916f9021d1b79a0634aff1bbf83ecaeb0ddc32311d7c730e991f5ac0672",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 6128
+        },
+        {
+          "fingerprint": "3e6d169b2d512bb2d430c8de3b5f1ee43568ecb70c06d45ebc1f68b86cdf0e03",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 6244
+        },
+        {
+          "fingerprint": "437d98593fec12c9a48b88952b5dd4766c5322d918498627b0911a72732c7765",
+          "sourceSha256": "057e08a7322927ead18b3c8614adbc17607fc987f7b39804f39a6913e96c3113",
+          "sourceRow": 237
+        },
+        {
+          "fingerprint": "8f55d717c5cf6dbdd8b1b9ef41774a661a9d2744df43714469df38b6943d144b",
+          "sourceSha256": "057e08a7322927ead18b3c8614adbc17607fc987f7b39804f39a6913e96c3113",
+          "sourceRow": 879
+        },
+        {
+          "fingerprint": "fe05e21d6aad485a3719e0bf0f8cbfc19d8e4c8ec1f1b72816c2cfb51f45d85f",
+          "sourceSha256": "057e08a7322927ead18b3c8614adbc17607fc987f7b39804f39a6913e96c3113",
+          "sourceRow": 1008
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-17",
+        "sourceIdentity": {
+          "sourceSku": "IC-005141"
+        },
+        "approvalDigest": "9084bc766f58340771cf018becd5e2698d3aa9c5de58f6d4ea991ff88645674a"
+      }
+    },
+    {
+      "contractId": "sc-copy-review-20261231-441871408948",
+      "scope": "accounting_copy_only",
+      "shopCode": "sc-drug-store",
+      "productName": "ขาวละออ เคอร์มิน 500 และ 500 พลัส ขมิ้นชันชนิดแคปซูล 100 แคปซูล Khaolaor Curmin 500 Plus",
+      "variant": "เคอร์มิน 500",
+      "sourceSku": "IC-006211",
+      "components": [
+        {
+          "companySku": "IC-006211",
+          "quantityPerSale": 1,
+          "unit": "ขวด",
+          "productName": "สามัญ ขาวละออ ขมิ้นชันชนิดเม็ด 600 มก 100 เม็ด",
+          "smallFactor": 1,
+          "active": true,
+          "baseUnitBarcode": "8850138021734"
+        }
+      ],
+      "evidence": {
+        "masterSourceSha256": "2367c5f7cfd84070230d39410781b99a975d4d83c39f4dcc572a3d04d29e02ad",
+        "reviewSourceSha256": "9836fad112d536024af36cec4a51c75f9f004b1f4cdcb4f0941a954605ae94e0",
+        "reviewedAt": "2026-12-31T18:51:00+07:00",
+        "listingId": "47673488907",
+        "variationId": "441871408948",
+        "sellerGtin": "8850138021734",
+        "sellerSourceSha256": "74f00f47bffa8223e4c3350a2c43b3eb6f32e04e6bf722f588e9ef8b5a29a8e9",
+        "sellerSourceRow": 617,
+        "sellerCaptureDate": "2026-12-23",
+        "sellerSourceFilename": "mass_update_sales_info_1763530749_20261223110227.xlsx",
+        "productInsightsSourceSha256": "f47ad45534474c96e97b10edad66b58f4097038c2cc1583c8482a9e73da20196",
+        "productInsightsSourceRow": 113,
+        "posBaseUnitCode": "004",
+        "sellerUnitsPerOption": 1,
+        "packBasis": "Owner directed accounting to follow the standard variation's seller SKU and GTIN. They identify one POS bottle. Listing says capsules and POS says tablets. Physical contents unverified. Exclude Plus. This decision authorizes accounting only, never product substitution.",
+        "ownerDecision": "seller_identity_for_accounting_only",
+        "ownerDecisionSha256": "36a70bea6fc88060d9ef3a992d6c6e75f1dd997f6b5d593e1023a85328b7ddbd",
+        "requireDailyOptionProof": true
+      },
+      "bindings": [
+        {
+          "fingerprint": "60049b465184f3dbc03debaf007c84915e1e744b3685b49504e91ac2a3d1c340",
+          "sourceSha256": "b550e0c7b9c600ba8cc61dfad72cce4f82f4b3656989913e12da3790466ab382",
+          "sourceRow": 5771
+        }
+      ],
+      "productReuse": {
+        "status": "verified",
+        "validFrom": "2026-12-27",
+        "sourceIdentity": {
+          "sourceSku": "IC-006211"
+        },
+        "approvalDigest": "7d6fed893734cb904ea709cd336dbd2929c0a4e3b2131fbe469ed108edc01b2c"
+      }
     }
   ]
 }

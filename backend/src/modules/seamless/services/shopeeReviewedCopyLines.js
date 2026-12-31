@@ -230,7 +230,13 @@ function buildReviewedCopyLineResolver(data = registry) {
       // new label can indicate repackaging under an otherwise unchanged ID.
       if (key !== approvedKey && !approvedRename && (bundle || !(identified.length && formattingKey(c.productName) === formattingKey(item.name)
         && formattingKey(c.variant) === formattingKey(item.variant)))) {
-        return review('ชื่อตัวเลือกหรือสินค้าเปลี่ยน ต้องยืนยันว่าแพ็กเดิมยังใช้ได้');
+        const hold = review('ชื่อตัวเลือกหรือสินค้าเปลี่ยน ต้องยืนยันว่าแพ็กเดิมยังใช้ได้');
+        // Keep this a hold. Only the daily report resolver can corroborate
+        // a cosmetic rename for an option with an explicit daily-proof rule.
+        if (identified.length && !bundle && c.evidence?.requireDailyOptionProof) {
+          hold.matchingReview.dailyContractId = c.contractId;
+        }
+        return hold;
       }
       const binding = c.bindings.find(b => hash(b.fingerprint) && hash(b.sourceSha256)
         && Number.isSafeInteger(b.sourceRow) && b.sourceRow >= 2);
