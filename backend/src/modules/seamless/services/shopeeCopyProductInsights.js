@@ -4,7 +4,7 @@ const { formattingKey } = require('./shopeeVerifiedCopyMatcher');
 const { copyIdentityHold, resolveSupplementalCopyIdentity } = require('./shopeeCopyIdentityEvidence');
 const { resolveReviewedCopyLine } = require('./shopeeReviewedCopyLines');
 
-const VERSION = 'daily-product-insights-copy-v4';
+const VERSION = 'daily-product-insights-copy-v5';
 const identity = (shop, listing, variation) => JSON.stringify([shop, listing, variation]);
 const label = value => String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
 const optionId = value => typeof value === 'string' && /^\d{1,40}$/u.test(value);
@@ -85,6 +85,8 @@ function reviewedOffer(contracts, offer, item, order, index) {
   const [c] = active;
   const e = c.evidence;
   const [part] = c.components || [];
+  if (e.requireDailyOptionProof && (!validSha.test(e.ownerDecisionSha256 || '')
+    || !e.ownerDecision || part?.baseUnitBarcode !== e.sellerGtin)) return null;
   if (c.components?.length !== 1 || c.productReuse.bundleAllocation
     || !part || c.sourceSku !== source.sourceSku || e.sellerGtin !== catalog.gtin
     || !agreesWithCatalog(offer, e.sellerGtin)
@@ -108,11 +110,16 @@ function reviewedOffer(contracts, offer, item, order, index) {
 }
 
 function buildCopyProductInsightsResolver(rows, masters) {
-  if (!rows.length) return () => null;
   const byOffer = new Map();
   const reviewed = new Map();
+  const required = new Set();
+  const dailyOptions = new Set();
   for (const c of rules.reviewedCopySourceContracts || []) {
     const e = c.evidence;
+    if (e?.requireDailyOptionProof) {
+      required.add(c.contractId);
+      dailyOptions.add(e.variationId);
+    }
     if (c.shopCode === 'sc-drug-store' && c.scope === 'accounting_copy_only'
       && c.productReuse && optionId(e?.listingId) && optionId(e.variationId)) {
       append(reviewed, identity(c.shopCode, e.listingId, e.variationId), c);
@@ -125,15 +132,38 @@ function buildCopyProductInsightsResolver(rows, masters) {
     append(byOffer, identity(rule.shopCode, offer.listingId, offer.variationId), rule);
   }
   const byReportLabel = new Map();
+  const seen = new Set(), repeated = new Set();
+  const dailyKey = row => JSON.stringify([row.shopCode, row.reportDate, row.variationId]);
   for (const row of rows) {
+    // A relabeled duplicate can live under a different reportKey. Two packs
+    // for one option on the same day invalidate both labels for these rules.
+    if (dailyOptions.has(row.variationId)) {
+      const key = dailyKey(row);
+      if (seen.has(key)) repeated.add(key);
+      seen.add(key);
+    }
     if (!supportedShops.has(row.shopCode) || !isNextDayReport(row) || !validSha.test(row.sourceSha256 || '')
       || !optionId(row.listingId) || !optionId(row.variationId) || !label(row.variationName)
       || !Number.isSafeInteger(row.sourceRow) || row.sourceRow < 2) continue;
     append(byReportLabel, reportKey(row.shopCode, row.reportDate, row.title, row.variationName), row);
   }
-  if (!byReportLabel.size) return () => null;
-
   return function resolve(shopCode, item, order, previous, index) {
+    // Some labels contradict the POS pack or formulation. Even a previously
+    // reviewed order needs a unique, dated offer and GTIN for these decisions.
+    const contractId = previous?.matchingProvenance?.contractId ?? previous?.matchingReview?.dailyContractId;
+    if (required.has(contractId)) {
+      const day = localDate(order.orderedAt);
+      const matches = byReportLabel.get(reportKey(shopCode, day, item.name, item.variant)) || [];
+      if (matches.length === 1) {
+        const [offer] = matches;
+        const key = identity(shopCode, offer.listingId, offer.variationId);
+        const checked = !repeated.has(dailyKey(offer)) && !byOffer.has(key)
+          && reviewedOffer(reviewed.get(key) || [], offer, item, order, index);
+        if (checked?.matchingProvenance?.contractId === contractId) return withReportProof(checked, offer);
+      }
+      return { reason:'ต้องตรวจรหัสตัวเลือก SKU และ GTIN กับรายงานสินค้าของวันสั่งซื้ออีกครั้ง',
+        matchingReview:{ status:'review', reasonCode:'reviewed_option_daily_evidence_conflict', candidates:[] } };
+    }
     if (!previous?.reason || previous.components || item.copySourceIdentity?.invalid
       || !signalCodes.has(previous.matchingReview?.reasonCode)) return null;
     const day = localDate(order.orderedAt);
@@ -148,6 +178,7 @@ function buildCopyProductInsightsResolver(rows, masters) {
     const offerKey = identity(shopCode, offer.listingId, offer.variationId);
     const existing = byOffer.get(offerKey) || [];
     if (!existing.length && reviewed.has(offerKey)) {
+      if (repeated.has(dailyKey(offer))) return null;
       const product = reviewedOffer(reviewed.get(offerKey), offer, item, order, index);
       return product && withReportProof(product, offer);
     }
