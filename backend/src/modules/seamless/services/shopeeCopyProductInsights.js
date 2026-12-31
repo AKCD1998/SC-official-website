@@ -2,8 +2,9 @@ const rules = require('../data/shopeeAdaSmartCopyRules.v1.json');
 const { localDate, validDate } = require('./shopeeCopyBusinessDate');
 const { formattingKey } = require('./shopeeVerifiedCopyMatcher');
 const { copyIdentityHold, resolveSupplementalCopyIdentity } = require('./shopeeCopyIdentityEvidence');
+const { resolveReviewedCopyLine } = require('./shopeeReviewedCopyLines');
 
-const VERSION = 'daily-product-insights-copy-v3';
+const VERSION = 'daily-product-insights-copy-v4';
 const identity = (shop, listing, variation) => JSON.stringify([shop, listing, variation]);
 const label = value => String(value ?? '').normalize('NFC').replace(/\s+/gu, ' ').trim();
 const optionId = value => typeof value === 'string' && /^\d{1,40}$/u.test(value);
@@ -63,9 +64,60 @@ function append(index, key, value) {
   index.set(key, entries);
 }
 
+// The order workbook often omits native option IDs. Reuse an existing, signed-off
+// pack only if a single daily option AND its next-day catalog capture identify it.
+// Never derive a quantity from a shared barcode or from a product name.
+function reviewedOffer(contracts, offer, item, order, index) {
+  const source = item.copySourceIdentity;
+  const catalog = offer.catalog;
+  if (order.shopCode !== 'sc-drug-store' || !Number.isSafeInteger(index) || index < 0
+    || !source?.sourceSku || source.sourceSku !== offer.sellerSku
+    || !catalog || catalog.captureDate !== localDate(offer.observedAt)
+    || !validSha.test(catalog.captureSha256 || '') || !validSha.test(catalog.sourceSha256 || '')
+    || !Number.isSafeInteger(catalog.sourceRow) || catalog.sourceRow < 2
+    || !/^\d{8,14}$/u.test(catalog.gtin || '')
+    || copyIdentityHold(offer.shopCode, item)
+    || copyIdentityHold(offer.shopCode, { name:offer.title, variant:offer.variationName })) return null;
+
+  const active = contracts.filter(c => c.productReuse?.validFrom <= offer.reportDate
+    && (c.productReuse.validThrough == null || offer.reportDate <= c.productReuse.validThrough));
+  if (active.length !== 1) return null;
+  const [c] = active;
+  const e = c.evidence;
+  const [part] = c.components || [];
+  if (c.components?.length !== 1 || c.productReuse.bundleAllocation
+    || !part || c.sourceSku !== source.sourceSku || e.sellerGtin !== catalog.gtin
+    || !agreesWithCatalog(offer, e.sellerGtin)
+    || !/^\d{3}$/u.test(e.posBaseUnitCode || '')
+    || (e.posOptionPackFactor ?? e.sellerUnitsPerOption) !== part.quantityPerSale
+    || (e.sellerUnitsPerOption != null && e.sellerUnitsPerOption !== part.quantityPerSale)) return null;
+  const aliases = Array.isArray(c.productReuse.approvedLabels) ? c.productReuse.approvedLabels : [];
+  const labels = [c, ...aliases].filter(entry => entry && labelMatches(entry, offer));
+  if (labels.length !== 1) return null;
+  const [approved] = labels;
+  // Re-enter the existing resolver for the approval digest, active period,
+  // source conflicts, alias/hold checks and POS unit validation. Never mutate
+  // the order, its fingerprint, financial components or the original labels.
+  const product = resolveReviewedCopyLine(offer.shopCode, {
+    ...item, name: approved.productName, variant: approved.variant,
+    copySourceIdentity: { ...source, listingId:offer.listingId, variationId:offer.variationId },
+  }, order, index);
+  if (!product?.sku || product.matchingProvenance?.method !== 'reviewed_product_option'
+    || product.matchingProvenance.contractId !== c.contractId) return null;
+  return product;
+}
+
 function buildCopyProductInsightsResolver(rows, masters) {
   if (!rows.length) return () => null;
   const byOffer = new Map();
+  const reviewed = new Map();
+  for (const c of rules.reviewedCopySourceContracts || []) {
+    const e = c.evidence;
+    if (c.shopCode === 'sc-drug-store' && c.scope === 'accounting_copy_only'
+      && c.productReuse && optionId(e?.listingId) && optionId(e.variationId)) {
+      append(reviewed, identity(c.shopCode, e.listingId, e.variationId), c);
+    }
+  }
   for (const rule of rules.supplementalCopyIdentities) {
     const offer = rule.evidence;
     if (rule.status !== 'verified' || rule.scope !== 'accounting_copy_only' || rule.components
@@ -81,7 +133,7 @@ function buildCopyProductInsightsResolver(rows, masters) {
   }
   if (!byReportLabel.size) return () => null;
 
-  return function resolve(shopCode, item, order, previous) {
+  return function resolve(shopCode, item, order, previous, index) {
     if (!previous?.reason || previous.components || item.copySourceIdentity?.invalid
       || !signalCodes.has(previous.matchingReview?.reasonCode)) return null;
     const day = localDate(order.orderedAt);
@@ -93,7 +145,13 @@ function buildCopyProductInsightsResolver(rows, masters) {
     const [offer] = candidates;
     if (!skuPattern.test(offer.sellerSku || '') || [source.sourceSku, item.sourceSku, item.variantSku]
       .some(value => value && value !== offer.sellerSku)) return null;
-    const matched = (byOffer.get(identity(shopCode, offer.listingId, offer.variationId)) || []).flatMap(rule => {
+    const offerKey = identity(shopCode, offer.listingId, offer.variationId);
+    const existing = byOffer.get(offerKey) || [];
+    if (!existing.length && reviewed.has(offerKey)) {
+      const product = reviewedOffer(reviewed.get(offerKey), offer, item, order, index);
+      return product && withReportProof(product, offer);
+    }
+    const matched = existing.flatMap(rule => {
       const periods = rule.variationReusePeriods || [];
       if (rule.evidence.sellerSku !== offer.sellerSku || rule.companySku !== offer.sellerSku
         || !agreesWithCatalog(offer, rule.evidence.sellerPackBarcode)
@@ -108,17 +166,20 @@ function buildCopyProductInsightsResolver(rows, masters) {
       ...item, name: rule.productName, variant: rule.variant,
       listingProductId: offer.listingId, listingVariationId: offer.variationId, sourceSku: offer.sellerSku,
     }, masters);
-    if (!product) return null;
-    return { ...product, matchingProvenance: { ...product.matchingProvenance, productInsights: {
-      version: VERSION, reportDate: offer.reportDate, observedAt: offer.observedAt,
-      sourceFilename: offer.sourceFilename, sourceSha256: offer.sourceSha256, sourceRow: offer.sourceRow,
-      ...(offer.catalog ? { catalog: {
-        captureDate: offer.catalog.captureDate, captureSha256: offer.catalog.captureSha256,
-        sourceSha256: offer.catalog.sourceSha256, sourceRow: offer.catalog.sourceRow, gtin: offer.catalog.gtin,
-      } } : {}),
-      ...(approvedLabel !== rule ? { approvedAlias: approvedLabel } : {}),
-    } } };
+    return product && withReportProof(product, offer, approvedLabel !== rule ? approvedLabel : null);
   };
+}
+
+function withReportProof(product, offer, approvedAlias) {
+  return { ...product, matchingProvenance: { ...product.matchingProvenance, productInsights: {
+    version: VERSION, reportDate: offer.reportDate, observedAt: offer.observedAt,
+    sourceFilename: offer.sourceFilename, sourceSha256: offer.sourceSha256, sourceRow: offer.sourceRow,
+    ...(offer.catalog ? { catalog: {
+      captureDate: offer.catalog.captureDate, captureSha256: offer.catalog.captureSha256,
+      sourceSha256: offer.catalog.sourceSha256, sourceRow: offer.catalog.sourceRow, gtin: offer.catalog.gtin,
+    } } : {}),
+    ...(approvedAlias ? { approvedAlias } : {}),
+  } } };
 }
 
 async function readCopyProductInsights(shopCode, orders, readRows) {
@@ -134,4 +195,4 @@ async function readCopyProductInsights(shopCode, orders, readRows) {
   }
 }
 
-module.exports = { buildCopyProductInsightsResolver, readCopyProductInsights };
+module.exports = { PRODUCT_INSIGHTS_MATCH_VERSION: VERSION, buildCopyProductInsightsResolver, readCopyProductInsights };
